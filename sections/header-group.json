@@ -53,6 +53,7 @@
         "message_MK8inK",
         "message_7iTiAz"
       ],
+      "disabled": true,
       "name": "t:sections.announcement_bar.name",
       "settings": {
         "color_scheme": "scheme-3",
