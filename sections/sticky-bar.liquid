@@ -1,796 +1,366 @@
 {%- liquid
-  assign allow = false
-  if section.settings.enabled or request.design_mode
-    assign allow = true
+  assign sb_product = section.settings.product
+  if sb_product == blank and section.settings.product_handle != blank
+    assign sb_product = all_products[section.settings.product_handle]
   endif
-  if request.page_type == 'captcha'
-    assign allow = false
-  endif
-  if section.settings.klaviyo_company_id == blank or section.settings.klaviyo_list_id == blank
-    unless request.design_mode
-      assign allow = false
-    endunless
-  endif
-  if section.settings.show_only_on_index and template != 'index' and request.design_mode == false
-    assign allow = false
-  endif
-
-  assign buy_href = section.settings.buy_url | strip
-  if buy_href == blank and section.settings.product != blank
-    assign buy_href = section.settings.product.url
-  endif
-  assign variant_id = section.settings.variant_id | strip
-  if buy_href != blank and variant_id != blank
-    unless buy_href contains 'variant='
-      if buy_href contains '?'
-        assign buy_href = buy_href | append: '&variant=' | append: variant_id
-      else
-        assign buy_href = buy_href | append: '?variant=' | append: variant_id
-      endif
-    endunless
-  endif
-
-  assign buy_path = buy_href | split: '?' | first | replace: shop.url, ''
-  assign localized_path = buy_path
-  if request.locale.root_url != '/' and buy_path != blank
-    assign localized_path = request.locale.root_url | append: buy_path
-  endif
-  if buy_path != blank and request.design_mode == false
-    if request.path == buy_path or request.path == localized_path
-      assign allow = false
-    endif
-  endif
-
-  assign subscribe_desktop = section.settings.image
-  assign subscribe_mobile = section.settings.image_mobile
-  assign subscribe_has_pair = false
-  if subscribe_desktop != blank and subscribe_mobile != blank
-    assign subscribe_has_pair = true
-  elsif subscribe_desktop == blank
-    assign subscribe_desktop = subscribe_mobile
-  elsif subscribe_mobile == blank
-    assign subscribe_mobile = subscribe_desktop
-  endif
-
-  assign success_desktop = section.settings.success_image
-  assign success_mobile = section.settings.success_image_mobile
-  assign success_has_pair = false
-  if success_desktop != blank and success_mobile != blank
-    assign success_has_pair = true
-  elsif success_desktop == blank and success_mobile == blank
-    assign success_desktop = subscribe_desktop
-    assign success_mobile = subscribe_mobile
-    assign success_has_pair = subscribe_has_pair
-  elsif success_desktop == blank
-    assign success_desktop = success_mobile
-  else
-    assign success_mobile = success_desktop
-  endif
-
-  assign subscribe_alt = section.settings.image_alt | default: section.settings.title
-  assign success_alt = section.settings.success_image_alt | default: section.settings.success_title
+  assign badge_text = section.settings.badge_text
+  assign button_text = section.settings.button_text | default: 'Shop Now'
+  assign button_url = section.settings.button_url | default: sb_product.url
+  assign bar_id_pc = 'sticky-bar-pc-' | append: section.id
+  assign bar_id_h5 = 'sticky-bar-h5-' | append: section.id
 -%}
 
-{%- if allow -%}
+{%- if sb_product != blank -%}
   <style>
-.shopify-section--early-access {
-  height: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
-}
+    #shopify-section-{{ section.id }} {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: 0;
+      overflow: visible;
+    }
 
-html.ea-dialog-lock,
-html.ea-dialog-lock body {
-  overflow: hidden;
-}
+    .sb-section-pc,
+    .sb-section-h5 {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      width: 100%;
+      box-sizing: border-box;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.277px solid rgba(255,255,255,.1);
+      box-shadow:
+        0 12.766px 19.149px -3.83px rgba(0,0,0,.1),
+        0 5.106px 7.66px -5.106px rgba(0,0,0,.1);
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity .35s cubic-bezier(.2,.9,.4,1.1);
+      opacity: 0;
+      pointer-events: none;
+    }
 
-.ea[hidden] {
-  display: none !important;
-}
+    .sb-section-pc {
+      padding: 12px 120px;
+      height: 74px;
+    }
 
-.ea,
-.ea * {
-  box-sizing: border-box;
-}
+    .sb-section-h5 {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+      min-height: 58px;
+    }
 
-.ea {
-  position: fixed;
-  inset: 0;
-  z-index: 1500;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-}
+    #shopify-section-{{ section.id }} .sb-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      text-transform: none;
+      border: 0 !important;
+      border-radius: 1000px;
+      background: linear-gradient(
+        180deg,
+        #E2C47D 0%,
+        #F5E7C1 48%,
+        #FFFFFF 100%
+      ) !important;
+      color: #141414 !important;
+      transition: transform .2s ease, filter .2s ease;
+    }
 
-.ea__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(8, 8, 8, 0.72);
-}
+    .sb-section-pc .sb-btn {
+      padding: 12px 40px;
+    }
 
-.ea__panel {
-  position: relative;
-  z-index: 1;
-  width: 343px;
-  max-width: 100%;
-  max-height: min(92vh, 860px);
-  overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  background: #111;
-  color: #fff;
-  color-scheme: dark;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-  scrollbar-width: thin;
-  animation: ea-rise 0.35s ease;
-}
+    .sb-section-h5 .sb-btn {
+      padding: 8px 24px;
+    }
 
-.ea__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  cursor: pointer;
-}
+    #shopify-section-{{ section.id }} .sb-section-pc .sb-btn span {
+      color: #141414 !important;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
 
-.ea__view {
-  display: flex;
-  flex-direction: column;
-}
+    #shopify-section-{{ section.id }} .sb-section-h5 .sb-btn span {
+      color: #141414 !important;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
 
-.ea__view[hidden] {
-  display: none !important;
-}
+    #shopify-section-{{ section.id }} .sb-btn:hover {
+      background: linear-gradient(
+        180deg,
+        #E2C47D 0%,
+        #F5E7C1 48%,
+        #FFFFFF 100%
+      ) !important;
+      filter: brightness(1.06);
+    }
 
-.ea__media {
-  position: relative;
-  height: 180px;
-  overflow: hidden;
-  background: #161616;
-}
+    @media (max-width: 999px) {
+      .sb-section-pc {
+        display: none !important;
+      }
 
-.ea__media picture,
-.ea__img,
-.ea__fallback {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
+      body {
+        padding-bottom: calc(58px + env(safe-area-inset-bottom,0px));
+      }
+    }
 
-.ea__media picture {
-  display: block;
-}
+    @media (min-width: 1000px) {
+      .sb-section-h5 {
+        display: none !important;
+      }
 
-.ea__img {
-  display: block;
-  object-fit: cover;
-}
+      body {
+        padding-bottom: 74px;
+      }
+    }
+  </style>
 
-.ea__fallback {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(235, 211, 145, 0.5), transparent 46%),
-    linear-gradient(180deg, #30291b, #111);
-  color: #fff;
-  font-family: MabryPro-Medium, sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  line-height: 1.35;
-  text-align: center;
-}
+  <section class="sb-section-pc" id="{{ bar_id_pc }}">
+    <p style="margin:0;">{{ sb_product.title }}</p>
 
-.ea__body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px 20px 20px;
-}
+    <div style="display:flex;align-items:center;gap:24px;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        {%- if badge_text != blank -%}
+          <div style="display:flex;padding:4px 8px;background:#EBD391;">
+            <span style="color:#141414;font-size:14px;font-weight:500;line-height:1.1;">
+              {{ badge_text }}
+            </span>
+          </div>
+        {%- endif -%}
 
-.ea__eyebrow,
-.ea__title,
-.ea__copy,
-.ea__privacy,
-.ea__price,
-.ea__note {
-  margin: 0;
-}
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div style="font-size:24px;font-weight:700;line-height:1.1;">
+            {{ sb_product.price | money }}
+          </div>
 
-.ea__eyebrow {
-  color: #EBD391;
-  font-family: MabryPro-Medium, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.ea__title {
-  color: #fff;
-  font-family: MabryPro-Medium, sans-serif;
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-}
-
-.ea__copy,
-.ea__note,
-.ea__benefits {
-  color: rgba(255, 255, 255, 0.78);
-  font-family: MabryPro-Regular, sans-serif;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.ea__privacy {
-  color: rgba(255, 255, 255, 0.48);
-  font-family: MabryPro-Regular, sans-serif;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.ea__copy a,
-.ea__privacy a,
-.ea__note a {
-  color: inherit;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ea__panel {
-    animation: none;
-  }
-}
-
-@keyframes ea-rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-.ea__price {
-  margin: 0;
-  color: #fff;
-  font-family: MabryPro-Medium, sans-serif;
-  font-size: 56px;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-}
-
-.ea__benefits {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ea__benefits li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.ea__benefits li::before {
-  content: "";
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  border-radius: 50%;
-  background: #EBD391 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.6 9 10 3' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
-}
-
-.ea__form {
-  display: grid;
-  gap: 10px;
-}
-
-.ea__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.ea__input {
-  width: 100%;
-  height: 48px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  outline: none;
-  background: #1b1b1b;
-  color: #fff;
-  font: 15px/1 MabryPro-Regular, sans-serif;
-}
-
-.ea__input:focus {
-  border-color: #EBD391;
-}
-
-.ea__error {
-  margin: 0;
-  color: #ffb4b4;
-  font-size: 13px;
-  line-height: 1.35;
-}
-
-.ea__error[hidden] {
-  display: none;
-}
-
-.ea__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #E2C47D 0%, #F5E7C1 48%, #FFFFFF 100%);
-  color: #141414;
-  font: 600 15px/1 MabryPro-Medium, sans-serif;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.ea__button:hover {
-  filter: brightness(1.06);
-}
-
-.ea__button:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-
-.ea__button[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-@media (min-width: 768px) {
-  .ea {
-    padding: 24px;
-  }
-
-  .ea__panel {
-    width: 720px;
-  }
-
-  .ea__view {
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    min-height: 460px;
-  }
-
-  .ea__media {
-    height: auto;
-    min-height: 100%;
-  }
-
-  .ea__body {
-    justify-content: center;
-    gap: 14px;
-    padding: 40px 36px 36px;
-  }
-
-  .ea__title {
-    font-size: 34px;
-  }
-
-  .ea__price {
-    font-size: 72px;
-  }
-
-  .ea__button {
-    font-size: 21px;
-    line-height: 1.2;
-  }
-}
-</style>
-<early-access-dialog
-    class="ea"
-    hidden
-    data-section-id="{{ section.id }}"
-    data-enabled="{% if section.settings.enabled %}true{% else %}false{% endif %}"
-    data-delay="{{ section.settings.delay }}"
-    data-cooldown="{{ section.settings.cooldown_days }}"
-    data-preview="{{ section.settings.preview_state }}"
-    data-company-id="{{ section.settings.klaviyo_company_id | escape }}"
-    data-list-id="{{ section.settings.klaviyo_list_id | escape }}"
-    data-source="{{ section.settings.klaviyo_source | escape }}"
-    data-revision="{{ section.settings.klaviyo_revision | escape }}"
-    data-property-key="{{ section.settings.klaviyo_property | escape }}"
-    data-property-value="{{ section.settings.klaviyo_property_value | escape }}"
-    data-price="{{ section.settings.price_text | escape }}"
-    data-msg-invalid="{{ section.settings.invalid_email | escape }}"
-    data-msg-error="{{ section.settings.submit_error | escape }}"
-    data-msg-pending="{{ section.settings.pending_text | escape }}"
-    data-msg-submit="{{ section.settings.button_text | escape }}"
-  >
-    <div class="ea__overlay" data-ea-close></div>
-    <div class="ea__panel" role="dialog" aria-modal="true" aria-labelledby="ea-subscribe-title-{{ section.id }}" data-ea-panel>
-      <button class="ea__close" type="button" data-ea-close aria-label="{{ section.settings.close_label | escape }}">
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1 1 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
-
-      <div class="ea__view" data-ea-view="subscribe">
-        <div class="ea__media">
-          {%- if subscribe_desktop != blank -%}
-            <picture>
-              {%- if subscribe_has_pair -%}
-                <source media="(max-width: 767px)" srcset="{{ subscribe_mobile | image_url: width: 343 }} 343w, {{ subscribe_mobile | image_url: width: 686 }} 686w, {{ subscribe_mobile | image_url: width: 960 }} 960w" sizes="343px">
-              {%- endif -%}
-              {{ subscribe_desktop | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'ea__img', widths: '343,480,720,960,1400', sizes: '(min-width: 768px) 280px, 343px', alt: subscribe_alt }}
-            </picture>
-          {%- else -%}
-            <div class="ea__fallback" aria-hidden="true"><span>BLACK<br>FRIDAY</span></div>
+          {%- if sb_product.compare_at_price > sb_product.price -%}
+            <div style="color:rgba(255,255,255,.5);font-size:14px;text-decoration:line-through;">
+              {{ sb_product.compare_at_price | money }}
+            </div>
           {%- endif -%}
-        </div>
-        <div class="ea__body">
-          {%- if section.settings.eyebrow != blank -%}<p class="ea__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
-          <h2 class="ea__title" id="ea-subscribe-title-{{ section.id }}" data-ea-title>{{ section.settings.title }}</h2>
-          {%- if section.settings.content != blank -%}<div class="ea__copy">{{ section.settings.content }}</div>{%- endif -%}
-          <form class="ea__form" data-ea-form method="post" action="#" novalidate>
-            <label class="ea__sr" for="ea-email-{{ section.id }}">{{ section.settings.placeholder | escape }}</label>
-            <input class="ea__input" id="ea-email-{{ section.id }}" data-ea-email type="email" name="email" inputmode="email" autocomplete="email" spellcheck="false" required placeholder="{{ section.settings.placeholder | escape }}">
-            <p class="ea__error" data-ea-error hidden role="alert"></p>
-            <button class="ea__button" type="submit" data-ea-submit><span data-ea-submit-label>{{ section.settings.button_text }}</span></button>
-          </form>
-          {%- if section.settings.privacy != blank -%}<div class="ea__privacy">{{ section.settings.privacy }}</div>{%- endif -%}
         </div>
       </div>
 
-      <div class="ea__view" data-ea-view="success" hidden>
-        <div class="ea__media">
-          {%- if success_desktop != blank -%}
-            <picture>
-              {%- if success_has_pair -%}
-                <source media="(max-width: 767px)" srcset="{{ success_mobile | image_url: width: 343 }} 343w, {{ success_mobile | image_url: width: 686 }} 686w, {{ success_mobile | image_url: width: 960 }} 960w" sizes="343px">
-              {%- endif -%}
-              {{ success_desktop | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'ea__img', widths: '343,480,720,960,1400', sizes: '(min-width: 768px) 280px, 343px', alt: success_alt }}
-            </picture>
-          {%- else -%}
-            <div class="ea__fallback" aria-hidden="true"><span>{{ section.settings.price_text }}</span></div>
-          {%- endif -%}
-        </div>
-        <div class="ea__body">
-          {%- if section.settings.success_eyebrow != blank -%}<p class="ea__eyebrow">{{ section.settings.success_eyebrow }}</p>{%- endif -%}
-          <h2 class="ea__title" id="ea-success-title-{{ section.id }}" data-ea-title>{{ section.settings.success_title }}</h2>
-          {%- if section.settings.price_text != blank -%}<p class="ea__price">{{ section.settings.price_text }}</p>{%- endif -%}
-          {%- if section.settings.success_note != blank -%}<div class="ea__note">{{ section.settings.success_note }}</div>{%- endif -%}
-          <ul class="ea__benefits">
-            {%- if section.settings.benefit_1 != blank -%}<li>{{ section.settings.benefit_1 }}</li>{%- endif -%}
-            {%- if section.settings.benefit_2 != blank -%}<li>{{ section.settings.benefit_2 }}</li>{%- endif -%}
-            {%- if section.settings.benefit_3 != blank -%}<li>{{ section.settings.benefit_3 }}</li>{%- endif -%}
-          </ul>
-          <a class="ea__button" data-ea-buy href="{% if buy_href != blank %}{{ buy_href | escape }}{% else %}#{% endif %}" {% if buy_href == blank %}aria-disabled="true"{% endif %} rel="nofollow">{{ section.settings.buy_label }}</a>
-        </div>
-      </div>
+      <a href="{{ button_url }}" class="button sb-btn">
+        <span class="pre-order-now">{{ button_text }}</span>
+      </a>
     </div>
-  </early-access-dialog>
+  </section>
+
+  <section class="sb-section-h5" id="{{ bar_id_h5 }}">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <h3 style="font-size:18px;font-weight:700;line-height:1.1;margin:0;">
+        {{ sb_product.price | money }}
+      </h3>
+
+      {%- if sb_product.compare_at_price > sb_product.price -%}
+        <h4 style="color:rgba(255,255,255,.5);font-size:12px;font-weight:400;line-height:1;text-decoration:line-through;margin:0;">
+          {{ sb_product.compare_at_price | money }}
+        </h4>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ button_url }}" class="button sb-btn">
+      <span class="pre-order-now">{{ button_text }}</span>
+    </a>
+  </section>
+
   <script>
-(() => {
-  if (customElements.get("early-access-dialog")) return;
+    (function () {
+      var bp = 1000;
+      var heroSelectors = [
+        '.hero-area',
+        '.hero',
+        '[data-hero]',
+        '.main-banner',
+        '.shopify-section:first-child',
+        '#shopify-section-template--hero'
+      ];
+      var hero = null;
 
-  class EarlyAccessDialog extends HTMLElement {
-    connectedCallback() {
-      if (this.parentElement !== document.body) {
-        document.body.appendChild(this);
-        return;
-      }
-      document.querySelectorAll("early-access-dialog").forEach((node) => {
-        if (node !== this && node.dataset.sectionId === this.dataset.sectionId) node.remove();
-      });
-      if (this.dataset.mounted === "true") return;
-      this.dataset.mounted = "true";
-      this.panel = this.querySelector("[data-ea-panel]");
-      this.abort = new AbortController();
-      this.pending = false;
-      this.bind();
-      if (this.designMode()) {
-        this.open(this.dataset.preview || "subscribe");
-        return;
-      }
-      if (!this.canAutoOpen()) return;
-      const delay = Math.max(0, Number(this.dataset.delay || 0)) * 1000;
-      this.timer = window.setTimeout(() => {
-        if (this.canAutoOpen()) this.open();
-      }, delay);
-    }
+      function findHero() {
+        for (var i = 0; i < heroSelectors.length; i++) {
+          var el = document.querySelector(heroSelectors[i]);
+          if (el) return el;
+        }
 
-    disconnectedCallback() {
-      this.abort?.abort();
-      window.clearTimeout(this.timer);
-      if (!this.isConnected) this.unlock();
-    }
+        var list = document.querySelectorAll(
+          'section, div[class*="hero"], div[class*="banner"]'
+        );
 
-    bind() {
-      const signal = this.abort.signal;
-      this.addEventListener("click", (event) => this.onClick(event), { signal });
-      this.addEventListener("submit", (event) => this.onSubmit(event), { signal });
-      document.addEventListener("keydown", (event) => this.onKeydown(event), { signal });
-      document.addEventListener("shopify:section:select", (event) => {
-        if (this.matchesSection(event)) this.open(this.dataset.preview || "subscribe");
-      }, { signal });
-      document.addEventListener("shopify:section:deselect", (event) => {
-        if (this.matchesSection(event)) this.close(true);
-      }, { signal });
-      document.addEventListener("shopify:section:unload", (event) => {
-        if (this.matchesSection(event)) this.remove();
-      }, { signal });
-    }
+        for (var j = 0; j < list.length; j++) {
+          var r = list[j].getBoundingClientRect();
 
-    matchesSection(event) {
-      return event.detail?.sectionId === this.dataset.sectionId;
-    }
-
-    designMode() {
-      return Boolean(window.Shopify && window.Shopify.designMode);
-    }
-
-    key(name) {
-      return `ea-dialog:${this.dataset.sectionId}:${name}`;
-    }
-
-    read(name) {
-      try { return localStorage.getItem(this.key(name)); } catch (error) { return null; }
-    }
-
-    write(name, value) {
-      if (this.designMode()) return;
-      try { localStorage.setItem(this.key(name), value); } catch (error) { /* ignore */ }
-    }
-
-    seenThisSession() {
-      try { return sessionStorage.getItem(this.key("seen")) === "1"; } catch (error) { return false; }
-    }
-
-    markSeen() {
-      try { sessionStorage.setItem(this.key("seen"), "1"); } catch (error) { /* ignore */ }
-    }
-
-    inCooldown() {
-      const dismissed = Number(this.read("dismissed") || 0);
-      const days = Number(this.dataset.cooldown || 0);
-      if (!dismissed || days <= 0) return false;
-      return Date.now() - dismissed < days * 86400000;
-    }
-
-    canAutoOpen() {
-      if (this.designMode() || this.dataset.enabled !== "true") return false;
-      if (this.read("bought") === "1" || this.seenThisSession() || this.inCooldown()) return false;
-      if (this.read("subscribed") === "1") return true;
-      return Boolean((this.dataset.companyId || "").trim() && (this.dataset.listId || "").trim());
-    }
-
-    open(view) {
-      const subscribed = this.read("subscribed") === "1";
-      const next = this.designMode() ? (view || "subscribe") : (subscribed ? "success" : "subscribe");
-      this.showView(next);
-      this.hidden = false;
-      this.lock();
-      if (!this.designMode()) this.markSeen();
-      const current = this.querySelector(`[data-ea-view="${next}"]`);
-      const target = current?.querySelector("input, [data-ea-buy], button");
-      window.setTimeout(() => target?.focus(), 40);
-    }
-
-    close(silent) {
-      this.hidden = true;
-      this.unlock();
-      window.clearTimeout(this.timer);
-      if (!silent && !this.designMode()) this.write("dismissed", String(Date.now()));
-    }
-
-    showView(view) {
-      this.querySelectorAll("[data-ea-view]").forEach((node) => {
-        node.hidden = node.dataset.eaView !== view;
-      });
-      const title = this.querySelector(`[data-ea-view="${view}"] [data-ea-title]`);
-      if (title && this.panel) this.panel.setAttribute("aria-labelledby", title.id);
-    }
-
-    lock() {
-      document.documentElement.classList.add("ea-dialog-lock");
-    }
-
-    unlock() {
-      document.documentElement.classList.remove("ea-dialog-lock");
-    }
-
-    onClick(event) {
-      if (event.target.closest("[data-ea-close]")) {
-        this.close(false);
-        return;
-      }
-      const buy = event.target.closest("[data-ea-buy]");
-      if (!buy) return;
-      if (buy.getAttribute("aria-disabled") === "true" || buy.getAttribute("href") === "#") {
-        event.preventDefault();
-        return;
-      }
-      if (!this.designMode()) this.write("bought", "1");
-    }
-
-    onKeydown(event) {
-      if (this.hidden) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        this.close(false);
-        return;
-      }
-      if (event.key !== "Tab" || !this.panel) return;
-      const items = [...this.panel.querySelectorAll("a[href], button:not([disabled]), input:not([disabled])")]
-        .filter((node) => !node.closest("[hidden]") && node.getAttribute("aria-disabled") !== "true");
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-
-    async onSubmit(event) {
-      event.preventDefault();
-      if (this.pending) return;
-      const input = this.querySelector("[data-ea-email]");
-      const email = (input?.value || "").trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        this.setError(this.dataset.msgInvalid || "Enter a valid email address.");
-        input?.focus();
-        return;
-      }
-      this.setPending(true);
-      this.setError("");
-      try {
-        await this.syncKlaviyo(email);
-        this.write("subscribed", "1");
-        this.showView("success");
-        this.querySelector("[data-ea-view='success'] [data-ea-buy]")?.focus();
-      } catch (error) {
-        this.setError(this.dataset.msgError || "Please try again.");
-      } finally {
-        this.setPending(false);
-      }
-    }
-
-    async syncKlaviyo(email) {
-      const companyId = (this.dataset.companyId || "").trim();
-      const listId = (this.dataset.listId || "").trim();
-      if (!companyId || !listId) throw new Error("missing-klaviyo");
-      const properties = {};
-      if (this.dataset.propertyKey) properties[this.dataset.propertyKey] = this.dataset.propertyValue || "true";
-      if (this.dataset.price) properties.early_access_price = this.dataset.price;
-      const response = await fetch("https://a.klaviyo.com/client/subscriptions?company_id=" + encodeURIComponent(companyId), {
-        method: "POST",
-        headers: {
-          revision: (this.dataset.revision || "2026-10-15").trim(),
-          accept: "application/vnd.api+json",
-          "content-type": "application/vnd.api+json"
-        },
-        body: JSON.stringify({
-          data: {
-            type: "subscription",
-            attributes: {
-              custom_source: this.dataset.source || "Black Friday Early Access",
-              profile: {
-                data: {
-                  type: "profile",
-                  attributes: {
-                    email,
-                    properties,
-                    subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } }
-                  }
-                }
-              }
-            },
-            relationships: { list: { data: { type: "list", id: listId } } }
+          if (
+            r.height > window.innerHeight * 0.7 &&
+            list[j].offsetTop < 100
+          ) {
+            return list[j];
           }
-        })
+        }
+
+        return null;
+      }
+
+      hero = findHero();
+
+      new MutationObserver(function () {
+        if (!hero) hero = findHero();
+      }).observe(document.body, {
+        childList: true,
+        subtree: true
       });
-      if (response.status !== 202) throw new Error("klaviyo");
-    }
 
-    setPending(pending) {
-      this.pending = pending;
-      const button = this.querySelector("[data-ea-submit]");
-      const label = button?.querySelector("[data-ea-submit-label]");
-      if (button) button.disabled = pending;
-      if (label) label.textContent = pending ? (this.dataset.msgPending || "Joining...") : (this.dataset.msgSubmit || "Unlock early access");
-    }
+      function shouldShow() {
+        if (hero) {
+          return hero.getBoundingClientRect().bottom <= 0;
+        }
 
-    setError(message) {
-      const node = this.querySelector("[data-ea-error]");
-      if (!node) return;
-      node.textContent = message || "";
-      node.hidden = !message;
-    }
+        return (
+          window.pageYOffset ||
+          document.documentElement.scrollTop
+        ) > window.innerHeight * 0.95;
+      }
 
-  }
+      function bindBar(id, desktopOnly) {
+        var bar = document.getElementById(id);
+        if (!bar) return;
 
-  customElements.define("early-access-dialog", EarlyAccessDialog);
-})();
-</script>
+        var shown = false;
+
+        function update() {
+          var desktop = window.innerWidth >= bp;
+
+          if (desktopOnly && !desktop) {
+            bar.style.opacity = '0';
+            bar.style.pointerEvents = 'none';
+            shown = false;
+            return;
+          }
+
+          if (!desktopOnly && desktop) return;
+
+          var need = shouldShow();
+          if (need === shown) return;
+
+          shown = need;
+          bar.style.opacity = need ? '1' : '0';
+          bar.style.pointerEvents = need ? 'auto' : 'none';
+        }
+
+        var ticking = false;
+
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+
+          requestAnimationFrame(function () {
+            update();
+            ticking = false;
+          });
+        }
+
+        window.addEventListener('scroll', onScroll, {
+          passive: true
+        });
+
+        window.addEventListener('resize', function () {
+          update();
+          onScroll();
+        });
+
+        if (!desktopOnly && window.visualViewport) {
+          window.visualViewport.addEventListener('resize', function () {
+            var vv = window.visualViewport;
+
+            bar.style.bottom = Math.max(
+              window.innerHeight - vv.height - vv.offsetTop,
+              0
+            ) + 'px';
+
+            onScroll();
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', update);
+        } else {
+          update();
+        }
+
+        window.addEventListener('load', function () {
+          setTimeout(update, 100);
+        });
+      }
+
+      bindBar({{ bar_id_pc | json }}, true);
+      bindBar({{ bar_id_h5 | json }}, false);
+    })();
+  </script>
 {%- endif -%}
 
 {% schema %}
 {
-  "name": "黑五 Early Access",
-  "class": "shopify-section--early-access",
-  "enabled_on": { "groups": ["custom.overlay"] },
-  "limit": 1,
+  "name": "Sticky Bar",
+  "tag": "section",
+  "class": "shopify-section--sticky-bar",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
   "settings": [
-    { "type": "paragraph", "content": "填写 Klaviyo Public API Key 和 List ID 后，前台才会自动弹出。邮箱校验通过且接口返回 202 后进入 $159 购买态，之后不再出现邮箱表单。关闭后按冷却天数才会再出现，同一会话只自动弹出一次；点击购买按钮后不再自动弹出。" },
-    { "type": "checkbox", "id": "enabled", "label": "启用弹窗", "default": true },
-    { "type": "range", "id": "delay", "min": 0, "max": 20, "step": 1, "unit": "s", "label": "延迟出现", "default": 4 },
-    { "type": "range", "id": "cooldown_days", "min": 0, "max": 30, "step": 1, "unit": "d", "label": "关闭后冷却天数", "info": "0 表示每个新会话都可以再出现。", "default": 1 },
-    { "type": "checkbox", "id": "show_only_on_index", "label": "仅首页显示", "default": false },
-    { "type": "select", "id": "preview_state", "label": "编辑器预览状态", "default": "subscribe", "options": [{ "value": "subscribe", "label": "订阅前" }, { "value": "success", "label": "订阅成功" }] },
-    { "type": "text", "id": "close_label", "label": "关闭按钮无障碍文案", "default": "Close" },
-    { "type": "header", "content": "订阅前文案" },
-    { "type": "text", "id": "eyebrow", "label": "角标", "default": "Black Friday Early Access" },
-    { "type": "text", "id": "title", "label": "标题", "default": "Get Black Friday early access" },
-    { "type": "inline_richtext", "id": "content", "label": "说明", "default": "Enter your email to unlock SensOn S1 at $159 before the public sale." },
-    { "type": "text", "id": "placeholder", "label": "邮箱占位", "default": "Email address" },
-    { "type": "text", "id": "button_text", "label": "提交按钮", "default": "Unlock $159 access" },
-    { "type": "inline_richtext", "id": "privacy", "label": "隐私说明", "default": "By continuing, you agree to receive SensOn emails. Unsubscribe anytime." },
-    { "type": "text", "id": "invalid_email", "label": "邮箱错误提示", "default": "Enter a valid email address." },
-    { "type": "text", "id": "submit_error", "label": "提交失败提示", "default": "We couldn't add you just now. Please try again." },
-    { "type": "text", "id": "pending_text", "label": "提交中文案", "default": "Joining..." },
-    { "type": "header", "content": "订阅前图片" },
-    { "type": "image_picker", "id": "image", "label": "电脑端图片", "info": "768px 及以上显示。建议 1200×1500。未上传时，若有移动端图片则两端共用。" },
-    { "type": "image_picker", "id": "image_mobile", "label": "移动端图片", "info": "767px 及以下显示。未上传时使用电脑端图片。" },
-    { "type": "text", "id": "image_alt", "label": "图片替代文本", "default": "SensOn S1 Black Friday early access" },
-    { "type": "header", "content": "Klaviyo" },
-    { "type": "text", "id": "klaviyo_company_id", "label": "Public API Key", "info": "Klaviyo 的 6 位 Public API Key / Company ID。不要填写 Private API Key。" },
-    { "type": "text", "id": "klaviyo_list_id", "label": "List ID", "info": "接收 Early Access 的列表。接口返回 202 才进入成功态。列表若开启双重确认，用户还需在邮件中确认。" },
-    { "type": "text", "id": "klaviyo_source", "label": "Custom source", "default": "Black Friday Early Access" },
-    { "type": "text", "id": "klaviyo_revision", "label": "API revision", "default": "2026-10-15" },
-    { "type": "text", "id": "klaviyo_property", "label": "档案属性名", "default": "bf_early_access" },
-    { "type": "text", "id": "klaviyo_property_value", "label": "档案属性值", "default": "true" },
-    { "type": "header", "content": "订阅成功" },
-    { "type": "text", "id": "success_eyebrow", "label": "角标", "default": "Early Access Unlocked" },
-    { "type": "text", "id": "success_title", "label": "标题", "default": "SensOn S1 is ready when you are" },
-    { "type": "text", "id": "price_text", "label": "价格", "default": "$159" },
-    { "type": "inline_richtext", "id": "success_note", "label": "价格说明", "default": "Your Black Friday early-access price." },
-    { "type": "text", "id": "benefit_1", "label": "权益 1", "default": "Locked $159 price before the public drop" },
-    { "type": "text", "id": "benefit_2", "label": "权益 2", "default": "A private product page that is not linked on the site" },
-    { "type": "text", "id": "benefit_3", "label": "权益 3", "default": "This email signup will not appear again" },
-    { "type": "text", "id": "buy_label", "label": "购买按钮", "default": "Shop S1 for $159" },
-    { "type": "text", "id": "buy_url", "label": "$159 价格页链接", "info": "未在导航公开的 S1 页面，例如 /products/senson-s1-wellness-companion?variant=123。留空时使用下方产品。" },
-    { "type": "product", "id": "product", "label": "S1 产品" },
-    { "type": "text", "id": "variant_id", "label": "变体 ID", "info": "可选。会追加到购买链接，用于打开 $159 变体。" },
-    { "type": "image_picker", "id": "success_image", "label": "电脑端图片", "info": "订阅成功后，768px 及以上显示。留空时沿用订阅前电脑端图片。" },
-    { "type": "image_picker", "id": "success_image_mobile", "label": "移动端图片", "info": "订阅成功后，767px 及以下显示。留空时：已上传电脑端成功图则两端共用该图，否则沿用订阅前移动端图片。" },
-    { "type": "text", "id": "success_image_alt", "label": "成功态图片替代文本", "default": "SensOn S1 at the $159 early-access price" }
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "product_handle",
+      "label": "Product handle (fallback)",
+      "info": "Used only when Product is empty.",
+      "default": "senson-s1-wellness-companion"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text (desktop)",
+      "default": "Limited Time Price"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link",
+      "info": "Leave blank to use the product page URL."
+    }
   ],
-  "presets": [{ "name": "黑五 Early Access" }]
+  "presets": [
+    {
+      "name": "Sticky Bar"
+    }
+  ]
 }
 {% endschema %}
