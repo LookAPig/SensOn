@@ -11,6 +11,7 @@
   "sections": {
     "blog_banner_cHrBxc": {
       "type": "blog-banner",
+      "disabled": true,
       "name": "t:sections.blog_banner.name",
       "settings": {
         "color_scheme": "",
@@ -136,7 +137,6 @@
       "block_order": [
         "slideshow_video_slide_rPcwgT"
       ],
-      "disabled": true,
       "custom_css": [
         ".button__content {font-size: 18px; text-transform: capitalize; line-height: 1;}",
         "@media (max-width: 768px) {.button__content {font-size: 14px; padding: 10px 30px; line-height: 1; text-transform: capitalize; }}"
@@ -154,7 +154,6 @@
     },
     "video_banner_kFXcBf": {
       "type": "video-banner",
-      "disabled": true,
       "name": "Video Banner",
       "settings": {
         "title": "Intimacy, Reimagined By AI.",
