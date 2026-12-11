@@ -536,7 +536,8 @@
       "buy_now": "지금 구매하기",
       "sold_out": "품절",
       "availability_note": "지금 App Store와 웹에서 이용 가능합니다. 다른 플랫폼도 곧 지원될 예정입니다.",
-      "trial_note": "7일 무료 체험 포함 (체험 후 월 $9.99부터)"
+      "trial_note": "7일 무료 체험 포함 (체험 후 월 $9.99부터)",
+      "select_option": "옵션 선택"
     }
   },
   "pagefly": {

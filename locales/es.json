@@ -547,7 +547,8 @@
       "buy_now": "Comprar ahora",
       "sold_out": "Agotado",
       "availability_note": "Disponible ahora en App Store y en la web. Otras plataformas llegarán pronto.",
-      "trial_note": "Incluye prueba gratuita de 7 días (planes desde $9.99/mes después)"
+      "trial_note": "Incluye prueba gratuita de 7 días (planes desde $9.99/mes después)",
+      "select_option": "Seleccionar opción"
     }
   },
   "pagefly": {
