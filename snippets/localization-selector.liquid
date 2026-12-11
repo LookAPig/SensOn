@@ -75,25 +75,24 @@
     </div>
   </senson-region>
   <style>
-.senson-region{position:relative;display:block;min-width:0;color:inherit}
-.senson-region__trigger{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 9px;border:1px solid #f287ec66;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:12px;line-height:1.2;white-space:nowrap;cursor:pointer}
-.senson-region__trigger>svg:first-child{width:16px;height:16px}.senson-region__trigger>.icon{width:8px}
-.senson-region__trigger:hover{border-color:#f287ec}.senson-region__trigger:focus-visible,.senson-region__close:focus-visible,.senson-region__save:focus-visible{outline:2px solid #f287ec;outline-offset:2px}
-.senson-region-panel{display:none;position:absolute;z-index:80;top:calc(100% + 8px);right:0;width:300px;max-width:calc(100vw - 24px);padding:11px 14px 14px;border:1px solid #f287ec40;border-radius:9px;background:#151218;color:#f8f5f8;box-shadow:none;filter:none;backdrop-filter:none;text-align:left}
-.senson-region[data-region-open]>.senson-region-panel{display:block}.senson-region--above>.senson-region-panel{top:auto;bottom:calc(100% + 8px)}
-.senson-region-panel:before{content:"";position:absolute;inset-inline:0;top:-9px;height:9px;background:transparent}.senson-region--above>.senson-region-panel:before{top:auto;bottom:-9px}
-.senson-region__panel-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.senson-region__title{margin:0;color:inherit;font:inherit;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:0}
-.senson-region__close{display:grid;place-items:center;min-width:28px;min-height:28px;padding:0;border:0;background:transparent;color:#cabdcd;cursor:pointer}
-.senson-region__fields{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:10px}
-.senson-region__field{grid-column:1/-1;display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:10px;min-width:0}
-.senson-region__field label{font-size:13px;line-height:1.3;color:#e2d8e5;letter-spacing:0}
-.senson-region__select-wrap{position:relative;min-width:0}.senson-region__select-wrap select{display:block;width:100%;min-height:38px;appearance:none;border:1px solid #ffffff38;border-radius:6px;padding:7px 29px 7px 10px;background:#211c24;color:#f8f5f8;font-family:inherit;font-size:14px;line-height:1.3;text-overflow:ellipsis;cursor:pointer;color-scheme:dark}
-.senson-region__select-wrap select:focus-visible{outline:2px solid #f287ec;outline-offset:1px}.senson-region__select-wrap>.icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;width:8px}
-.senson-region__currency{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;line-height:1.3;color:#cbbdce;letter-spacing:0}.senson-region__currency output{color:#f8f5f8;font-size:14px;white-space:nowrap}
-.senson-region__save{width:100%;min-height:38px;padding:7px 12px;border:0;border-radius:6px;background:#f287ec;color:#171219;font-family:inherit;font-size:14px;font-weight:500;line-height:1.3;cursor:pointer}.senson-region__save:hover{background:#f59bef}.senson-region__save:disabled{opacity:.65;cursor:wait}
+.senson-region{position:relative;display:block;min-width:0;font-family:MabryPro,"MabryPro-Regular",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit}
+.senson-region button,.senson-region select{font-family:inherit}
+.senson-region__trigger{position:relative;display:flex;align-items:center;gap:5px;min-height:32px;padding:0 3px;border:0;background:transparent;color:inherit;font-size:12px;font-weight:400;line-height:1.2;white-space:nowrap;cursor:pointer}.senson-region__trigger>svg:first-child{width:15px;height:15px}.senson-region__trigger>.icon{width:8px}.senson-region__trigger:hover{color:#f287ec}
+.senson-region-panel{display:none;position:absolute;z-index:80;top:calc(100% + 6px);right:0;width:240px;max-width:calc(100vw - 24px);padding:10px 12px;background:#000;color:#fff;border:0;border-radius:0;box-shadow:none;text-align:left;font-family:inherit}
+.senson-region[data-region-open]>.senson-region-panel{display:block}.senson-region--above>.senson-region-panel{top:auto;bottom:calc(100% + 6px)}.senson-region-panel:before{content:"";position:absolute;inset-inline:0;top:-7px;height:7px;background:transparent}.senson-region--above>.senson-region-panel:before{top:auto;bottom:-7px}
+.senson-region__panel-header{display:none}.senson-region__fields{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:5px}
+.senson-region__field{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;min-width:0}.senson-region__field label{color:#c8c1ca;font-size:11px;line-height:1.3;letter-spacing:0}
+.senson-region__select-wrap{position:relative;min-width:0}.senson-region__select-wrap>.icon{position:absolute;right:5px;top:50%;transform:translateY(-50%);pointer-events:none;width:8px;z-index:1;color:#c8c1ca}
+.senson-region__select-wrap select{width:100%;min-height:30px;border:0;background:#000;color:#fff;font-size:13px}.senson-region__select-wrap.is-enhanced select{display:none!important}
+.senson-region__choice{display:flex;align-items:center;width:100%;min-height:30px;padding:5px 21px 5px 7px;border:0;border-radius:0;background:#000;color:#fff;font-size:13px;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}.senson-region__choice-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.senson-region__choice:hover,.senson-region__choice[aria-expanded="true"]{color:#f287ec}
+.senson-region__choice:focus-visible,.senson-region__trigger:focus-visible,.senson-region__save:focus-visible{outline:1px solid #f287ec;outline-offset:2px}
+.senson-region__options{position:absolute;z-index:90;top:calc(100% + 2px);right:0;left:0;max-height:140px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin:0;padding:3px 0;list-style:none;background:#000;outline:1px solid #f287ec33;border:0;border-radius:0;box-shadow:none;scrollbar-width:thin;scrollbar-color:#f287ec66 #000}
+.senson-region__options[hidden]{display:none!important}.senson-region__options.opens-up{top:auto;bottom:calc(100% + 2px)}.senson-region__options::-webkit-scrollbar{width:3px}.senson-region__options::-webkit-scrollbar-track{background:#000}.senson-region__options::-webkit-scrollbar-thumb{background:#f287ec66}
+.senson-region__option{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:28px;padding:5px 8px;border:0;border-radius:0;background:transparent;color:#fff;font-size:13px;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}.senson-region__option-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.senson-region__option-check{width:11px;height:11px;flex-shrink:0;opacity:0}.senson-region__option[aria-selected="true"]{color:#f287ec}.senson-region__option[aria-selected="true"] .senson-region__option-check{opacity:1}.senson-region__option:hover,.senson-region__option.is-active{background:#f287ec12;color:#f287ec}
+.senson-region__currency{display:flex;align-items:center;gap:7px;min-width:0;color:#c8c1ca;font-size:11px;line-height:1.3}.senson-region__currency>span{display:none}.senson-region__currency output{color:#c8c1ca;font-size:12px;white-space:nowrap}
+.senson-region__save{min-height:28px;padding:4px 0;border:0;border-radius:0;background:transparent;color:#f287ec;font-size:12px;font-weight:400;line-height:1.3;text-align:right;cursor:pointer}.senson-region__save:hover{text-decoration:underline;text-underline-offset:3px}.senson-region__save:disabled{opacity:.5;cursor:wait}
 .header__secondary-nav>ul>li:has(.senson-region){display:contents!important}
-@media(max-width:699px){.header__secondary-nav>ul>li:has(.senson-region) .header__secondary-nav-separator{display:none}.header__secondary-nav .senson-region__trigger{min-height:36px;padding:5px 7px;gap:5px;font-size:11px}.senson-region-panel,.senson-region--above>.senson-region-panel{position:fixed;top:var(--senson-panel-top,76px);right:12px;left:auto;bottom:auto;width:300px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 88px);overflow-y:auto;padding:10px 12px 12px;border-radius:8px}.senson-region__field{grid-template-columns:72px minmax(0,1fr)}.senson-region__select-wrap select{font-size:16px;min-height:40px}.senson-region__save{min-height:40px}.senson-region__title{font-size:15px}}
+@media(max-width:699px){.header__secondary-nav>ul>li:has(.senson-region) .header__secondary-nav-separator{display:none}.header__secondary-nav .senson-region__trigger{font-size:11px;min-height:32px}.senson-region-panel,.senson-region--above>.senson-region-panel{position:fixed;top:var(--senson-panel-top,72px);right:12px;left:auto;bottom:auto;width:240px;max-width:calc(100vw - 24px);padding:10px 12px;overflow:visible}.senson-region__choice,.senson-region__option{min-height:32px;font-size:13px}.senson-region__options{max-height:156px}.senson-region__save{min-height:30px}}
 @media(max-width:374px){.header__secondary-nav .header__app-link{display:none}}
 </style>
   <script>
@@ -115,18 +114,48 @@
           const trigger = this.querySelector('.senson-region__trigger');
           if (!form || !country || !language || !currency || !trigger) return;
           this.initialized = true;
+          const pickers = [];
+          const closePickers = () => pickers.forEach(p => p.close());
+          const syncPickers = () => pickers.forEach(p => p.sync());
+          [country, language].forEach(select => {
+            const wrap = select.parentElement;
+            const label = form.querySelector('label[for="' + select.id + '"]');
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'senson-region__choice';
+            button.id = select.id + '-choice'; button.setAttribute('role','combobox');
+            button.setAttribute('aria-label',label?.textContent || select.name);
+            button.setAttribute('aria-haspopup','listbox'); button.setAttribute('aria-expanded','false');
+            const value = document.createElement('span'); value.className = 'senson-region__choice-value'; button.append(value);
+            const list = document.createElement('div'); list.className = 'senson-region__options'; list.id = select.id + '-options'; list.setAttribute('role','listbox'); list.setAttribute('aria-label',label?.textContent || select.name); list.hidden = true;
+            button.setAttribute('aria-controls',list.id);
+            if(label) label.htmlFor = button.id;
+            select.setAttribute('aria-hidden','true'); select.tabIndex = -1;
+            const options = Array.from(select.options); let active = select.selectedIndex; let search = ''; let searchTime = 0;
+            const close = () => { list.hidden = true; button.setAttribute('aria-expanded','false'); button.removeAttribute('aria-activedescendant'); };
+            const sync = () => { value.textContent = select.selectedOptions[0]?.textContent || ''; Array.from(list.children).forEach((row,i) => row.setAttribute('aria-selected',String(i === select.selectedIndex))); };
+            const highlight = () => { Array.from(list.children).forEach((row,i) => row.classList.toggle('is-active',i === active)); const row = list.children[active]; if(row){button.setAttribute('aria-activedescendant',row.id);list.scrollTop = Math.max(0,row.offsetTop - list.clientHeight / 2 + row.offsetHeight / 2);} };
+            const open = () => { closePickers(); active = select.selectedIndex; list.hidden = false; button.setAttribute('aria-expanded','true'); const rect = button.getBoundingClientRect(); const limit = matchMedia('(max-width:699px)').matches ? 156 : 140; const below = innerHeight - rect.bottom - 10; const above = rect.top - 10; const up = below < limit && above > below; list.classList.toggle('opens-up',up); list.style.maxHeight = Math.max(70,Math.min(limit,up ? above : below)) + 'px'; highlight(); };
+            const choose = i => { select.selectedIndex = i; select.dispatchEvent(new Event('change',{bubbles:true})); sync(); close(); button.focus({preventScroll:true}); };
+            options.forEach((option,i) => { const row = document.createElement('button'); row.type = 'button'; row.className = 'senson-region__option'; row.id = list.id + '-' + i; row.tabIndex = -1; row.setAttribute('role','option'); row.setAttribute('aria-selected',String(option.selected)); const text = document.createElement('span'); text.className = 'senson-region__option-label'; text.textContent = option.textContent; row.append(text); const check = document.createElementNS('http://www.w3.org/2000/svg','svg'); check.setAttribute('class','senson-region__option-check'); check.setAttribute('viewBox','0 0 12 12'); check.setAttribute('aria-hidden','true'); check.innerHTML = '<path d="m2 6 2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.4"/>'; row.append(check); row.addEventListener('click',event => {event.preventDefault();event.stopPropagation();choose(i);}); list.append(row); });
+            list.addEventListener('mousedown',event => event.preventDefault());
+            button.addEventListener('click',event => {event.preventDefault();event.stopPropagation();list.hidden ? open() : close();});
+            button.addEventListener('keydown',event => { const key = event.key; if(key === 'Tab'){close();return;} if(key === 'Escape' && !list.hidden){event.preventDefault();event.stopPropagation();close();return;} if(['ArrowDown','ArrowUp','Home','End','Enter',' '].includes(key)){event.preventDefault();event.stopPropagation();if(list.hidden){open();return;}if(key === 'Enter' || key === ' '){choose(active);return;}active = key === 'Home' ? 0 : key === 'End' ? options.length - 1 : (active + (key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;highlight();}else if(key.length === 1 && !event.ctrlKey && !event.metaKey){event.preventDefault();const now = Date.now();search = now - searchTime > 700 ? key : search + key;searchTime = now;const i = options.findIndex(option => option.textContent.toLocaleLowerCase().startsWith(search.toLocaleLowerCase()));if(i >= 0){if(list.hidden)open();active = i;highlight();}} });
+            select.addEventListener('change',sync); wrap.append(button,list); wrap.classList.add('is-enhanced'); pickers.push({close,sync}); sync();
+          });
+
           const updateCurrency = () => { currency.textContent = country.selectedOptions[0]?.dataset.currency || ''; };
           country.addEventListener('change', () => {
             updateCurrency();
             const preferred = {JP:'ja',KR:'ko',ES:'es',MX:'es',CL:'es'}[country.value] || 'en';
             language.value = Array.from(language.options).some(option => option.value === preferred) ? preferred : 'en';
+            language.dispatchEvent(new Event('change',{bubbles:true}));
           });
           const panel = this.querySelector('.senson-region-panel');
           let leaveTimer;
-          const close = () => { this.removeAttribute('data-region-open'); trigger.setAttribute('aria-expanded','false'); };
+          const close = () => { closePickers(); this.removeAttribute('data-region-open'); trigger.setAttribute('aria-expanded','false'); };
           const open = () => {
             clearTimeout(leaveTimer);
-            if (!this.hasAttribute('data-region-open')) { form.reset(); updateCurrency(); }
+            if (!this.hasAttribute('data-region-open')) { form.reset(); updateCurrency(); syncPickers(); }
             this.setAttribute('data-region-open',''); trigger.setAttribute('aria-expanded','true');
             if (matchMedia('(max-width:699px)').matches) {
               const top = Math.max(8, Math.min(trigger.getBoundingClientRect().bottom + 8, innerHeight - panel.offsetHeight - 12));
