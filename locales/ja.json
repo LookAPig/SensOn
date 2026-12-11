@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "general": {
@@ -99,6 +108,10 @@
       "available_colors_count": {
         "one": "{{ count }} カラー対応",
         "other": "{{ count }} カラー対応"
+      },
+      "variant_in_cart_count": {
+        "one": "カートに{{ count }}点",
+        "other": "カートに{{ count }}点"
       }
     },
     "gallery": {
@@ -127,7 +140,9 @@
       "price_at_each": "{{ price }}/ユニットで"
     },
     "rating_count": {
-      "other": "{{ count }}件"
+      "other": "{{ count }}件",
+      "zero": "レビューなし",
+      "one": "{{ count }} 件のレビュー"
     },
     "inventory": {
       "in_stock": "在庫あり",
@@ -163,7 +178,8 @@
       "navigate_to": "移動"
     },
     "products_count": {
-      "other": "{{ count }} 製品"
+      "other": "{{ count }} 製品",
+      "one": "{{ count }}点の商品"
     },
     "faceting": {
       "filters": "フィルター",
@@ -206,7 +222,8 @@
       "comment_sent": "あなたのコメントが送信されました。ショップオーナーが承認すると表示されます！",
       "comment_published": "あなたのコメントが掲載されました",
       "count": {
-        "other": "{{ count }} コメント"
+        "other": "{{ count }} コメント",
+        "one": "{{ count }} 件のコメント"
       }
     },
     "prev_next": {
@@ -230,7 +247,11 @@
       "addresses": "住所",
       "logout": "ログアウト",
       "no_orders": "あなたはまだ何も注文していません",
-      "continue_shopping": "ショッピングを開始する"
+      "continue_shopping": "ショッピングを開始する",
+      "orders_count": {
+        "one": "{{ count }} 件の注文",
+        "other": "{{ count }} 件の注文"
+      }
     },
     "login": {
       "title": "ログイン",
@@ -334,7 +355,9 @@
       "empty": "カートが空です",
       "remove_item": "{{ title }}を削除する",
       "item_count": {
-        "other": "{{ count }}個のアイテム"
+        "other": "{{ count }}個のアイテム",
+        "zero": "{{ count }} 件",
+        "one": "{{ count }} 件"
       },
       "continue_shopping": "ショッピングを開始する",
       "weight": "重量",
@@ -399,10 +422,12 @@
       "reset_search": "検索をリセット"
     },
     "results_count": {
-      "other": "{{count}}件"
+      "other": "{{count}}件",
+      "one": "{{ count }} 件の結果"
     },
     "results_count_for_terms": {
-      "other": "「{{ terms }}」の検索結果{{count}}件"
+      "other": "「{{ terms }}」の検索結果{{count}}件",
+      "one": "「{{ terms }}」の検索結果：{{ count }}件"
     }
   },
   "gift_card": {
@@ -556,6 +581,15 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "pending_payment": {
+          "open_test_payment": "テスト決済を開く"
+        }
+      }
     }
   }
 }

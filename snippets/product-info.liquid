@@ -36,6 +36,20 @@
     color: #FFFFFF !important;
     border-radius: 0 8px 8px 0 !important;
   }
+
+  {% if request.page_type == 'product' and product.handle == 'senson-s1-wellness-companion' %}
+    #shopify-section-{{ section.id }} .product-info__block-item[data-block-id="countdown_H8fV6E"] .discount-percentage {
+      background: #F287EC !important;
+      color: #171717 !important;
+      border-radius: 8px 0 0 8px !important;
+    }
+
+    #shopify-section-{{ section.id }} .product-info__block-item[data-block-id="countdown_H8fV6E"] .product-countdown__text {
+      background: #F0F0F0 !important;
+      color: #333333 !important;
+      border-radius: 0 8px 8px 0 !important;
+    }
+  {% endif %}
 </style>
 
 <safe-sticky class="product-info text-{{ alignment }}">

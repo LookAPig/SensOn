@@ -1,5 +1,7 @@
+
 {%- if section.blocks.size > 0 -%}
   {%- unless request.page_type != 'index' and section.settings.show_on_homepage_only -%}
+
     <style>
       :root {
         --announcement-bar-is-sticky: {% if section.settings.enable_sticky %}1{% else %}0{% endif %};
@@ -9,157 +11,442 @@
         #shopify-section-{{ section.id }} {
           position: sticky;
           top: 0;
+          z-index: 30;
         }
 
         .shopify-section--header ~ #shopify-section-{{ section.id }} {
-          top: calc(var(--header-is-sticky, 0) * var(--header-is-visible, 0) * var(--header-height, 0px));
+          top: calc(
+            var(--header-is-sticky, 0) *
+            var(--header-is-visible, 0) *
+            var(--header-height, 0px)
+          );
         }
       {%- endif -%}
 
-      /* 跑马灯容器 */
-      .announcement-bar {
-        padding: 0;
+      /* SensOn Black Friday Announcement Bar */
+
+      #shopify-section-{{ section.id }} .announcement-bar {
+        position: relative;
+        width: 100%;
         overflow: hidden;
+        padding: 0;
         white-space: nowrap;
+
+        background: linear-gradient(
+          to bottom,
+          #EBD391 0%,
+          #F3E4B6 48%,
+          #FFF9E9 100%
+        ) !important;
+
+        color: #000000 !important;
       }
 
-      /* 滚动内容包装器 */
-      .marquee {
-        display: inline-block;
-        white-space: nowrap;
-        animation: marqueeScroll linear infinite;
-        /* 动画时长通过 JS 动态设置，或使用固定值；这里先用变量，后面用内联样式覆盖 */
-        animation-duration: {{ section.settings.scroll_speed }}s;
-      }
+      /* Marquee */
 
-      /* 每个消息块样式（保持原有图标+文字布局） */
-      .marquee-item {
-        display: inline-flex;
-        align-items: center;
-        margin-right: 60px; /* 消息之间的间隔，可自行调整 */
-      }
-
-      .marquee-item .subheading {
+      #shopify-section-{{ section.id }} .marquee {
         display: flex;
         align-items: center;
+        width: max-content;
+        min-width: 100%;
+        white-space: nowrap;
+        will-change: transform;
+
+        animation-name: sensonMarquee-{{ section.id }};
+        animation-duration: {{ section.settings.scroll_speed | default: 20 }}s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        animation-play-state: running;
+
+        opacity: 0;
+      }
+
+      #shopify-section-{{ section.id }} .marquee.is-ready {
+        opacity: 1;
+      }
+
+      #shopify-section-{{ section.id }} .marquee-group {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        width: max-content;
+        white-space: nowrap;
+      }
+
+      #shopify-section-{{ section.id }} .marquee-item {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        white-space: nowrap;
+      }
+
+      /* PC Typography - Compact */
+
+      #shopify-section-{{ section.id }}
+      .marquee-item .subheading {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+
         margin: 0;
-        padding: 0.7rem 0;
+        padding: 6px 0;
+
+        font-family: "Mabry Pro", Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.025em;
+        line-height: 1.3;
+        white-space: nowrap;
+
+        color: #000000 !important;
       }
 
-      .marquee-item svg {
-        margin-right: 4px;
-      }
-
-      /* 无限滚动关键帧 */
-      @keyframes marqueeScroll {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-
-      /* 微暗柔和蜜桃粉渐变 */
-      #shopify-section-{{ section.id }} .announcement-bar {
-        background: linear-gradient(
-          to right,
-          #E8A09A,
-          #ECAE8C,
-          #EBB8C4,
-          #ECAE8C,
-          #E8A09A
-        );
-        color: #FFFFFF;
-      }
+      /* Black Text */
 
       #shopify-section-{{ section.id }} .announcement-bar,
-      #shopify-section-{{ section.id }} .announcement-bar .subheading,
-      #shopify-section-{{ section.id }} .announcement-bar span,
       #shopify-section-{{ section.id }} .announcement-bar p,
-      #shopify-section-{{ section.id }} .announcement-bar .subheading span {
-        color: #FFFFFF;
+      #shopify-section-{{ section.id }} .announcement-bar span,
+      #shopify-section-{{ section.id }} .announcement-bar a,
+      #shopify-section-{{ section.id }} .announcement-bar strong,
+      #shopify-section-{{ section.id }} .announcement-bar b {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
       }
 
-      #shopify-section-{{ section.id }} .announcement-bar svg {
-        fill: none;
+      /* Optional Icons */
+
+      #shopify-section-{{ section.id }} .marquee-item svg {
+        display: inline-block;
+        flex: 0 0 auto;
+        margin-right: 5px;
+        color: #000000 !important;
         stroke: currentColor;
-        color: #FFFFFF;
       }
+
+      /* Automatic Diamond Separator */
+
+      #shopify-section-{{ section.id }}
+      .marquee-item::after {
+        content: "✦";
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+
+        margin: 0 22px;
+
+        color: #000000;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      /* Seamless Animation */
+
+      @keyframes sensonMarquee-{{ section.id }} {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+
+        to {
+          transform: translate3d(
+            calc(-1 * var(--marquee-distance, 0px)),
+            0,
+            0
+          );
+        }
+      }
+
+      /* Mobile Compact Layout */
+
+      @media screen and (max-width: 740px) {
+        #shopify-section-{{ section.id }}
+        .marquee-item .subheading {
+          padding: 5px 0;
+          font-size: 10px;
+          line-height: 1.3;
+        }
+
+        #shopify-section-{{ section.id }}
+        .marquee-item::after {
+          margin: 0 16px;
+          font-size: 9px;
+        }
+      }
+
+      /* Reduced Motion */
+
+      @media (prefers-reduced-motion: reduce) {
+        #shopify-section-{{ section.id }} .marquee {
+          animation: none !important;
+          transform: none !important;
+        }
+      }
+
     </style>
 
     <div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
       <height-observer variable="announcement-bar">
-        <div class="announcement-bar" id="announcement-bar-{{ section.id }}">
-          <div class="marquee" id="marquee-{{ section.id }}">
+
+        <div
+          class="announcement-bar"
+          id="announcement-bar-{{ section.id }}"
+        >
+
+          <div
+            class="marquee"
+            id="marquee-{{ section.id }}"
+          >
+
             {%- capture marquee_content -%}
               {%- for block in section.blocks -%}
                 {%- if block.settings.text != blank -%}
-                  <span class="marquee-item" {{ block.shopify_attributes }}>
+
+                  <div
+                    class="marquee-item"
+                    {{ block.shopify_attributes }}
+                  >
+
                     <p class="subheading subheading-xs">
-                      {%- if block.settings.icon and block.settings.icon != 'null' -%}
-                        {%- render 'icon' with block.settings.icon, width: block.settings.icon_size -%}
+
+                      {%- if block.settings.icon != blank and block.settings.icon != 'null' -%}
+                        {%- render 'icon'
+                          with block.settings.icon,
+                          width: block.settings.icon_size
+                        -%}
                       {%- endif -%}
+
                       <span>{{ block.settings.text }}</span>
+
                     </p>
-                  </span>
+
+                  </div>
+
                 {%- endif -%}
               {%- endfor -%}
             {%- endcapture -%}
-            {{ marquee_content }}
-            {{ marquee_content }}
+
+            <div class="marquee-group" data-original="true">
+              {{ marquee_content }}
+            </div>
+
+            <div class="marquee-group" aria-hidden="true">
+              {{ marquee_content }}
+            </div>
+
           </div>
+
         </div>
+
       </height-observer>
     </div>
 
     <script>
       (function() {
-        const marquee = document.getElementById('marquee-{{ section.id }}');
-        if (!marquee) return;
 
-        // 获取所有原始内容项（注意：由于复制了一份，实际子节点是原始的两倍）
-        const items = marquee.children;
-        if (items.length === 0) return;
+        var sectionId = 'shopify-section-{{ section.id }}';
+        var marqueeId = 'marquee-{{ section.id }}';
+        var barId = 'announcement-bar-{{ section.id }}';
 
-        // 计算原始一组内容的总宽度（取前一半）
-        const halfLength = items.length / 2;
-        let originalWidth = 0;
-        for (let i = 0; i < halfLength; i++) {
-          originalWidth += items[i].offsetWidth;
-          // 加上 margin-right（每个 item 有 margin-right: 60px）
-          if (i < halfLength - 1) originalWidth += 60;
+        function initAnnouncementBar() {
+
+          var sectionElement = document.getElementById(sectionId);
+          var marquee = document.getElementById(marqueeId);
+          var bar = document.getElementById(barId);
+
+          if (!sectionElement || !marquee || !bar) return;
+
+          var originalGroup = marquee.querySelector(
+            '.marquee-group[data-original="true"]'
+          );
+
+          if (!originalGroup) return;
+
+          var speed = {{ section.settings.scroll_speed | default: 20 }};
+
+          speed = Math.max(5, Math.min(60, speed));
+
+          var resizeFrame = null;
+
+          function updateHeight() {
+            document.documentElement.style.setProperty(
+              '--announcement-bar-height',
+              Math.round(sectionElement.clientHeight) + 'px'
+            );
+          }
+
+          function rebuildMarquee() {
+
+            /* Stop animation while measuring */
+
+            marquee.style.animation = 'none';
+            marquee.classList.remove('is-ready');
+
+            /* Remove generated duplicates */
+
+            var groups = marquee.querySelectorAll('.marquee-group');
+
+            for (var i = groups.length - 1; i >= 1; i--) {
+              groups[i].remove();
+            }
+
+            /* Measure original content */
+
+            var originalWidth = originalGroup.getBoundingClientRect().width;
+            var containerWidth = bar.getBoundingClientRect().width;
+
+            if (originalWidth <= 0 || containerWidth <= 0) {
+              marquee.style.animation = 'none';
+              marquee.classList.add('is-ready');
+              updateHeight();
+              return;
+            }
+
+            /*
+              Generate enough copies to fill the viewport
+              throughout the complete animation cycle.
+            */
+
+            var requiredWidth = containerWidth + originalWidth * 2;
+            var totalWidth = originalWidth;
+
+            var copyCount = 0;
+            var maxCopies = 100;
+
+            while (
+              totalWidth < requiredWidth &&
+              copyCount < maxCopies
+            ) {
+
+              var clone = originalGroup.cloneNode(true);
+
+              clone.removeAttribute('data-original');
+              clone.setAttribute('aria-hidden', 'true');
+
+              /* Remove duplicate Shopify editor attributes */
+
+              var cloneBlocks = clone.querySelectorAll(
+                '[data-shopify-editor-block]'
+              );
+
+              cloneBlocks.forEach(function(block) {
+                block.removeAttribute('data-shopify-editor-block');
+              });
+
+              clone.querySelectorAll('[id]').forEach(function(el) {
+                el.removeAttribute('id');
+              });
+
+              marquee.appendChild(clone);
+
+              totalWidth += originalWidth;
+              copyCount++;
+            }
+
+            /*
+              Move by the precise width of
+              one original announcement group.
+            */
+
+            marquee.style.setProperty(
+              '--marquee-distance',
+              originalWidth + 'px'
+            );
+
+            /* Restore selected speed */
+
+            marquee.style.animation = '';
+            marquee.style.animationDuration = speed + 's';
+
+            void marquee.offsetWidth;
+
+            marquee.classList.add('is-ready');
+
+            updateHeight();
+          }
+
+          function scheduleRebuild() {
+            if (resizeFrame !== null) {
+              cancelAnimationFrame(resizeFrame);
+            }
+
+            resizeFrame = requestAnimationFrame(function() {
+              resizeFrame = null;
+              rebuildMarquee();
+            });
+          }
+
+          /* Initial build */
+
+          scheduleRebuild();
+
+          /* Rebuild after fonts load */
+
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function() {
+              scheduleRebuild();
+            });
+          }
+
+          /* Resize handling */
+
+          if (!bar.dataset.resizeBound) {
+            bar.dataset.resizeBound = 'true';
+            window.addEventListener('resize', scheduleRebuild);
+          }
+
+          /* Optional hover pause */
+
+          {% if section.settings.pause_on_hover %}
+
+            if (!bar.dataset.hoverBound) {
+              bar.dataset.hoverBound = 'true';
+
+              bar.addEventListener('mouseenter', function() {
+                marquee.style.animationPlayState = 'paused';
+              });
+
+              bar.addEventListener('mouseleave', function() {
+                marquee.style.animationPlayState = 'running';
+              });
+            }
+
+          {% endif %}
+
         }
 
-        // 获取用户设置的滚动速度（秒），速度值越小滚动越快，这里用速度值控制动画时长：总宽度 / (像素/秒)
-        // 更符合直觉：speed 秒内滚完一整份内容的距离，则动画时长 = speed 秒，但是因为动画移动了 -50%（整份内容的宽度），
-        // 所以动画时长 = speed 秒即可。为了平滑，直接使用 speed 作为动画时长。
-        let speed = {{ section.settings.scroll_speed | default: 20 }};
-        // 避免过小或过大
-        if (speed < 5) speed = 5;
-        if (speed > 60) speed = 60;
-        marquee.style.animationDuration = speed + 's';
+        if (document.readyState === 'loading') {
+          document.addEventListener(
+            'DOMContentLoaded',
+            initAnnouncementBar
+          );
+        } else {
+          initAnnouncementBar();
+        }
 
-        // 如果用户想暂停悬停（可选，通常跑马灯悬停暂停体验更好，默认关闭，需要可开启）
-        const bar = document.getElementById('announcement-bar-{{ section.id }}');
-        {% if section.settings.pause_on_hover %}
-        bar.addEventListener('mouseenter', () => {
-          marquee.style.animationPlayState = 'paused';
-        });
-        bar.addEventListener('mouseleave', () => {
-          marquee.style.animationPlayState = 'running';
-        });
-        {% endif %}
+        /* Shopify Theme Editor */
+
+        document.addEventListener(
+          'shopify:section:load',
+          function(event) {
+
+            var section = document.getElementById(sectionId);
+
+            if (
+              section &&
+              (
+                section === event.target ||
+                section.contains(event.target)
+              )
+            ) {
+              initAnnouncementBar();
+            }
+          }
+        );
+
       })();
     </script>
 
-    <script>
-      // 公告栏高度计算
-      document.documentElement.style.setProperty(
-        '--announcement-bar-height',
-        `${Math.round(document.getElementById('shopify-section-{{ section.id }}').clientHeight)}px`
-      );
-    </script>
   {%- endunless -%}
 {%- endif -%}
 
@@ -222,11 +509,26 @@
           "id": "icon",
           "label": "Icon选项",
           "options": [
-            { "value": "null", "label": "不显示 Icon" },
-            { "value": "global", "label": "global" },
-            { "value": "warranty", "label": "warranty" },
-            { "value": "package", "label": "package" },
-            { "value": "award", "label": "award" }
+            {
+              "value": "null",
+              "label": "不显示 Icon"
+            },
+            {
+              "value": "global",
+              "label": "global"
+            },
+            {
+              "value": "warranty",
+              "label": "warranty"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "award",
+              "label": "award"
+            }
           ],
           "default": "null"
         },
