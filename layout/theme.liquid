@@ -138,6 +138,47 @@
       })();
     </script>
   {%- endif -%}
+  {%- if localization.country.iso_code == 'ES' and request.locale.iso_code == 'en' and regional_languages contains 'es' and request.design_mode == false -%}
+    {%- if request.page_type == 'index' or request.page_type == 'product' or request.page_type == 'collection' -%}
+      <template id="senson-spanish-language-choice">
+        <aside lang="es" aria-label="Idioma de la tienda" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding:12px 20px;background:#f8f8f8;color:#171717;font-size:14px;line-height:1.4">
+          <span>¿Prefieres ver SensOn en español?</span>
+          <a href="/es" style="font-weight:700;text-decoration:underline">Ver en español</a>
+          <button type="button" style="text-decoration:underline">Seguir en inglés</button>
+        </aside>
+      </template>
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const url = new URL(window.location.href);
+          if (url.hostname !== 'senson.ai' || url.searchParams.has('preview_theme_id')) return;
+
+          const choiceKey = 'senson:spanish-language-choice';
+          try {
+            if (window.localStorage.getItem(choiceKey)) return;
+          } catch {
+            // Keep the language choice available when browser storage is unavailable.
+          }
+          const main = document.querySelector('main');
+          if (!main) return;
+          const choice = document.getElementById('senson-spanish-language-choice').content.firstElementChild.cloneNode(true);
+          const spanishLink = choice.querySelector('a');
+          url.pathname = '/es' + (url.pathname === '/' ? '' : url.pathname);
+          spanishLink.href = url.href;
+
+          const dismissChoice = () => {
+            try {
+              window.localStorage.setItem(choiceKey, 'dismissed');
+            } catch {
+              // The button still dismisses the choice for the open page.
+            }
+            choice.remove();
+          };
+          choice.querySelector('button').addEventListener('click', dismissChoice);
+          main.prepend(choice);
+        }, { once: true });
+      </script>
+    {%- endif -%}
+  {%- endif -%}
   </head>
 
   {% liquid
