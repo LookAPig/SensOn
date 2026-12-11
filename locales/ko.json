@@ -564,6 +564,10 @@
       "restart_quiz": "퀴즈 다시 시작",
       "default_result_title": "벨벳 터치",
       "default_result_description": "따뜻한 손길, 고요한 순간, 부담 없이 녹아들게 하는 부드러운 긴장감—부드럽고 천천히 스며드는 감각적인 즐거움을 원합니다."
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "더 보기",
+      "read_less": "접기"
     }
   }
 }

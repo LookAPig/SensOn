@@ -575,6 +575,10 @@
       "restart_quiz": "Reiniciar cuestionario",
       "default_result_title": "Toque de terciopelo",
       "default_result_description": "Anhelas un placer suave, lento y sensorial: manos cálidas, momentos tranquilos y una tensión delicada que te permita dejarte llevar sin presión."
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "Leer más",
+      "read_less": "Leer menos"
     }
   }
 }

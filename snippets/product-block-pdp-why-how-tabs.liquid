@@ -635,7 +635,7 @@
             {%- if block.settings.creator_2_quote != blank -%}
               <p class="pdp-creator-quote creator-quote-wrapper">
                 <span class="creator-quote-text">{{ block.settings.creator_2_quote | escape }}</span>
-                <button type="button" class="creator-read-more-btn">Read More</button>
+                <button type="button" class="creator-read-more-btn">{{ 'sections.pdp_why_how_tabs.read_more' | t }}</button>
               </p>
             {%- endif -%}
             {%- if block.settings.creator_2_avatar != blank
@@ -748,7 +748,7 @@
             {%- if block.settings.creator_3_quote != blank -%}
               <p class="pdp-creator-quote creator-quote-wrapper">
                 <span class="creator-quote-text">{{ block.settings.creator_3_quote | escape }}</span>
-                <button type="button" class="creator-read-more-btn">Read More</button>
+                <button type="button" class="creator-read-more-btn">{{ 'sections.pdp_why_how_tabs.read_more' | t }}</button>
               </p>
             {%- endif -%}
           </div>
@@ -1048,13 +1048,16 @@
       setupCreatorVideos();
       renderSpecsGrid();
 
+      var readMoreText = {{ 'sections.pdp_why_how_tabs.read_more' | t | json }};
+      var readLessText = {{ 'sections.pdp_why_how_tabs.read_less' | t | json }};
+
       root.querySelectorAll('.creator-read-more-btn').forEach(function(btn){
         btn.addEventListener('click', function(){
           var wrapper = btn.closest('.creator-quote-wrapper');
           if (!wrapper) return;
           
           wrapper.classList.toggle('expanded');
-          btn.textContent = wrapper.classList.contains('expanded') ? 'Read Less' : 'Read More';
+          btn.textContent = wrapper.classList.contains('expanded') ? readLessText : readMoreText;
         });
       });
     })();

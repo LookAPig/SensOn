@@ -589,6 +589,10 @@
       "restart_quiz": "クイズをやり直す",
       "default_result_title": "ベルベットタッチ",
       "default_result_description": "温かな手、静かな時間、プレッシャーなくとろけるような優しい緊張感——柔らかくゆっくりとした官能的な快感を求めています。"
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "続きを読む",
+      "read_less": "閉じる"
     }
   },
   "shopify": {
