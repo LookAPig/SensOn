@@ -1,98 +1,138 @@
-{%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-LOCALIZATION SELECTOR COMPONENT
-----------------------------------------------------------------------------------------------------------------------
-
-This component renders a selector for a localization component (either country or locale).
-
-********************************************
-Supported variables
-********************************************
-
-* type: can be either "country" or "locale" (required)
-* show_country_name: for type "country", if set to true the country name is shown
-* show_country_flag: for type "country", if set to true the country flag is shown
-* preferred_alignment
-* id_prefix: an option to help dissociate the ID in case this is included several times in the same section
-{%- endcomment -%}
-
-{%- capture localization_form_id -%}localization-form-{{ id_prefix }}-{{ section.id }}-{{ type }}{%- endcapture -%}
-{%- capture localization_popover_id -%}popover-localization-{{ id_prefix }}-{{ section.id }}-{{ type }}{%- endcapture -%}
-
-{%- case type -%}
-  {%- when 'country' -%}
-    {%- comment -%}
-    ----------------------------------------------------------------------------------------------
-    COUNTRY SELECTOR
-    ----------------------------------------------------------------------------------------------
-    {%- endcomment -%}
-
-    <div class="relative">
-      <button type="button" class="h-stack gap-2" aria-controls="{{ localization_popover_id }}" aria-label="{{ 'general.localization.change_country_accessibility_text' | t | escape }}" aria-expanded="false">
-        {%- if show_country_flag -%}
-          {{- localization.country | image_url: width: 60, format: 'jpg' | image_tag: loading: 'lazy', class: 'country-flag' -}}
-        {%- endif -%}
-
-        {%- if show_country_name -%}
-          <span class="{% if id_prefix == 'secondary-nav' %}subheading subheading-xs{% else %}subheading{% endif %}">
-            {{ localization.country.name }} ({{ localization.country.currency.iso_code }} {% if localization.country.currency.symbol %}{{ localization.country.currency.symbol }}){%- endif -%}
-          </span>
-        {%- else -%}
-          <span class="{% if id_prefix == 'secondary-nav' %}subheading subheading-xs{% else %}subheading{% endif %}">
-            {{ localization.country.currency.iso_code }} {% if localization.country.currency.symbol %}{{ localization.country.currency.symbol }}{%- endif -%}
-          </span>
-        {%- endif -%}
-
-        {%- render 'icon' with 'chevron-down' -%}
-      </button>
-
-      <x-popover id="{{ localization_popover_id }}" class="popover color-scheme color-scheme--{{ settings.default_color_scheme.id }}" {% if preferred_alignment %}preferred-alignment="{{ preferred_alignment }}"{% endif %} {% unless id_prefix == 'secondary-nav' %}preferred-position="above"{% endunless %}>
-        <p slot="header" class="subheading">{{ 'general.localization.country' | t }}</p>
-
-        {%- form 'localization', id: localization_form_id -%}
-          <div class="popover__value-list">
-            {%- for country in localization.available_countries -%}
-              <button type="submit" name="country_code" class="popover__value-option subheading link-faded-reverse" role="option" value="{{ country.iso_code }}" aria-selected="{% if country.iso_code == localization.country.iso_code %}true{% else %}false{% endif %}">
-                {%- if show_country_flag -%}
-                  {{- country | image_url: width: 60, format: 'jpg' | image_tag: loading: 'lazy', class: 'country-flag' -}}
-                {%- endif -%}
-
-                <span>{{- country.name }} ({{ country.currency.iso_code }} {% if country.currency.symbol %}{{ country.currency.symbol }}{%- endif -%})</span>
-              </button>
-            {%- endfor -%}
+{%- comment -%}Combined regional settings. Shopify localization owns country, currency and persisted locale.{%- endcomment -%}
+{%- if type == 'country' -%}
+  {%- liquid
+    assign region_title = 'Regional settings'
+    assign region_ship = 'Ship to'
+    assign region_language = 'Website language'
+    assign region_currency = 'Currency'
+    assign region_save = 'Save'
+    assign region_label = 'Change country and language'
+    case localization.language.iso_code
+      when 'es'
+        assign region_title = 'Configuración regional'
+        assign region_ship = 'País de envío'
+        assign region_language = 'Idioma del sitio'
+        assign region_currency = 'Moneda'
+        assign region_save = 'Guardar'
+        assign region_label = 'Cambiar país e idioma'
+      when 'ja'
+        assign region_title = '地域設定'
+        assign region_ship = '配送先の国'
+        assign region_language = '表示言語'
+        assign region_currency = '通貨'
+        assign region_save = '保存'
+        assign region_label = '国と言語を変更'
+      when 'ko'
+        assign region_title = '지역 설정'
+        assign region_ship = '배송 국가'
+        assign region_language = '사이트 언어'
+        assign region_currency = '통화'
+        assign region_save = '저장'
+        assign region_label = '국가 및 언어 변경'
+    endcase
+    assign region_languages = 'en,es,ja,ko' | split: ','
+  -%}
+  {%- capture region_id -%}senson-region-{{ id_prefix }}-{{ section.id }}{%- endcapture -%}
+  {%- capture region_form_id -%}{{ region_id }}-form{%- endcapture -%}
+  <senson-region class="senson-region">
+    <button type="button" class="senson-region__trigger" aria-controls="{{ region_id }}" aria-label="{{ region_label | escape }}" aria-expanded="false" aria-haspopup="dialog">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19M4.5 6.5h15M4.5 17.5h15"/></svg>
+      <span>{{ localization.country.iso_code }} <span aria-hidden="true">·</span> {{ localization.language.iso_code | upcase }}</span>
+      {%- render 'icon' with 'chevron-down' -%}
+    </button>
+    <x-popover id="{{ region_id }}" class="popover senson-region-popover" preferred-alignment="end" {% unless id_prefix == 'secondary-nav' %}preferred-position="above"{% endunless %}>
+      <p slot="header" class="senson-region__title">{{ region_title }}</p>
+      {%- form 'localization', id: region_form_id -%}
+        <div class="senson-region__fields">
+          <div class="senson-region__field">
+            <label for="{{ region_id }}-country">{{ region_ship }}</label>
+            <div class="senson-region__select-wrap">
+              <select id="{{ region_id }}-country" name="country_code" data-region-country required>
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}" data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+              {%- render 'icon' with 'chevron-down' -%}
+            </div>
           </div>
-        {%- endform -%}
-      </x-popover>
-    </div>
-
-  {%- when 'locale' -%}
-    {%- comment -%}
-    ----------------------------------------------------------------------------------------------
-    LOCALE SELECTOR
-    ----------------------------------------------------------------------------------------------
-    {%- endcomment -%}
-
-    <div class="relative">
-      <button type="button" class="h-stack gap-2" aria-controls="{{ localization_popover_id }}" aria-label="{{ 'general.localization.change_language_accessibility_text' | t | escape }}" aria-expanded="false">
-        <span class="{% if id_prefix == 'secondary-nav' %}subheading subheading-xs{% else %}subheading{% endif %}">
-          {{- localization.language.endonym_name | capitalize -}}
-        </span>
-
-        {%- render 'icon' with 'chevron-down' -%}
-      </button>
-
-      <x-popover id="{{ localization_popover_id }}" class="popover color-scheme color-scheme--{{ settings.default_color_scheme.id }}" {% if preferred_alignment %}preferred-alignment="{{ preferred_alignment }}"{% endif %} {% unless id_prefix == 'secondary-nav' %}preferred-position="above"{% endunless %}>
-        <p slot="header" class="subheading">{{ 'general.localization.language' | t }}</p>
-
-        {%- form 'localization', id: localization_form_id -%}
-          <div class="popover__value-list">
-            {%- for language in localization.available_languages -%}
-              <button type="submit" name="locale_code" class="popover__value-option subheading link-faded-reverse" role="option" value="{{ language.iso_code }}" aria-selected="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}">
-                <span>{{- language.endonym_name | capitalize -}}</span>
-              </button>
-            {%- endfor -%}
+          <div class="senson-region__field">
+            <label for="{{ region_id }}-language">{{ region_language }}</label>
+            <div class="senson-region__select-wrap">
+              <select id="{{ region_id }}-language" name="locale_code" data-region-language required>
+                {%- for language in localization.available_languages -%}
+                  {%- if region_languages contains language.iso_code -%}
+                    <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>{{ language.endonym_name | capitalize | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+              {%- render 'icon' with 'chevron-down' -%}
+            </div>
           </div>
-        {%- endform -%}
-      </x-popover>
-    </div>
-{%- endcase -%}
+          <div class="senson-region__currency"><span>{{ region_currency }}</span><output data-region-currency aria-live="polite">{{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</output></div>
+          <button type="submit" class="senson-region__save">{{ region_save }}</button>
+        </div>
+      {%- endform -%}
+    </x-popover>
+  </senson-region>
+  <style>
+    .senson-region{display:block;min-width:0}
+    .senson-region__trigger{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 10px;border:1px solid #f287ec99;border-radius:10px;font-size:13px;line-height:1.2;white-space:nowrap;cursor:pointer;color:inherit;background:transparent}
+    .senson-region__trigger:hover{border-color:#f287ec;background:#f287ec14}
+    .senson-region__trigger:focus-visible,.senson-region__save:focus-visible{outline:2px solid #f287ec;outline-offset:3px}
+    .senson-region-popover{--background:23 20 25;--text-color:255 255 255;--popover-max-width:340px;color:#fff}
+    .senson-region-popover::part(content){width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);background:#171419;color:#fff;border:1px solid #ffffff40;border-radius:14px;box-shadow:none}
+    .senson-region-popover::part(header){padding:20px 20px 0;border:0;gap:16px}
+    .senson-region-popover::part(body){padding:18px 20px 20px;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain}
+    .senson-region-popover::part(close-button){color:#fff;min-width:32px;min-height:32px}
+    .senson-region__title{margin:0;color:#fff;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:0}
+    .senson-region__fields{display:grid;gap:16px}
+    .senson-region__field{display:grid;gap:7px;min-width:0}
+    .senson-region__field label,.senson-region__currency{font-size:14px;line-height:1.4;letter-spacing:0;color:#fff}
+    .senson-region__select-wrap{position:relative;min-width:0}
+    .senson-region__select-wrap select{display:block;width:100%;min-height:46px;appearance:none;border:1px solid #ffffff66;border-radius:8px;padding:10px 36px 10px 12px;background:#242027;color:#fff;font-family:inherit;font-size:16px;line-height:1.4;text-overflow:ellipsis;cursor:pointer;color-scheme:dark}
+    .senson-region__select-wrap select:focus-visible{outline:2px solid #f287ec;outline-offset:2px}
+    .senson-region__select-wrap>.icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+    .senson-region__currency{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #ffffff33}
+    .senson-region__currency output{font-size:16px;white-space:nowrap}
+    .senson-region__save{width:100%;min-height:46px;border:0;border-radius:8px;background:#f287ec;color:#171419;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;cursor:pointer}
+    .senson-region__save:hover{background:#f69bf0}.senson-region__save:disabled{opacity:.65;cursor:wait}
+    .header__secondary-nav>ul>li:has(.senson-region){display:contents!important}
+    @media(max-width:699px){
+      .header__secondary-nav>ul>li:has(.senson-region) .header__secondary-nav-separator{display:none}
+      .header__secondary-nav .senson-region__trigger{min-height:44px;gap:5px;padding:5px 7px;font-size:12px;border-radius:8px}
+      .header__secondary-nav .senson-region__trigger>svg:first-child{width:16px;height:16px}
+      .senson-region-popover::part(content){width:100%;max-width:100%;max-height:calc(100dvh - 16px);border-radius:16px 16px 0 0}
+      .senson-region-popover::part(header){padding:20px 20px 0}
+      .senson-region-popover::part(body){padding:16px 20px max(20px,env(safe-area-inset-bottom));max-height:calc(100dvh - 100px)}
+    }
+  </style>
+  <script>
+    if (!customElements.get('senson-region')) {
+      customElements.define('senson-region', class extends HTMLElement {
+        connectedCallback() {
+          if (this.initialized) return;
+          this.initialized = true;
+          const form = this.querySelector('form');
+          const country = this.querySelector('[data-region-country]');
+          const language = this.querySelector('[data-region-language]');
+          const currency = this.querySelector('[data-region-currency]');
+          const trigger = this.querySelector('.senson-region__trigger');
+          if (!form || !country || !language || !currency) return;
+          const updateCurrency = () => { currency.textContent = country.selectedOptions[0]?.dataset.currency || ''; };
+          country.addEventListener('change', () => {
+            updateCurrency();
+            const preferred = {JP:'ja',KR:'ko',ES:'es',MX:'es',CL:'es'}[country.value] || 'en';
+            language.value = Array.from(language.options).some(option => option.value === preferred) ? preferred : 'en';
+          });
+          trigger.addEventListener('click', () => {
+            if (trigger.getAttribute('aria-expanded') !== 'true') { form.reset(); updateCurrency(); }
+          });
+          form.addEventListener('submit', () => {
+            const save = this.querySelector('.senson-region__save');
+            if (save) { save.disabled = true; save.setAttribute('aria-busy', 'true'); }
+          });
+        }
+      });
+    }
+  </script>
+{%- endif -%}
