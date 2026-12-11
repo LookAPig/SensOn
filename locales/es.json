@@ -567,6 +567,14 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
+    },
+    "quize": {
+      "back": "Atrás",
+      "next": "Siguiente",
+      "submit": "Enviar",
+      "restart_quiz": "Reiniciar cuestionario",
+      "default_result_title": "Toque de terciopelo",
+      "default_result_description": "Anhelas un placer suave, lento y sensorial: manos cálidas, momentos tranquilos y una tensión delicada que te permita dejarte llevar sin presión."
     }
   }
 }

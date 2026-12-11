@@ -580,6 +580,14 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
+    },
+    "quize": {
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit",
+      "restart_quiz": "Restart Quiz",
+      "default_result_title": "Velvet Touch",
+      "default_result_description": "You crave soft, slow, sensory pleasure—warm hands, quiet moments, and gentle tension that lets you melt without pressure."
     }
   }
 }

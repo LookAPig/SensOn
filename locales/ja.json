@@ -581,6 +581,14 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
+    },
+    "quize": {
+      "back": "戻る",
+      "next": "次へ",
+      "submit": "送信",
+      "restart_quiz": "クイズをやり直す",
+      "default_result_title": "ベルベットタッチ",
+      "default_result_description": "温かな手、静かな時間、プレッシャーなくとろけるような優しい緊張感——柔らかくゆっくりとした官能的な快感を求めています。"
     }
   },
   "shopify": {
