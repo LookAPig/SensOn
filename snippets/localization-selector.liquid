@@ -133,9 +133,9 @@
               this.style.setProperty('--senson-panel-top',top+'px');
             }
           };
-          this.addEventListener('pointerenter',() => { if(matchMedia('(hover:hover) and (pointer:fine)').matches) open(); });
-          this.addEventListener('pointerleave',() => { if(matchMedia('(hover:hover) and (pointer:fine)').matches) leaveTimer=setTimeout(close,140); });
-          trigger.addEventListener('click',(event) => { event.preventDefault(); event.stopPropagation(); if(matchMedia('(hover:hover) and (pointer:fine)').matches) open(); else this.hasAttribute('data-region-open') ? close() : open(); });
+          this.addEventListener('pointerenter',() => { if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) open(); });
+          this.addEventListener('pointerleave',() => { if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) leaveTimer=setTimeout(close,140); });
+          trigger.addEventListener('click',(event) => { event.preventDefault(); event.stopPropagation(); if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) open(); else this.hasAttribute('data-region-open') ? close() : open(); });
           this.querySelector('.senson-region__close').addEventListener('click',close);
           this.addEventListener('keydown',(event) => { if(event.key==='Escape'){close();trigger.focus({preventScroll:true});} });
           this.addEventListener('focusout',(event) => { if(!this.contains(event.relatedTarget))close(); });
