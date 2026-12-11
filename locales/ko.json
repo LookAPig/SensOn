@@ -568,6 +568,13 @@
     "pdp_why_how_tabs": {
       "read_more": "더 보기",
       "read_less": "접기"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "크리에이터 후기",
+      "the_tech": "핵심 기술",
+      "the_senson_edge": "SensOn만의 강점",
+      "real_voices": "실제 후기",
+      "faq": "자주 묻는 질문"
     }
   }
 }

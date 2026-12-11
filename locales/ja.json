@@ -593,6 +593,13 @@
     "pdp_why_how_tabs": {
       "read_more": "続きを読む",
       "read_less": "閉じる"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "クリエイターの声",
+      "the_tech": "テクノロジー",
+      "the_senson_edge": "SensOnの強み",
+      "real_voices": "リアルなレビュー",
+      "faq": "よくある質問"
     }
   },
   "shopify": {

@@ -592,6 +592,13 @@
     "pdp_why_how_tabs": {
       "read_more": "Read More",
       "read_less": "Read Less"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "Creator Buzz",
+      "the_tech": "The Tech",
+      "the_senson_edge": "The SensOn Edge",
+      "real_voices": "Real Voices",
+      "faq": "FAQ"
     }
   }
 }

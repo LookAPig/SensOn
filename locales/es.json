@@ -579,6 +579,13 @@
     "pdp_why_how_tabs": {
       "read_more": "Leer más",
       "read_less": "Leer menos"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "Opiniones de creadores",
+      "the_tech": "La tecnología",
+      "the_senson_edge": "La ventaja de SensOn",
+      "real_voices": "Voces reales",
+      "faq": "Preguntas frecuentes"
     }
   }
 }
