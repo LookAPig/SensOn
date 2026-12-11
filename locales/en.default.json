@@ -554,6 +554,9 @@
       "availability_note": "Available now on the App Store and Web. Other platforms coming soon.",
       "trial_note": "Includes 7-Day Free Trial (Plans from $9.99/mo after)",
       "select_option": "Select Option"
+    },
+    "reviews": {
+      "verified_creator": "Verified Creator"
     }
   },
   "shopify": {

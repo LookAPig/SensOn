@@ -528,7 +528,7 @@
                           {%- unless block.settings.creator_name == blank -%}
                             <p class="reviews_nm">{{ block.settings.creator_name | escape }}</p>
                           {%- endunless -%}
-                          <span class="reviews_tag">Verified Creator</span>
+                          <span class="reviews_tag">{{ 'sections.reviews.verified_creator' | t }}</span>
                         </div>
 
                         {%- if block.settings.creator_desc != blank or block.settings.creator_subs != blank -%}

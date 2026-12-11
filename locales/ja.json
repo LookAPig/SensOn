@@ -563,6 +563,9 @@
       "availability_note": "App StoreおよびWebで今すぐご利用いただけます。その他のプラットフォームも近日公開予定です。",
       "trial_note": "7日間の無料トライアル付き（終了後は月額$9.99〜）",
       "select_option": "オプションを選択"
+    },
+    "reviews": {
+      "verified_creator": "認証済みクリエイター"
     }
   },
   "pagefly": {

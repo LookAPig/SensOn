@@ -549,6 +549,9 @@
       "availability_note": "Disponible ahora en App Store y en la web. Otras plataformas llegarán pronto.",
       "trial_note": "Incluye prueba gratuita de 7 días (planes desde $9.99/mes después)",
       "select_option": "Seleccionar opción"
+    },
+    "reviews": {
+      "verified_creator": "Creador verificado"
     }
   },
   "pagefly": {
