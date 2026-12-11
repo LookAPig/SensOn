@@ -584,6 +584,10 @@
     },
     "reviews": {
       "verified_creator": "認証済みクリエイター"
+    },
+    "ambassador_commission": {
+      "line_1": "1件の販売ごとに最大15%の報酬を獲得",
+      "line_2": "長期的なサブスクリプション継続報酬あり"
     }
   },
   "pagefly": {

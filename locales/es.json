@@ -570,6 +570,10 @@
     },
     "reviews": {
       "verified_creator": "Creador verificado"
+    },
+    "ambassador_commission": {
+      "line_1": "Gana hasta un 15% de comisión en cada venta",
+      "line_2": "Participación continua en suscripciones a largo plazo"
     }
   },
   "pagefly": {

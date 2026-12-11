@@ -559,6 +559,10 @@
     },
     "reviews": {
       "verified_creator": "인증된 크리에이터"
+    },
+    "ambassador_commission": {
+      "line_1": "판매당 최대 15% 커미션 지급",
+      "line_2": "장기 정기 구독 수익 쉐어"
     }
   },
   "pagefly": {

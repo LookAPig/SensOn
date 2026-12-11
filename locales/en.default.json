@@ -575,6 +575,10 @@
     },
     "reviews": {
       "verified_creator": "Verified Creator"
+    },
+    "ambassador_commission": {
+      "line_1": "Earn up to 15% commission on every sale",
+      "line_2": "Long-term recurring subscription share"
     }
   },
   "shopify": {
