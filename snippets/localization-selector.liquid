@@ -112,7 +112,11 @@
     if (!customElements.get('senson-region')) {
       customElements.define('senson-region', class extends HTMLElement {
         connectedCallback() {
-          requestAnimationFrame(() => this.initializeRegion());
+          if (this.ownerDocument.readyState === 'loading') {
+            this.ownerDocument.addEventListener('DOMContentLoaded', () => this.initializeRegion(), { once: true });
+          } else {
+            setTimeout(() => this.initializeRegion(), 0);
+          }
         }
         initializeRegion() {
           if (this.initialized) return;
