@@ -99,6 +99,107 @@
     src="https://www.facebook.com/tr?id=2306517683487628&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
+  {%- comment -%} Suggest the visitor's local storefront language and keep English available. {%- endcomment -%}
+  {%- if request.page_type == 'index' or request.page_type == 'product' or request.page_type == 'collection' -%}
+    <style>
+      .senson-language-choice {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        gap: 8px 20px; padding: 12px 20px; background: #f8f8f8; color: #171717;
+        font-size: 14px; line-height: 1.4; text-align: center;
+      }
+      .senson-language-choice a { color: inherit; text-decoration: underline; }
+      .senson-language-choice a:first-of-type { font-weight: 700; }
+      @media (max-width: 699px) {
+        .senson-language-choice { gap: 2px 20px; padding: 10px 16px; }
+        .senson-language-choice > span { flex-basis: 100%; }
+        .senson-language-choice a { display: inline-flex; align-items: center; min-height: 32px; }
+      }
+    </style>
+    <template id="senson-language-choice">
+      <aside class="senson-language-choice">
+        <span></span>
+        <a data-language="local"></a>
+        <a data-language="en"></a>
+      </aside>
+    </template>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const preview = {{ request.design_mode | json }};
+        const url = new URL(window.location.href);
+        if (!preview && url.hostname !== 'senson.ai') return;
+
+        const languages = {
+          ja: ['ストアの言語', 'SensOnを日本語で表示しますか？', '日本語で見る', '英語で見る'],
+          ko: ['스토어 언어', 'SensOn을 한국어로 보시겠어요?', '한국어로 보기', '영어로 보기'],
+          es: ['Idioma de la tienda', '¿Prefieres ver SensOn en español?', 'Ver en español', 'Ver en inglés']
+        };
+        const countryLanguages = { JP: 'ja', KR: 'ko', ES: 'es', MX: 'es', CL: 'es' };
+        const enabledLanguages = {{ localization.available_languages | map: 'iso_code' | json }};
+        let country = {{ localization.country.iso_code | json }};
+        if (!countryLanguages[country] && !preview) {
+          try {
+            const response = await fetch('/browsing_context_suggestions.json?country%5Benabled%5D=true', { credentials: 'same-origin' });
+            if (!response.ok) return;
+            const context = await response.json();
+            country = context.detected_values?.country?.handle;
+          } catch {
+            return;
+          }
+        }
+        const localLanguage = countryLanguages[country];
+        if (!localLanguage || !enabledLanguages.includes(localLanguage) || !enabledLanguages.includes('en')) return;
+
+        const preferenceKey = 'senson:language-choice:' + country;
+        try {
+          if (!preview && (window.localStorage.getItem(preferenceKey) || (country === 'ES' && window.localStorage.getItem('senson:spanish-language-choice')))) return;
+        } catch {
+          // A disabled preference store does not prevent displaying the chooser.
+        }
+        const main = document.querySelector('main');
+        if (!main) return;
+        const banner = document.getElementById('senson-language-choice').content.firstElementChild.cloneNode(true);
+        const [regionLabel, question, localText, englishText] = languages[localLanguage];
+        banner.lang = localLanguage;
+        banner.setAttribute('aria-label', regionLabel);
+        banner.querySelector('span').textContent = question;
+
+        const currentLanguage = {{ request.locale.iso_code | json }};
+        const prefix = '/' + currentLanguage;
+        const path = url.pathname;
+        const basePath = currentLanguage !== 'en' && (path === prefix || path.startsWith(prefix + '/'))
+          ? path.slice(prefix.length) || '/'
+          : path;
+        const localUrl = new URL(url);
+        localUrl.pathname = '/' + localLanguage + (basePath === '/' ? '' : basePath);
+        const englishUrl = new URL(url);
+        englishUrl.pathname = basePath;
+        const localLink = banner.querySelector('[data-language="local"]');
+        const englishLink = banner.querySelector('[data-language="en"]');
+        localLink.href = localUrl.href;
+        localLink.dataset.language = localLanguage;
+        localLink.textContent = localText;
+        englishLink.href = englishUrl.href;
+        englishLink.textContent = englishText;
+
+        banner.addEventListener('click', (event) => {
+          const link = event.target.closest('a[data-language]');
+          if (!link) return;
+          if (!preview) {
+            try {
+              window.localStorage.setItem(preferenceKey, link.dataset.language);
+            } catch {
+              // Language links still work in browsers that block storage.
+            }
+          }
+          if (link.href === url.href) {
+            event.preventDefault();
+            banner.remove();
+          }
+        });
+        main.prepend(banner);
+      }, { once: true });
+    </script>
+  {%- endif -%}
   </head>
 
   {% liquid

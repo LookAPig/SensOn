@@ -1,98 +1,183 @@
-{%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-LOCALIZATION SELECTOR COMPONENT
-----------------------------------------------------------------------------------------------------------------------
+{%- comment -%}Combined regional settings. Shopify localization owns country, currency and persisted locale.{%- endcomment -%}
+{%- if type == 'country' -%}
+  {%- liquid
+    assign region_title = 'Regional settings'
+    assign region_ship = 'Ship to'
+    assign region_language = 'Language'
 
-This component renders a selector for a localization component (either country or locale).
 
-********************************************
-Supported variables
-********************************************
+    assign region_label = 'Change country and language'
+    case localization.language.iso_code
+      when 'es'
+        assign region_title = 'Configuración regional'
+        assign region_ship = 'País de envío'
+        assign region_language = 'Idioma'
 
-* type: can be either "country" or "locale" (required)
-* show_country_name: for type "country", if set to true the country name is shown
-* show_country_flag: for type "country", if set to true the country flag is shown
-* preferred_alignment
-* id_prefix: an option to help dissociate the ID in case this is included several times in the same section
-{%- endcomment -%}
 
-{%- capture localization_form_id -%}localization-form-{{ id_prefix }}-{{ section.id }}-{{ type }}{%- endcapture -%}
-{%- capture localization_popover_id -%}popover-localization-{{ id_prefix }}-{{ section.id }}-{{ type }}{%- endcapture -%}
+        assign region_label = 'Cambiar país e idioma'
+      when 'ja'
+        assign region_title = '地域設定'
+        assign region_ship = '配送先の国'
+        assign region_language = '言語'
 
-{%- case type -%}
-  {%- when 'country' -%}
-    {%- comment -%}
-    ----------------------------------------------------------------------------------------------
-    COUNTRY SELECTOR
-    ----------------------------------------------------------------------------------------------
-    {%- endcomment -%}
 
-    <div class="relative">
-      <button type="button" class="h-stack gap-2" aria-controls="{{ localization_popover_id }}" aria-label="{{ 'general.localization.change_country_accessibility_text' | t | escape }}" aria-expanded="false">
-        {%- if show_country_flag -%}
-          {{- localization.country | image_url: width: 60, format: 'jpg' | image_tag: loading: 'lazy', class: 'country-flag' -}}
-        {%- endif -%}
+        assign region_label = '国と言語を変更'
+      when 'ko'
+        assign region_title = '지역 설정'
+        assign region_ship = '배송 국가'
+        assign region_language = '언어'
 
-        {%- if show_country_name -%}
-          <span class="{% if id_prefix == 'secondary-nav' %}subheading subheading-xs{% else %}subheading{% endif %}">
-            {{ localization.country.name }} ({{ localization.country.currency.iso_code }} {% if localization.country.currency.symbol %}{{ localization.country.currency.symbol }}){%- endif -%}
-          </span>
-        {%- else -%}
-          <span class="{% if id_prefix == 'secondary-nav' %}subheading subheading-xs{% else %}subheading{% endif %}">
-            {{ localization.country.currency.iso_code }} {% if localization.country.currency.symbol %}{{ localization.country.currency.symbol }}{%- endif -%}
-          </span>
-        {%- endif -%}
 
-        {%- render 'icon' with 'chevron-down' -%}
-      </button>
-
-      <x-popover id="{{ localization_popover_id }}" class="popover color-scheme color-scheme--{{ settings.default_color_scheme.id }}" {% if preferred_alignment %}preferred-alignment="{{ preferred_alignment }}"{% endif %} {% unless id_prefix == 'secondary-nav' %}preferred-position="above"{% endunless %}>
-        <p slot="header" class="subheading">{{ 'general.localization.country' | t }}</p>
-
-        {%- form 'localization', id: localization_form_id -%}
-          <div class="popover__value-list">
-            {%- for country in localization.available_countries -%}
-              <button type="submit" name="country_code" class="popover__value-option subheading link-faded-reverse" role="option" value="{{ country.iso_code }}" aria-selected="{% if country.iso_code == localization.country.iso_code %}true{% else %}false{% endif %}">
-                {%- if show_country_flag -%}
-                  {{- country | image_url: width: 60, format: 'jpg' | image_tag: loading: 'lazy', class: 'country-flag' -}}
-                {%- endif -%}
-
-                <span>{{- country.name }} ({{ country.currency.iso_code }} {% if country.currency.symbol %}{{ country.currency.symbol }}{%- endif -%})</span>
-              </button>
-            {%- endfor -%}
+        assign region_label = '국가 및 언어 변경'
+    endcase
+    assign region_languages = 'en,es,ja,ko' | split: ','
+  -%}
+  {%- capture region_id -%}senson-region-{{ id_prefix }}-{{ section.id }}{%- endcapture -%}
+  {%- capture region_form_id -%}{{ region_id }}-form{%- endcapture -%}
+  <senson-region class="senson-region{% unless id_prefix == 'secondary-nav' %} senson-region--above{% endunless %}">
+    <button type="button" class="senson-region__trigger" aria-controls="{{ region_id }}" aria-label="{{ region_label | escape }}" aria-expanded="false" >
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19M4.5 6.5h15M4.5 17.5h15"/></svg>
+      <span>{{ localization.country.iso_code }} <span aria-hidden="true">·</span> {{ localization.language.iso_code | upcase }}</span>
+      {%- render 'icon' with 'chevron-down' -%}
+    </button>
+    <div id="{{ region_id }}" class="senson-region-panel" role="region" aria-labelledby="{{ region_id }}-title">
+      <div class="senson-region__panel-header"><p id="{{ region_id }}-title" class="senson-region__title">{{ region_title }}</p><button type="button" class="senson-region__close" aria-label="Close"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 2 8 8m0-8-8 8"/></svg></button></div>
+      {%- form 'localization', id: region_form_id -%}
+        <div class="senson-region__fields">
+          <div class="senson-region__field">
+            <label for="{{ region_id }}-country">{{ region_ship }}</label>
+            <div class="senson-region__select-wrap">
+              <select id="{{ region_id }}-country" name="country_code" data-region-country required>
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+              {%- render 'icon' with 'chevron-down' -%}
+            </div>
           </div>
-        {%- endform -%}
-      </x-popover>
-    </div>
-
-  {%- when 'locale' -%}
-    {%- comment -%}
-    ----------------------------------------------------------------------------------------------
-    LOCALE SELECTOR
-    ----------------------------------------------------------------------------------------------
-    {%- endcomment -%}
-
-    <div class="relative">
-      <button type="button" class="h-stack gap-2" aria-controls="{{ localization_popover_id }}" aria-label="{{ 'general.localization.change_language_accessibility_text' | t | escape }}" aria-expanded="false">
-        <span class="{% if id_prefix == 'secondary-nav' %}subheading subheading-xs{% else %}subheading{% endif %}">
-          {{- localization.language.endonym_name | capitalize -}}
-        </span>
-
-        {%- render 'icon' with 'chevron-down' -%}
-      </button>
-
-      <x-popover id="{{ localization_popover_id }}" class="popover color-scheme color-scheme--{{ settings.default_color_scheme.id }}" {% if preferred_alignment %}preferred-alignment="{{ preferred_alignment }}"{% endif %} {% unless id_prefix == 'secondary-nav' %}preferred-position="above"{% endunless %}>
-        <p slot="header" class="subheading">{{ 'general.localization.language' | t }}</p>
-
-        {%- form 'localization', id: localization_form_id -%}
-          <div class="popover__value-list">
-            {%- for language in localization.available_languages -%}
-              <button type="submit" name="locale_code" class="popover__value-option subheading link-faded-reverse" role="option" value="{{ language.iso_code }}" aria-selected="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}">
-                <span>{{- language.endonym_name | capitalize -}}</span>
-              </button>
-            {%- endfor -%}
+          <div class="senson-region__field">
+            <label for="{{ region_id }}-language">{{ region_language }}</label>
+            <div class="senson-region__select-wrap">
+              <select id="{{ region_id }}-language" name="language_code" data-region-language required>
+                {%- for language in localization.available_languages -%}
+                  {%- if region_languages contains language.iso_code -%}
+                    <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>{{ language.endonym_name | capitalize | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+              {%- render 'icon' with 'chevron-down' -%}
+            </div>
           </div>
-        {%- endform -%}
-      </x-popover>
+
+        </div>
+      {%- endform -%}
     </div>
-{%- endcase -%}
+  </senson-region>
+  <style>
+.senson-region{position:relative;display:block;min-width:0;font-family:MabryPro,"MabryPro-Regular",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit}
+.senson-region button,.senson-region select{font-family:inherit}
+.senson-region__trigger{position:relative;display:flex;align-items:center;gap:5px;min-height:32px;padding:0 3px;border:0;background:transparent;color:inherit;font-size:12px;font-weight:400;line-height:1.2;white-space:nowrap;cursor:pointer}.senson-region__trigger>svg:first-child{width:15px;height:15px}.senson-region__trigger>.icon{width:8px}.senson-region__trigger:hover{color:#f287ec}
+.senson-region-panel{display:none;position:absolute;z-index:80;top:calc(100% + 6px);right:0;width:240px;max-width:calc(100vw - 24px);padding:10px 12px;background:#000;color:#fff;border:0;border-radius:0;box-shadow:none;text-align:left;font-family:inherit}
+.senson-region[data-region-open]>.senson-region-panel{display:block}.senson-region--above>.senson-region-panel{top:auto;bottom:calc(100% + 6px)}.senson-region-panel:before{content:"";position:absolute;inset-inline:0;top:-7px;height:7px;background:transparent}.senson-region--above>.senson-region-panel:before{top:auto;bottom:-7px}
+.senson-region__panel-header{display:none}.senson-region__fields{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:5px}
+.senson-region__field{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;min-width:0}.senson-region__field label{color:#c8c1ca;font-size:11px;line-height:1.3;letter-spacing:0}
+.senson-region__select-wrap{position:relative;min-width:0}.senson-region__select-wrap>.icon{position:absolute;right:5px;top:50%;transform:translateY(-50%);pointer-events:none;width:8px;z-index:1;color:#c8c1ca}
+.senson-region__select-wrap select{width:100%;min-height:30px;border:0;background:#000;color:#fff;font-size:13px}.senson-region__select-wrap.is-enhanced select{display:none!important}
+.senson-region__choice{display:flex;align-items:center;width:100%;min-height:30px;padding:5px 21px 5px 7px;border:0;border-radius:0;background:#000;color:#fff;font-size:13px;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}.senson-region__choice-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.senson-region__choice:hover,.senson-region__choice[aria-expanded="true"]{color:#f287ec}
+.senson-region__choice:focus-visible,.senson-region__trigger:focus-visible{outline:1px solid #f287ec;outline-offset:2px}
+.senson-region__options{position:absolute;z-index:90;top:calc(100% + 2px);right:0;left:0;max-height:140px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin:0;padding:3px 0;list-style:none;background:#000;outline:1px solid #f287ec33;border:0;border-radius:0;box-shadow:none;scrollbar-width:thin;scrollbar-color:#f287ec66 #000}
+.senson-region__options[hidden]{display:none!important}.senson-region__options.opens-up{top:auto;bottom:calc(100% + 2px)}.senson-region__options::-webkit-scrollbar{width:3px}.senson-region__options::-webkit-scrollbar-track{background:#000}.senson-region__options::-webkit-scrollbar-thumb{background:#f287ec66}
+.senson-region__option{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:28px;padding:5px 8px;border:0;border-radius:0;background:transparent;color:#fff;font-size:13px;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}.senson-region__option-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.senson-region__option-check{width:11px;height:11px;flex-shrink:0;opacity:0}.senson-region__option[aria-selected="true"]{color:#f287ec}.senson-region__option[aria-selected="true"] .senson-region__option-check{opacity:1}.senson-region__option:hover,.senson-region__option.is-active{background:#f287ec12;color:#f287ec}
+
+
+.header__secondary-nav>ul>li:has(.senson-region){display:contents!important}
+@media(max-width:699px){.header__secondary-nav>ul>li:has(.senson-region) .header__secondary-nav-separator{display:none}.header__secondary-nav .senson-region__trigger{font-size:11px}.senson-region:not(.senson-region--above)>.senson-region-panel{position:fixed;top:var(--senson-panel-top,72px);right:12px;left:auto;bottom:auto}.senson-region--above>.senson-region-panel{right:auto;left:0;bottom:calc(100% + 8px)}.senson-region__choice,.senson-region__option{min-height:32px;font-size:13px}.senson-region__options{max-height:156px}}
+@media(max-width:374px){.header__secondary-nav .header__app-link{display:none}}
+</style>
+  <script>
+    if (!customElements.get('senson-region')) {
+      customElements.define('senson-region', class extends HTMLElement {
+        connectedCallback() {
+          if (this.ownerDocument.readyState === 'loading') {
+            this.ownerDocument.addEventListener('DOMContentLoaded', () => this.initializeRegion(), { once: true });
+          } else {
+            setTimeout(() => this.initializeRegion(), 0);
+          }
+        }
+        initializeRegion() {
+          if (this.initialized) return;
+          const form = this.querySelector('form');
+          const country = this.querySelector('[data-region-country]');
+          const language = this.querySelector('[data-region-language]');
+
+          const trigger = this.querySelector('.senson-region__trigger');
+          if (!form || !country || !language || !trigger) return;
+          this.initialized = true;
+          const pickers = [];
+          const closePickers = () => pickers.forEach(p => p.close());
+          const syncPickers = () => pickers.forEach(p => p.sync());
+          [country, language].forEach(select => {
+            const wrap = select.parentElement;
+            const label = form.querySelector('label[for="' + select.id + '"]');
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'senson-region__choice';
+            button.id = select.id + '-choice'; button.setAttribute('role','combobox');
+            button.setAttribute('aria-label',label?.textContent || select.name);
+            button.setAttribute('aria-haspopup','listbox'); button.setAttribute('aria-expanded','false');
+            const value = document.createElement('span'); value.className = 'senson-region__choice-value'; button.append(value);
+            const list = document.createElement('div'); list.className = 'senson-region__options'; list.id = select.id + '-options'; list.setAttribute('role','listbox'); list.setAttribute('aria-label',label?.textContent || select.name); list.hidden = true;
+            button.setAttribute('aria-controls',list.id);
+            if(label) label.htmlFor = button.id;
+            select.setAttribute('aria-hidden','true'); select.tabIndex = -1;
+            const options = Array.from(select.options); let active = select.selectedIndex; let search = ''; let searchTime = 0;
+            const close = () => { list.hidden = true; button.setAttribute('aria-expanded','false'); button.removeAttribute('aria-activedescendant'); };
+            const sync = () => { value.textContent = select.selectedOptions[0]?.textContent || ''; Array.from(list.children).forEach((row,i) => row.setAttribute('aria-selected',String(i === select.selectedIndex))); };
+            const highlight = () => { Array.from(list.children).forEach((row,i) => row.classList.toggle('is-active',i === active)); const row = list.children[active]; if(row){button.setAttribute('aria-activedescendant',row.id);list.scrollTop = Math.max(0,row.offsetTop - list.clientHeight / 2 + row.offsetHeight / 2);} };
+            const open = () => { closePickers(); active = select.selectedIndex; list.hidden = false; button.setAttribute('aria-expanded','true'); const rect = button.getBoundingClientRect(); const limit = matchMedia('(max-width:699px)').matches ? 156 : 140; const below = innerHeight - rect.bottom - 10; const above = rect.top - 10; const up = this.classList.contains('senson-region--above') || (below < limit && above > below); list.classList.toggle('opens-up',up); list.style.maxHeight = Math.max(70,Math.min(limit,up ? above : below)) + 'px'; highlight(); };
+            const choose = i => { if(i === select.selectedIndex){close();button.focus({preventScroll:true});return;} select.selectedIndex = i; select.dispatchEvent(new Event('change',{bubbles:true})); sync(); close(); submitSelection(); };
+            options.forEach((option,i) => { const row = document.createElement('button'); row.type = 'button'; row.className = 'senson-region__option'; row.id = list.id + '-' + i; row.tabIndex = -1; row.setAttribute('role','option'); row.setAttribute('aria-selected',String(option.selected)); const text = document.createElement('span'); text.className = 'senson-region__option-label'; text.textContent = option.textContent; row.append(text); const check = document.createElementNS('http://www.w3.org/2000/svg','svg'); check.setAttribute('class','senson-region__option-check'); check.setAttribute('viewBox','0 0 12 12'); check.setAttribute('aria-hidden','true'); check.innerHTML = '<path d="m2 6 2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.4"/>'; row.append(check); row.addEventListener('click',event => {event.preventDefault();event.stopPropagation();choose(i);}); list.append(row); });
+            list.addEventListener('mousedown',event => event.preventDefault());
+            button.addEventListener('click',event => {event.preventDefault();event.stopPropagation();list.hidden ? open() : close();});
+            button.addEventListener('keydown',event => { const key = event.key; if(key === 'Tab'){close();return;} if(key === 'Escape' && !list.hidden){event.preventDefault();event.stopPropagation();close();return;} if(['ArrowDown','ArrowUp','Home','End','Enter',' '].includes(key)){event.preventDefault();event.stopPropagation();if(list.hidden){open();return;}if(key === 'Enter' || key === ' '){choose(active);return;}active = key === 'Home' ? 0 : key === 'End' ? options.length - 1 : (active + (key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;highlight();}else if(key.length === 1 && !event.ctrlKey && !event.metaKey){event.preventDefault();const now = Date.now();search = now - searchTime > 700 ? key : search + key;searchTime = now;const i = options.findIndex(option => option.textContent.toLocaleLowerCase().startsWith(search.toLocaleLowerCase()));if(i >= 0){if(list.hidden)open();active = i;highlight();}} });
+            select.addEventListener('change',sync); wrap.append(button,list); wrap.classList.add('is-enhanced'); pickers.push({close,sync}); sync();
+          });
+
+          country.addEventListener('change', () => {
+            const preferred = {JP:'ja',KR:'ko',ES:'es',MX:'es',CL:'es'}[country.value] || 'en';
+            language.value = Array.from(language.options).some(option => option.value === preferred) ? preferred : 'en';
+            language.dispatchEvent(new Event('change',{bubbles:true}));
+          });
+          const panel = this.querySelector('.senson-region-panel');
+          let leaveTimer;
+          const close = () => { closePickers(); this.removeAttribute('data-region-open'); trigger.setAttribute('aria-expanded','false'); };
+          const open = () => {
+            clearTimeout(leaveTimer);
+            if (!this.hasAttribute('data-region-open')) { form.reset(); syncPickers(); }
+            this.setAttribute('data-region-open',''); trigger.setAttribute('aria-expanded','true');
+            if (matchMedia('(max-width:699px)').matches) {
+              const top = Math.max(8, Math.min(trigger.getBoundingClientRect().bottom + 8, innerHeight - panel.offsetHeight - 12));
+              this.style.setProperty('--senson-panel-top',top+'px');
+            }
+          };
+          this.addEventListener('pointerenter',() => { if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) open(); });
+          this.addEventListener('pointerleave',() => { if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) leaveTimer=setTimeout(close,140); });
+          trigger.addEventListener('click',(event) => { event.preventDefault(); event.stopPropagation(); if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) open(); else this.hasAttribute('data-region-open') ? close() : open(); });
+          this.querySelector('.senson-region__close').addEventListener('click',close);
+          this.addEventListener('keydown',(event) => { if(event.key==='Escape'){close();trigger.focus({preventScroll:true});} });
+          this.addEventListener('focusout',(event) => { if(event.relatedTarget && !this.contains(event.relatedTarget))close(); });
+          document.addEventListener('pointerdown',(event) => { if(!this.contains(event.target))close(); });
+          addEventListener('resize',close);
+          let submitting = false;
+          const submitSelection = () => {
+            if (submitting || !form.reportValidity()) return;
+            submitting = true;
+            form.setAttribute('aria-busy','true');
+            this.querySelectorAll('.senson-region__choice').forEach(button => button.disabled = true);
+            form.submit();
+          };
+          form.addEventListener('submit',event => {event.preventDefault();event.stopPropagation();submitSelection();});
+        }
+      });
+    }
+  </script>
+{%- endif -%}
