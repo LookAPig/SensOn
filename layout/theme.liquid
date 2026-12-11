@@ -99,81 +99,88 @@
     src="https://www.facebook.com/tr?id=2306517683487628&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
-  {%- comment -%} Default storefront language by resolved Shopify country. {%- endcomment -%}
+  {%- comment -%} Offer the published local language and English for each supported country. {%- endcomment -%}
   {%- liquid
-    assign regional_language = blank
+    assign country_language = blank
     case localization.country.iso_code
+      when 'JP'
+        assign country_language = 'ja'
+        assign language_question = 'SensOnを日本語で表示しますか？'
+        assign local_language_label = '日本語で見る'
+        assign english_label = '英語で見る'
+        assign language_region_label = 'ストアの言語'
       when 'KR'
-        assign regional_language = 'ko'
-      when 'MX', 'CL'
-        assign regional_language = 'es'
+        assign country_language = 'ko'
+        assign language_question = 'SensOn을 한국어로 보시겠어요?'
+        assign local_language_label = '한국어로 보기'
+        assign english_label = '영어로 보기'
+        assign language_region_label = '스토어 언어'
+      when 'ES', 'MX', 'CL'
+        assign country_language = 'es'
+        assign language_question = '¿Prefieres ver SensOn en español?'
+        assign local_language_label = 'Ver en español'
+        assign english_label = 'Ver en inglés'
+        assign language_region_label = 'Idioma de la tienda'
     endcase
-    assign regional_languages = localization.available_languages | map: 'iso_code'
+    assign market_languages = localization.available_languages | map: 'iso_code'
   -%}
-  {%- if regional_language != blank and regional_languages contains regional_language and request.design_mode == false -%}
-    <script id="senson-regional-language">
-      (() => {
-        const url = new URL(window.location.href);
-        const country = {{ localization.country.iso_code | json }};
-        const language = {{ regional_language | json }};
-        const currentLanguage = {{ request.locale.iso_code | json }};
-        const pageType = {{ request.page_type | json }};
-        if (url.hostname !== 'senson.ai' || url.searchParams.has('preview_theme_id')) return;
-
-        const preferenceKey = 'senson:regional-language:' + country;
-        const canRedirect = pageType === 'index' || pageType === 'product' || pageType === 'collection';
-        try {
-          if (window.localStorage.getItem(preferenceKey)) return;
-          if (currentLanguage !== 'en') {
-            window.localStorage.setItem(preferenceKey, 'visited');
-            return;
-          }
-          if (!canRedirect) return;
-          window.localStorage.setItem(preferenceKey, 'visited');
-        } catch {
-          return;
-        }
-        url.pathname = '/' + language + (url.pathname === '/' ? '' : url.pathname);
-        window.location.replace(url.href);
-      })();
-    </script>
-  {%- endif -%}
-  {%- if localization.country.iso_code == 'ES' and request.locale.iso_code == 'en' and regional_languages contains 'es' and request.design_mode == false -%}
+  {%- if country_language != blank and market_languages contains country_language and market_languages contains 'en' and request.design_mode == false -%}
     {%- if request.page_type == 'index' or request.page_type == 'product' or request.page_type == 'collection' -%}
-      <template id="senson-spanish-language-choice">
-        <aside lang="es" aria-label="Idioma de la tienda" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding:12px 20px;background:#f8f8f8;color:#171717;font-size:14px;line-height:1.4">
-          <span>¿Prefieres ver SensOn en español?</span>
-          <a href="/es" style="font-weight:700;text-decoration:underline">Ver en español</a>
-          <button type="button" style="text-decoration:underline">Seguir en inglés</button>
+      <template id="senson-language-choice">
+        <aside lang="{{ country_language }}" aria-label="{{ language_region_label | escape }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding:12px 20px;background:#f8f8f8;color:#171717;font-size:14px;line-height:1.4">
+          <span>{{ language_question | escape }}</span>
+          <a data-language="{{ country_language }}" href="/{{ country_language }}" style="font-weight:700;text-decoration:underline">{{ local_language_label | escape }}</a>
+          <a data-language="en" href="/" style="text-decoration:underline">{{ english_label | escape }}</a>
         </aside>
       </template>
       <script>
         document.addEventListener('DOMContentLoaded', () => {
-          const url = new URL(window.location.href);
-          if (url.hostname !== 'senson.ai' || url.searchParams.has('preview_theme_id')) return;
+          const currentUrl = new URL(window.location.href);
+          if (currentUrl.hostname !== 'senson.ai' || currentUrl.searchParams.has('preview_theme_id')) return;
 
-          const choiceKey = 'senson:spanish-language-choice';
+          const country = {{ localization.country.iso_code | json }};
+          const countryLanguage = {{ country_language | json }};
+          const selectionKey = 'senson:language-choice:' + country;
+          const legacySpainKey = 'senson:spanish-language-choice';
           try {
-            if (window.localStorage.getItem(choiceKey)) return;
+            if (window.localStorage.getItem(selectionKey) || (country === 'ES' && window.localStorage.getItem(legacySpainKey))) return;
           } catch {
-            // Keep the language choice available when browser storage is unavailable.
+            // Keep the language choice available if storage is unavailable.
           }
+
           const main = document.querySelector('main');
           if (!main) return;
-          const choice = document.getElementById('senson-spanish-language-choice').content.firstElementChild.cloneNode(true);
-          const spanishLink = choice.querySelector('a');
-          url.pathname = '/es' + (url.pathname === '/' ? '' : url.pathname);
-          spanishLink.href = url.href;
+          const choice = document.getElementById('senson-language-choice').content.firstElementChild.cloneNode(true);
+          const currentLanguage = {{ request.locale.iso_code | json }};
+          const currentPrefix = '/' + currentLanguage;
+          const pathname = currentUrl.pathname;
+          const basePath = currentLanguage !== 'en' && (pathname === currentPrefix || pathname.startsWith(currentPrefix + '/'))
+            ? pathname.slice(currentPrefix.length) || '/'
+            : pathname;
 
-          const dismissChoice = () => {
+          const localUrl = new URL(currentUrl.href);
+          localUrl.pathname = '/' + countryLanguage + (basePath === '/' ? '' : basePath);
+          const englishUrl = new URL(currentUrl.href);
+          englishUrl.pathname = basePath;
+
+          const localLink = choice.querySelector('[data-language="' + countryLanguage + '"]');
+          const englishLink = choice.querySelector('[data-language="en"]');
+          localLink.href = localUrl.href;
+          englishLink.href = englishUrl.href;
+
+          choice.addEventListener('click', (event) => {
+            const link = event.target.closest('a[data-language]');
+            if (!link) return;
             try {
-              window.localStorage.setItem(choiceKey, 'dismissed');
+              window.localStorage.setItem(selectionKey, link.dataset.language);
             } catch {
-              // The button still dismisses the choice for the open page.
+              // Navigation still works if storage is unavailable.
             }
-            choice.remove();
-          };
-          choice.querySelector('button').addEventListener('click', dismissChoice);
+            if (link.href === currentUrl.href) {
+              event.preventDefault();
+              choice.remove();
+            }
+          });
           main.prepend(choice);
         }, { once: true });
       </script>
