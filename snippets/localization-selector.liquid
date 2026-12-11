@@ -69,7 +69,7 @@
             </div>
           </div>
           <div class="senson-region__currency"><span>{{ region_currency }}</span><output data-region-currency aria-live="polite">{{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</output></div>
-          <button type="submit" class="senson-region__save">{{ region_save }}</button>
+          <button type="button" class="senson-region__save">{{ region_save }}</button>
         </div>
       {%- endform -%}
     </x-popover>
@@ -128,12 +128,16 @@
           trigger.addEventListener('click', () => {
             if (trigger.getAttribute('aria-expanded') !== 'true') { form.reset(); updateCurrency(); }
           });
-          form.addEventListener('submit', (event) => {
+          const save = this.querySelector('.senson-region__save');
+          const submit = (event) => {
             event.preventDefault();
-            const save = this.querySelector('.senson-region__save');
+            event.stopPropagation();
+            if (!form.reportValidity()) return;
             if (save) { save.disabled = true; save.setAttribute('aria-busy', 'true'); }
             form.submit();
-          });
+          };
+          save?.addEventListener('click', submit);
+          form.addEventListener('submit', submit);
         }
       });
     }
