@@ -538,7 +538,25 @@
     },
     "pdp_why_how_tabs": {
       "read_more": "Read More",
-      "read_less": "Read Less"
+      "read_less": "Read Less",
+      "specs": {
+        "materials": "Materials",
+        "materials_value": "FDA-grade, REACH-compliant body-safe silicone & ABS",
+        "waterproof_rating": "Waterproof Rating",
+        "waterproof_rating_value": "IPX6 (Splash-proof; do not submerge)",
+        "battery_life": "Battery Life",
+        "battery_life_value": "Up to 90 mins (at max intensity)",
+        "connectivity": "Connectivity",
+        "connectivity_value": "Bluetooth",
+        "charging": "Charging",
+        "charging_value": "USB-C (Charging case included)",
+        "noise_level": "Noise Level",
+        "noise_level_value": "<55 dB (Whisper-quiet)",
+        "charging_time": "Charging Time",
+        "charging_time_value": "~2 hours",
+        "weight": "Weight",
+        "weight_value": "Unit: 513g (Includes 2x Nipple Stimulators, 56g) | Total: 891g"
+      }
     },
     "pdp_sticky_nav": {
       "creator_buzz": "Creator Buzz",

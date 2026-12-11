@@ -522,7 +522,25 @@
     },
     "pdp_why_how_tabs": {
       "read_more": "더 보기",
-      "read_less": "접기"
+      "read_less": "접기",
+      "specs": {
+        "materials": "소재",
+        "materials_value": "FDA 등급, REACH 기준 충족 인체 무해 실리콘 & ABS",
+        "waterproof_rating": "방수 등급",
+        "waterproof_rating_value": "IPX6 (생활 방수, 침수 불가)",
+        "battery_life": "배터리 사용 시간",
+        "battery_life_value": "최대 90분 (최대 강도 기준)",
+        "connectivity": "연결 방식",
+        "connectivity_value": "Bluetooth",
+        "charging": "충전 방식",
+        "charging_value": "USB-C (충전 케이스 포함)",
+        "noise_level": "소음 수준",
+        "noise_level_value": "55 dB 미만 (저소음)",
+        "charging_time": "충전 시간",
+        "charging_time_value": "약 2시간",
+        "weight": "무게",
+        "weight_value": "본체: 513g (니플 스티뮬레이터 2개, 56g 포함) | 총 무게: 891g"
+      }
     },
     "pdp_sticky_nav": {
       "creator_buzz": "크리에이터 후기",

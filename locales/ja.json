@@ -547,7 +547,25 @@
     },
     "pdp_why_how_tabs": {
       "read_more": "続きを読む",
-      "read_less": "閉じる"
+      "read_less": "閉じる",
+      "specs": {
+        "materials": "素材",
+        "materials_value": "FDA基準・REACH準拠のボディセーフシリコン＆ABS",
+        "waterproof_rating": "防水等級",
+        "waterproof_rating_value": "IPX6（防滴仕様・水没不可）",
+        "battery_life": "バッテリー持続時間",
+        "battery_life_value": "最大90分（最大強度時）",
+        "connectivity": "接続方式",
+        "connectivity_value": "Bluetooth",
+        "charging": "充電方式",
+        "charging_value": "USB-C（充電ケース付属）",
+        "noise_level": "静音性",
+        "noise_level_value": "55 dB未満（ささやき声レベル）",
+        "charging_time": "充電時間",
+        "charging_time_value": "約2時間",
+        "weight": "重量",
+        "weight_value": "本体：513g（ニップルスティミュレーター2個・56g含む）｜総重量：891g"
+      }
     },
     "pdp_sticky_nav": {
       "creator_buzz": "クリエイターの声",

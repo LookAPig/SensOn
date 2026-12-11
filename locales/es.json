@@ -533,7 +533,25 @@
     },
     "pdp_why_how_tabs": {
       "read_more": "Leer más",
-      "read_less": "Leer menos"
+      "read_less": "Leer menos",
+      "specs": {
+        "materials": "Materiales",
+        "materials_value": "Silicona segura para el cuerpo grado FDA, conforme a REACH y ABS",
+        "waterproof_rating": "Grado de impermeabilidad",
+        "waterproof_rating_value": "IPX6 (Resistente a salpicaduras; no sumergir)",
+        "battery_life": "Duración de la batería",
+        "battery_life_value": "Hasta 90 min (a máxima intensidad)",
+        "connectivity": "Conectividad",
+        "connectivity_value": "Bluetooth",
+        "charging": "Carga",
+        "charging_value": "USB-C (Estuche de carga incluido)",
+        "noise_level": "Nivel de ruido",
+        "noise_level_value": "<55 dB (Ultrasilencioso)",
+        "charging_time": "Tiempo de carga",
+        "charging_time_value": "~2 horas",
+        "weight": "Peso",
+        "weight_value": "Unidad: 513g (Incluye 2 estimuladores de pezones, 56g) | Total: 891g"
+      }
     },
     "pdp_sticky_nav": {
       "creator_buzz": "Opiniones de creadores",
