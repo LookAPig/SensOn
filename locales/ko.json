@@ -530,6 +530,13 @@
       "the_senson_edge": "SensOn만의 강점",
       "real_voices": "실제 후기",
       "faq": "자주 묻는 질문"
+    },
+    "pdp_add_to_cart": {
+      "add_to_cart": "장바구니에 담기",
+      "buy_now": "지금 구매하기",
+      "sold_out": "품절",
+      "availability_note": "지금 App Store와 웹에서 이용 가능합니다. 다른 플랫폼도 곧 지원될 예정입니다.",
+      "trial_note": "7일 무료 체험 포함 (체험 후 월 $9.99부터)"
     }
   },
   "pagefly": {

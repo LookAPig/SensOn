@@ -546,6 +546,13 @@
       "the_senson_edge": "The SensOn Edge",
       "real_voices": "Real Voices",
       "faq": "FAQ"
+    },
+    "pdp_add_to_cart": {
+      "add_to_cart": "Add to Cart",
+      "buy_now": "Buy Now",
+      "sold_out": "Sold Out",
+      "availability_note": "Available now on the App Store and Web. Other platforms coming soon.",
+      "trial_note": "Includes 7-Day Free Trial (Plans from $9.99/mo after)"
     }
   },
   "shopify": {
