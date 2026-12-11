@@ -58,7 +58,7 @@
           <div class="senson-region__field">
             <label for="{{ region_id }}-language">{{ region_language }}</label>
             <div class="senson-region__select-wrap">
-              <select id="{{ region_id }}-language" name="locale_code" data-region-language required>
+              <select id="{{ region_id }}-language" name="language_code" data-region-language required>
                 {%- for language in localization.available_languages -%}
                   {%- if region_languages contains language.iso_code -%}
                     <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>{{ language.endonym_name | capitalize | escape }}</option>
