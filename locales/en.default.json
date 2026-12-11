@@ -527,6 +527,25 @@
       "remove": "Remove",
       "remove_all": "Remove all",
       "volume_pricing_available": "Volume pricing available"
+    },
+    "quize": {
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit",
+      "restart_quiz": "Restart Quiz",
+      "default_result_title": "Velvet Touch",
+      "default_result_description": "You crave soft, slow, sensory pleasure—warm hands, quiet moments, and gentle tension that lets you melt without pressure."
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "Read More",
+      "read_less": "Read Less"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "Creator Buzz",
+      "the_tech": "The Tech",
+      "the_senson_edge": "The SensOn Edge",
+      "real_voices": "Real Voices",
+      "faq": "FAQ"
     }
   },
   "shopify": {
@@ -580,25 +599,6 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
-    },
-    "quize": {
-      "back": "Back",
-      "next": "Next",
-      "submit": "Submit",
-      "restart_quiz": "Restart Quiz",
-      "default_result_title": "Velvet Touch",
-      "default_result_description": "You crave soft, slow, sensory pleasure—warm hands, quiet moments, and gentle tension that lets you melt without pressure."
-    },
-    "pdp_why_how_tabs": {
-      "read_more": "Read More",
-      "read_less": "Read Less"
-    },
-    "pdp_sticky_nav": {
-      "creator_buzz": "Creator Buzz",
-      "the_tech": "The Tech",
-      "the_senson_edge": "The SensOn Edge",
-      "real_voices": "Real Voices",
-      "faq": "FAQ"
     }
   }
 }

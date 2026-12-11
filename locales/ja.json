@@ -536,6 +536,25 @@
       "remove": "削除",
       "remove_all": "すべて削除",
       "volume_pricing_available": "ボリューム価格が利用可能"
+    },
+    "quize": {
+      "back": "戻る",
+      "next": "次へ",
+      "submit": "送信",
+      "restart_quiz": "クイズをやり直す",
+      "default_result_title": "ベルベットタッチ",
+      "default_result_description": "温かな手、静かな時間、プレッシャーなくとろけるような優しい緊張感——柔らかくゆっくりとした官能的な快感を求めています。"
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "続きを読む",
+      "read_less": "閉じる"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "クリエイターの声",
+      "the_tech": "テクノロジー",
+      "the_senson_edge": "SensOnの強み",
+      "real_voices": "リアルなレビュー",
+      "faq": "よくある質問"
     }
   },
   "pagefly": {
@@ -581,25 +600,6 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
-    },
-    "quize": {
-      "back": "戻る",
-      "next": "次へ",
-      "submit": "送信",
-      "restart_quiz": "クイズをやり直す",
-      "default_result_title": "ベルベットタッチ",
-      "default_result_description": "温かな手、静かな時間、プレッシャーなくとろけるような優しい緊張感——柔らかくゆっくりとした官能的な快感を求めています。"
-    },
-    "pdp_why_how_tabs": {
-      "read_more": "続きを読む",
-      "read_less": "閉じる"
-    },
-    "pdp_sticky_nav": {
-      "creator_buzz": "クリエイターの声",
-      "the_tech": "テクノロジー",
-      "the_senson_edge": "SensOnの強み",
-      "real_voices": "リアルなレビュー",
-      "faq": "よくある質問"
     }
   },
   "shopify": {

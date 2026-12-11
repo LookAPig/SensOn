@@ -522,6 +522,25 @@
       "remove": "Eliminar",
       "remove_all": "Eliminar todo",
       "volume_pricing_available": "Precios por volumen disponibles"
+    },
+    "quize": {
+      "back": "Atrás",
+      "next": "Siguiente",
+      "submit": "Enviar",
+      "restart_quiz": "Reiniciar cuestionario",
+      "default_result_title": "Toque de terciopelo",
+      "default_result_description": "Anhelas un placer suave, lento y sensorial: manos cálidas, momentos tranquilos y una tensión delicada que te permita dejarte llevar sin presión."
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "Leer más",
+      "read_less": "Leer menos"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "Opiniones de creadores",
+      "the_tech": "La tecnología",
+      "the_senson_edge": "La ventaja de SensOn",
+      "real_voices": "Voces reales",
+      "faq": "Preguntas frecuentes"
     }
   },
   "pagefly": {
@@ -567,25 +586,6 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
-    },
-    "quize": {
-      "back": "Atrás",
-      "next": "Siguiente",
-      "submit": "Enviar",
-      "restart_quiz": "Reiniciar cuestionario",
-      "default_result_title": "Toque de terciopelo",
-      "default_result_description": "Anhelas un placer suave, lento y sensorial: manos cálidas, momentos tranquilos y una tensión delicada que te permita dejarte llevar sin presión."
-    },
-    "pdp_why_how_tabs": {
-      "read_more": "Leer más",
-      "read_less": "Leer menos"
-    },
-    "pdp_sticky_nav": {
-      "creator_buzz": "Opiniones de creadores",
-      "the_tech": "La tecnología",
-      "the_senson_edge": "La ventaja de SensOn",
-      "real_voices": "Voces reales",
-      "faq": "Preguntas frecuentes"
     }
   }
 }

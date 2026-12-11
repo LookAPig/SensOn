@@ -511,6 +511,25 @@
       "remove": "제거",
       "remove_all": "모두 제거",
       "volume_pricing_available": "대량 구매 가능"
+    },
+    "quize": {
+      "back": "이전",
+      "next": "다음",
+      "submit": "제출",
+      "restart_quiz": "퀴즈 다시 시작",
+      "default_result_title": "벨벳 터치",
+      "default_result_description": "따뜻한 손길, 고요한 순간, 부담 없이 녹아들게 하는 부드러운 긴장감—부드럽고 천천히 스며드는 감각적인 즐거움을 원합니다."
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "더 보기",
+      "read_less": "접기"
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "크리에이터 후기",
+      "the_tech": "핵심 기술",
+      "the_senson_edge": "SensOn만의 강점",
+      "real_voices": "실제 후기",
+      "faq": "자주 묻는 질문"
     }
   },
   "pagefly": {
@@ -556,25 +575,6 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
-    },
-    "quize": {
-      "back": "이전",
-      "next": "다음",
-      "submit": "제출",
-      "restart_quiz": "퀴즈 다시 시작",
-      "default_result_title": "벨벳 터치",
-      "default_result_description": "따뜻한 손길, 고요한 순간, 부담 없이 녹아들게 하는 부드러운 긴장감—부드럽고 천천히 스며드는 감각적인 즐거움을 원합니다."
-    },
-    "pdp_why_how_tabs": {
-      "read_more": "더 보기",
-      "read_less": "접기"
-    },
-    "pdp_sticky_nav": {
-      "creator_buzz": "크리에이터 후기",
-      "the_tech": "핵심 기술",
-      "the_senson_edge": "SensOn만의 강점",
-      "real_voices": "실제 후기",
-      "faq": "자주 묻는 질문"
     }
   }
 }
