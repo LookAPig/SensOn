@@ -128,9 +128,11 @@
           trigger.addEventListener('click', () => {
             if (trigger.getAttribute('aria-expanded') !== 'true') { form.reset(); updateCurrency(); }
           });
-          form.addEventListener('submit', () => {
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
             const save = this.querySelector('.senson-region__save');
             if (save) { save.disabled = true; save.setAttribute('aria-busy', 'true'); }
+            form.submit();
           });
         }
       });
