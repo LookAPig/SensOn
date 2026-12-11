@@ -527,6 +527,58 @@
       "remove": "Remove",
       "remove_all": "Remove all",
       "volume_pricing_available": "Volume pricing available"
+    },
+    "quize": {
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit",
+      "restart_quiz": "Restart Quiz",
+      "default_result_title": "Velvet Touch",
+      "default_result_description": "You crave soft, slow, sensory pleasure—warm hands, quiet moments, and gentle tension that lets you melt without pressure."
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "Read More",
+      "read_less": "Read Less",
+      "specs": {
+        "materials": "Materials",
+        "materials_value": "FDA-grade, REACH-compliant body-safe silicone & ABS",
+        "waterproof_rating": "Waterproof Rating",
+        "waterproof_rating_value": "IPX6 (Splash-proof; do not submerge)",
+        "battery_life": "Battery Life",
+        "battery_life_value": "Up to 90 mins (at max intensity)",
+        "connectivity": "Connectivity",
+        "connectivity_value": "Bluetooth",
+        "charging": "Charging",
+        "charging_value": "USB-C (Charging case included)",
+        "noise_level": "Noise Level",
+        "noise_level_value": "<55 dB (Whisper-quiet)",
+        "charging_time": "Charging Time",
+        "charging_time_value": "~2 hours",
+        "weight": "Weight",
+        "weight_value": "Unit: 513g (Includes 2x Nipple Stimulators, 56g) | Total: 891g"
+      }
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "Creator Buzz",
+      "the_tech": "The Tech",
+      "the_senson_edge": "The SensOn Edge",
+      "real_voices": "Real Voices",
+      "faq": "FAQ"
+    },
+    "pdp_add_to_cart": {
+      "add_to_cart": "Add to Cart",
+      "buy_now": "Buy Now",
+      "sold_out": "Sold Out",
+      "availability_note": "Available now on the App Store and Web. Other platforms coming soon.",
+      "trial_note": "Includes 7-Day Free Trial (Plans from $9.99/mo after)",
+      "select_option": "Select Option"
+    },
+    "reviews": {
+      "verified_creator": "Verified Creator"
+    },
+    "ambassador_commission": {
+      "line_1": "Earn up to 15% commission on every sale",
+      "line_2": "Long-term recurring subscription share"
     }
   },
   "shopify": {

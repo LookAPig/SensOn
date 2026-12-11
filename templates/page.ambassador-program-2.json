@@ -83,7 +83,7 @@
           "type": "liquid",
           "name": "t:blocks.liquid.name",
           "settings": {
-            "liquid": "<div class=\"banner_bottoms\">\n<p>Earn up to 15% commission on every sale</p>\n<p>Long-term recurring subscription share</p>\n</div>"
+            "liquid": "<div class=\"banner_bottoms\">\n<p>{{ 'sections.ambassador_commission.line_1' | t }}</p>\n<p>{{ 'sections.ambassador_commission.line_2' | t }}</p>\n</div>"
           },
           "blocks": {}
         }

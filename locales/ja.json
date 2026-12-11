@@ -536,6 +536,58 @@
       "remove": "削除",
       "remove_all": "すべて削除",
       "volume_pricing_available": "ボリューム価格が利用可能"
+    },
+    "quize": {
+      "back": "戻る",
+      "next": "次へ",
+      "submit": "送信",
+      "restart_quiz": "クイズをやり直す",
+      "default_result_title": "ベルベットタッチ",
+      "default_result_description": "温かな手、静かな時間、プレッシャーなくとろけるような優しい緊張感——柔らかくゆっくりとした官能的な快感を求めています。"
+    },
+    "pdp_why_how_tabs": {
+      "read_more": "続きを読む",
+      "read_less": "閉じる",
+      "specs": {
+        "materials": "素材",
+        "materials_value": "FDA基準・REACH準拠のボディセーフシリコン＆ABS",
+        "waterproof_rating": "防水等級",
+        "waterproof_rating_value": "IPX6（防滴仕様・水没不可）",
+        "battery_life": "バッテリー持続時間",
+        "battery_life_value": "最大90分（最大強度時）",
+        "connectivity": "接続方式",
+        "connectivity_value": "Bluetooth",
+        "charging": "充電方式",
+        "charging_value": "USB-C（充電ケース付属）",
+        "noise_level": "静音性",
+        "noise_level_value": "55 dB未満（ささやき声レベル）",
+        "charging_time": "充電時間",
+        "charging_time_value": "約2時間",
+        "weight": "重量",
+        "weight_value": "本体：513g（ニップルスティミュレーター2個・56g含む）｜総重量：891g"
+      }
+    },
+    "pdp_sticky_nav": {
+      "creator_buzz": "クリエイターの声",
+      "the_tech": "テクノロジー",
+      "the_senson_edge": "SensOnの強み",
+      "real_voices": "リアルなレビュー",
+      "faq": "よくある質問"
+    },
+    "pdp_add_to_cart": {
+      "add_to_cart": "カートに追加",
+      "buy_now": "今すぐ購入",
+      "sold_out": "売り切れ",
+      "availability_note": "App StoreおよびWebで今すぐご利用いただけます。その他のプラットフォームも近日公開予定です。",
+      "trial_note": "7日間の無料トライアル付き（終了後は月額$9.99〜）",
+      "select_option": "オプションを選択"
+    },
+    "reviews": {
+      "verified_creator": "認証済みクリエイター"
+    },
+    "ambassador_commission": {
+      "line_1": "1件の販売ごとに最大15%の報酬を獲得",
+      "line_2": "長期的なサブスクリプション継続報酬あり"
     }
   },
   "pagefly": {

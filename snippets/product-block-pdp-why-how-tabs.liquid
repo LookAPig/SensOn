@@ -635,7 +635,7 @@
             {%- if block.settings.creator_2_quote != blank -%}
               <p class="pdp-creator-quote creator-quote-wrapper">
                 <span class="creator-quote-text">{{ block.settings.creator_2_quote | escape }}</span>
-                <button type="button" class="creator-read-more-btn">Read More</button>
+                <button type="button" class="creator-read-more-btn">{{ 'sections.pdp_why_how_tabs.read_more' | t }}</button>
               </p>
             {%- endif -%}
             {%- if block.settings.creator_2_avatar != blank
@@ -748,7 +748,7 @@
             {%- if block.settings.creator_3_quote != blank -%}
               <p class="pdp-creator-quote creator-quote-wrapper">
                 <span class="creator-quote-text">{{ block.settings.creator_3_quote | escape }}</span>
-                <button type="button" class="creator-read-more-btn">Read More</button>
+                <button type="button" class="creator-read-more-btn">{{ 'sections.pdp_why_how_tabs.read_more' | t }}</button>
               </p>
             {%- endif -%}
           </div>
@@ -936,18 +936,39 @@
 
         gridEl.innerHTML = "";
 
+        var specsI18n = {
+          "Materials": {{ 'sections.pdp_why_how_tabs.specs.materials' | t | json }},
+          "FDA-grade, REACH-compliant body-safe silicone & ABS": {{ 'sections.pdp_why_how_tabs.specs.materials_value' | t | json }},
+          "Waterproof Rating": {{ 'sections.pdp_why_how_tabs.specs.waterproof_rating' | t | json }},
+          "IPX6 (Splash-proof; do not submerge)": {{ 'sections.pdp_why_how_tabs.specs.waterproof_rating_value' | t | json }},
+          "Battery Life": {{ 'sections.pdp_why_how_tabs.specs.battery_life' | t | json }},
+          "Up to 90 mins (at max intensity)": {{ 'sections.pdp_why_how_tabs.specs.battery_life_value' | t | json }},
+          "Connectivity": {{ 'sections.pdp_why_how_tabs.specs.connectivity' | t | json }},
+          "Bluetooth": {{ 'sections.pdp_why_how_tabs.specs.connectivity_value' | t | json }},
+          "Charging": {{ 'sections.pdp_why_how_tabs.specs.charging' | t | json }},
+          "USB-C (Charging case included)": {{ 'sections.pdp_why_how_tabs.specs.charging_value' | t | json }},
+          "Noise Level": {{ 'sections.pdp_why_how_tabs.specs.noise_level' | t | json }},
+          "<55 dB (Whisper-quiet)": {{ 'sections.pdp_why_how_tabs.specs.noise_level_value' | t | json }},
+          "Charging Time": {{ 'sections.pdp_why_how_tabs.specs.charging_time' | t | json }},
+          "~2 hours": {{ 'sections.pdp_why_how_tabs.specs.charging_time_value' | t | json }},
+          "Weight": {{ 'sections.pdp_why_how_tabs.specs.weight' | t | json }},
+          "Unit: 513g (Includes 2x Nipple Stimulators, 56g) | Total: 891g": {{ 'sections.pdp_why_how_tabs.specs.weight_value' | t | json }}
+        };
+
         items.forEach(function (item) {
           var specItem = document.createElement("div");
           specItem.className = "pdp-spec-item";
 
           var html = "";
+          var labelText = specsI18n[item.label] || item.label;
+          var valueText = specsI18n[item.value] || item.value;
 
-          if (item.label) {
-            html += '<p class="pdp-spec-label">' + escapeHtml(item.label) + "</p>";
+          if (labelText) {
+            html += '<p class="pdp-spec-label">' + escapeHtml(labelText) + "</p>";
           }
 
-          if (item.value) {
-            html += '<p class="pdp-spec-value">' + escapeHtml(item.value) + "</p>";
+          if (valueText) {
+            html += '<p class="pdp-spec-value">' + escapeHtml(valueText) + "</p>";
           }
 
           specItem.innerHTML = html;
@@ -1048,13 +1069,16 @@
       setupCreatorVideos();
       renderSpecsGrid();
 
+      var readMoreText = {{ 'sections.pdp_why_how_tabs.read_more' | t | json }};
+      var readLessText = {{ 'sections.pdp_why_how_tabs.read_less' | t | json }};
+
       root.querySelectorAll('.creator-read-more-btn').forEach(function(btn){
         btn.addEventListener('click', function(){
           var wrapper = btn.closest('.creator-quote-wrapper');
           if (!wrapper) return;
           
           wrapper.classList.toggle('expanded');
-          btn.textContent = wrapper.classList.contains('expanded') ? 'Read Less' : 'Read More';
+          btn.textContent = wrapper.classList.contains('expanded') ? readLessText : readMoreText;
         });
       });
     })();

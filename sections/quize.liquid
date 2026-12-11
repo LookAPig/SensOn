@@ -31,10 +31,10 @@
             <svg stroke="currentColor" width="20" height="20" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" ></path>
             </svg>
-            <span>Back</span>
+            <span>{{ 'sections.quize.back' | t }}</span>
           </div>
           <div class="quize-question-nav-item js-quize-nav-right">
-            <span>Next</span>
+            <span>{{ 'sections.quize.next' | t }}</span>
             <svg class="quize-question-icon-right" stroke="currentColor" width="20" height="20" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
             </svg>
@@ -46,16 +46,15 @@
 
         {% comment %} result {% endcomment %}
         <div class="quize-question-result-wrapper js-quize-question-result-wrapper">
-          <div class="h3">Velvet Touch</div>
+          <div class="h3">{{ 'sections.quize.default_result_title' | t }}</div>
           <p>
-            You crave soft, slow, sensory pleasure—warm hands, quiet moments, and gentle tension that lets you melt
-            without pressure.
+            {{ 'sections.quize.default_result_description' | t }}
           </p>
           <div class="quize-question-result-img-box">
             <img src="" />
           </div>
           <div>
-            <button class="js-quize-question-reset">Restart Quiz</button>
+            <button class="js-quize-question-reset">{{ 'sections.quize.restart_quiz' | t }}</button>
           </div>
         </div>
       </div>
@@ -210,6 +209,11 @@
   {% endif %}
     
       
+        const quizeI18n = {
+          next: {{ 'sections.quize.next' | t | json }},
+          submit: {{ 'sections.quize.submit' | t | json }}
+        };
+
         if (quizeData.length) {
         let curIndex = 0;
         let curQuestion;
@@ -254,15 +258,15 @@
       
           if (curIndex === 0) {
             questionWrapper.querySelector('.js-quize-nav-left')?.classList?.add('is-disabled-nav');
-            questionWrapper.querySelector('.js-quize-nav-right span').innerText = "Next";
+            questionWrapper.querySelector('.js-quize-nav-right span').innerText = quizeI18n.next;
           }
       
           if (curIndex === quizeData.length - 1) {
             questionWrapper.querySelector('.js-quize-nav-left')?.classList?.remove('is-disabled-nav');
-            questionWrapper.querySelector('.js-quize-nav-right span').innerText = "Submit";
+            questionWrapper.querySelector('.js-quize-nav-right span').innerText = quizeI18n.submit;
             questionWrapper.classList.add("is-hook")
           } else {
-            questionWrapper.querySelector('.js-quize-nav-right span').innerText = "Next";
+            questionWrapper.querySelector('.js-quize-nav-right span').innerText = quizeI18n.next;
             questionWrapper.classList.remove("is-hook")
           }
         }
