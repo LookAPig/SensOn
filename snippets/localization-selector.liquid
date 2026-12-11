@@ -5,7 +5,7 @@
     assign region_ship = 'Ship to'
     assign region_language = 'Language'
     assign region_currency = 'Currency'
-    assign region_save = 'Save'
+
     assign region_label = 'Change country and language'
     case localization.language.iso_code
       when 'es'
@@ -13,21 +13,21 @@
         assign region_ship = 'País de envío'
         assign region_language = 'Idioma'
         assign region_currency = 'Moneda'
-        assign region_save = 'Guardar'
+
         assign region_label = 'Cambiar país e idioma'
       when 'ja'
         assign region_title = '地域設定'
         assign region_ship = '配送先の国'
         assign region_language = '言語'
         assign region_currency = '通貨'
-        assign region_save = '保存'
+
         assign region_label = '国と言語を変更'
       when 'ko'
         assign region_title = '지역 설정'
         assign region_ship = '배송 국가'
         assign region_language = '언어'
         assign region_currency = '통화'
-        assign region_save = '저장'
+
         assign region_label = '국가 및 언어 변경'
     endcase
     assign region_languages = 'en,es,ja,ko' | split: ','
@@ -69,7 +69,6 @@
             </div>
           </div>
           <div class="senson-region__currency"><span>{{ region_currency }}</span><output data-region-currency aria-live="polite">{{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</output></div>
-          <button type="button" class="senson-region__save">{{ region_save }}</button>
         </div>
       {%- endform -%}
     </div>
@@ -80,19 +79,19 @@
 .senson-region__trigger{position:relative;display:flex;align-items:center;gap:5px;min-height:32px;padding:0 3px;border:0;background:transparent;color:inherit;font-size:12px;font-weight:400;line-height:1.2;white-space:nowrap;cursor:pointer}.senson-region__trigger>svg:first-child{width:15px;height:15px}.senson-region__trigger>.icon{width:8px}.senson-region__trigger:hover{color:#f287ec}
 .senson-region-panel{display:none;position:absolute;z-index:80;top:calc(100% + 6px);right:0;width:240px;max-width:calc(100vw - 24px);padding:10px 12px;background:#000;color:#fff;border:0;border-radius:0;box-shadow:none;text-align:left;font-family:inherit}
 .senson-region[data-region-open]>.senson-region-panel{display:block}.senson-region--above>.senson-region-panel{top:auto;bottom:calc(100% + 6px)}.senson-region-panel:before{content:"";position:absolute;inset-inline:0;top:-7px;height:7px;background:transparent}.senson-region--above>.senson-region-panel:before{top:auto;bottom:-7px}
-.senson-region__panel-header{display:none}.senson-region__fields{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:5px}
+.senson-region__panel-header{display:none}.senson-region__fields{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:5px}
 .senson-region__field{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;min-width:0}.senson-region__field label{color:#c8c1ca;font-size:11px;line-height:1.3;letter-spacing:0}
 .senson-region__select-wrap{position:relative;min-width:0}.senson-region__select-wrap>.icon{position:absolute;right:5px;top:50%;transform:translateY(-50%);pointer-events:none;width:8px;z-index:1;color:#c8c1ca}
 .senson-region__select-wrap select{width:100%;min-height:30px;border:0;background:#000;color:#fff;font-size:13px}.senson-region__select-wrap.is-enhanced select{display:none!important}
 .senson-region__choice{display:flex;align-items:center;width:100%;min-height:30px;padding:5px 21px 5px 7px;border:0;border-radius:0;background:#000;color:#fff;font-size:13px;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}.senson-region__choice-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.senson-region__choice:hover,.senson-region__choice[aria-expanded="true"]{color:#f287ec}
-.senson-region__choice:focus-visible,.senson-region__trigger:focus-visible,.senson-region__save:focus-visible{outline:1px solid #f287ec;outline-offset:2px}
+.senson-region__choice:focus-visible,.senson-region__trigger:focus-visible{outline:1px solid #f287ec;outline-offset:2px}
 .senson-region__options{position:absolute;z-index:90;top:calc(100% + 2px);right:0;left:0;max-height:140px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;margin:0;padding:3px 0;list-style:none;background:#000;outline:1px solid #f287ec33;border:0;border-radius:0;box-shadow:none;scrollbar-width:thin;scrollbar-color:#f287ec66 #000}
 .senson-region__options[hidden]{display:none!important}.senson-region__options.opens-up{top:auto;bottom:calc(100% + 2px)}.senson-region__options::-webkit-scrollbar{width:3px}.senson-region__options::-webkit-scrollbar-track{background:#000}.senson-region__options::-webkit-scrollbar-thumb{background:#f287ec66}
 .senson-region__option{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:28px;padding:5px 8px;border:0;border-radius:0;background:transparent;color:#fff;font-size:13px;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}.senson-region__option-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.senson-region__option-check{width:11px;height:11px;flex-shrink:0;opacity:0}.senson-region__option[aria-selected="true"]{color:#f287ec}.senson-region__option[aria-selected="true"] .senson-region__option-check{opacity:1}.senson-region__option:hover,.senson-region__option.is-active{background:#f287ec12;color:#f287ec}
 .senson-region__currency{display:flex;align-items:center;gap:7px;min-width:0;color:#c8c1ca;font-size:11px;line-height:1.3}.senson-region__currency>span{display:none}.senson-region__currency output{color:#c8c1ca;font-size:12px;white-space:nowrap}
-.senson-region__save{min-height:28px;padding:4px 0;border:0;border-radius:0;background:transparent;color:#f287ec;font-size:12px;font-weight:400;line-height:1.3;text-align:right;cursor:pointer}.senson-region__save:hover{text-decoration:underline;text-underline-offset:3px}.senson-region__save:disabled{opacity:.5;cursor:wait}
+
 .header__secondary-nav>ul>li:has(.senson-region){display:contents!important}
-@media(max-width:699px){.header__secondary-nav>ul>li:has(.senson-region) .header__secondary-nav-separator{display:none}.header__secondary-nav .senson-region__trigger{font-size:11px}.senson-region:not(.senson-region--above)>.senson-region-panel{position:fixed;top:var(--senson-panel-top,72px);right:12px;left:auto;bottom:auto}.senson-region--above>.senson-region-panel{right:auto;left:0;bottom:calc(100% + 8px)}.senson-region__choice,.senson-region__option{min-height:32px;font-size:13px}.senson-region__options{max-height:156px}.senson-region__save{min-height:30px}}
+@media(max-width:699px){.header__secondary-nav>ul>li:has(.senson-region) .header__secondary-nav-separator{display:none}.header__secondary-nav .senson-region__trigger{font-size:11px}.senson-region:not(.senson-region--above)>.senson-region-panel{position:fixed;top:var(--senson-panel-top,72px);right:12px;left:auto;bottom:auto}.senson-region--above>.senson-region-panel{right:auto;left:0;bottom:calc(100% + 8px)}.senson-region__choice,.senson-region__option{min-height:32px;font-size:13px}.senson-region__options{max-height:156px}}
 @media(max-width:374px){.header__secondary-nav .header__app-link{display:none}}
 </style>
   <script>
@@ -135,7 +134,7 @@
             const sync = () => { value.textContent = select.selectedOptions[0]?.textContent || ''; Array.from(list.children).forEach((row,i) => row.setAttribute('aria-selected',String(i === select.selectedIndex))); };
             const highlight = () => { Array.from(list.children).forEach((row,i) => row.classList.toggle('is-active',i === active)); const row = list.children[active]; if(row){button.setAttribute('aria-activedescendant',row.id);list.scrollTop = Math.max(0,row.offsetTop - list.clientHeight / 2 + row.offsetHeight / 2);} };
             const open = () => { closePickers(); active = select.selectedIndex; list.hidden = false; button.setAttribute('aria-expanded','true'); const rect = button.getBoundingClientRect(); const limit = matchMedia('(max-width:699px)').matches ? 156 : 140; const below = innerHeight - rect.bottom - 10; const above = rect.top - 10; const up = this.classList.contains('senson-region--above') || (below < limit && above > below); list.classList.toggle('opens-up',up); list.style.maxHeight = Math.max(70,Math.min(limit,up ? above : below)) + 'px'; highlight(); };
-            const choose = i => { select.selectedIndex = i; select.dispatchEvent(new Event('change',{bubbles:true})); sync(); close(); button.focus({preventScroll:true}); };
+            const choose = i => { if(i === select.selectedIndex){close();button.focus({preventScroll:true});return;} select.selectedIndex = i; select.dispatchEvent(new Event('change',{bubbles:true})); sync(); close(); submitSelection(); };
             options.forEach((option,i) => { const row = document.createElement('button'); row.type = 'button'; row.className = 'senson-region__option'; row.id = list.id + '-' + i; row.tabIndex = -1; row.setAttribute('role','option'); row.setAttribute('aria-selected',String(option.selected)); const text = document.createElement('span'); text.className = 'senson-region__option-label'; text.textContent = option.textContent; row.append(text); const check = document.createElementNS('http://www.w3.org/2000/svg','svg'); check.setAttribute('class','senson-region__option-check'); check.setAttribute('viewBox','0 0 12 12'); check.setAttribute('aria-hidden','true'); check.innerHTML = '<path d="m2 6 2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.4"/>'; row.append(check); row.addEventListener('click',event => {event.preventDefault();event.stopPropagation();choose(i);}); list.append(row); });
             list.addEventListener('mousedown',event => event.preventDefault());
             button.addEventListener('click',event => {event.preventDefault();event.stopPropagation();list.hidden ? open() : close();});
@@ -167,19 +166,18 @@
           trigger.addEventListener('click',(event) => { event.preventDefault(); event.stopPropagation(); if(matchMedia('(min-width:700px) and (hover:hover) and (pointer:fine)').matches) open(); else this.hasAttribute('data-region-open') ? close() : open(); });
           this.querySelector('.senson-region__close').addEventListener('click',close);
           this.addEventListener('keydown',(event) => { if(event.key==='Escape'){close();trigger.focus({preventScroll:true});} });
-          this.addEventListener('focusout',(event) => { if(!this.contains(event.relatedTarget))close(); });
+          this.addEventListener('focusout',(event) => { if(event.relatedTarget && !this.contains(event.relatedTarget))close(); });
           document.addEventListener('pointerdown',(event) => { if(!this.contains(event.target))close(); });
           addEventListener('resize',close);
-          const save = this.querySelector('.senson-region__save');
-          const submit = (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            if (!form.reportValidity()) return;
-            if (save) { save.disabled = true; save.setAttribute('aria-busy', 'true'); }
+          let submitting = false;
+          const submitSelection = () => {
+            if (submitting || !form.reportValidity()) return;
+            submitting = true;
+            form.setAttribute('aria-busy','true');
+            this.querySelectorAll('.senson-region__choice').forEach(button => button.disabled = true);
             form.submit();
           };
-          save?.addEventListener('click', submit);
-          form.addEventListener('submit', submit);
+          form.addEventListener('submit',event => {event.preventDefault();event.stopPropagation();submitSelection();});
         }
       });
     }
