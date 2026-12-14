@@ -200,6 +200,8 @@
       }, { once: true });
     </script>
   {%- endif -%}
+    {{ 'senson-region.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'senson-region.js' | asset_url }}" defer></script>
   </head>
 
   {% liquid
