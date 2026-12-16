@@ -46,7 +46,7 @@
     },
     "newsletter": {
       "email": "メールアドレス",
-      "subscribe": "登録",
+      "subscribe": "購読する",
       "notify_me": "通知を受け取る",
       "subscribed_successfully": "メールマガジンへの登録が完了しました"
     },
