@@ -137,7 +137,7 @@
         "description_font_size": 16,
         "description_font_size_mobile": 13,
         "description_color": "#ffffff",
-        "button_label": "Read The Review",
+        "button_label": "Read the Review",
         "button_url": "https://www.sheknows.com/health-and-wellness/articles/1235038082/senson-s1-ai-sex-toy-review/",
         "button_bg": "#f287ec",
         "button_text_color": "#000000"
@@ -152,7 +152,7 @@
             "category": "Regional News",
             "title": "KWWL",
             "description": "<p>SensOn S1 brings AI-powered interactive storytelling and adaptive stimulation to regional news audiences.</p>",
-            "link_label": "Know More >",
+            "link_label": "Learn More",
             "link_url": ""
           }
         },
@@ -162,7 +162,7 @@
             "category": "Technology Community",
             "title": "HackMD",
             "description": "<p>A technology-focused overview of how SensOn connects voice interaction, personalized erotica and responsive hardware.</p>",
-            "link_label": "Know More >",
+            "link_label": "Learn More",
             "link_url": ""
           }
         },
@@ -172,7 +172,7 @@
             "category": "Business & Innovation",
             "title": "Bitglobalnews",
             "description": "<p>SensOn enters the growing FemTech and AI companion market with an integrated hardware-and-content experience.</p>",
-            "link_label": "Know More >",
+            "link_label": "Learn More",
             "link_url": ""
           }
         }
@@ -255,7 +255,7 @@
             "label": "DR. AMARI EXPERT ARTICLE",
             "title": "Alternatives to Mainstream Porn",
             "subtitle": "A sex-positive look at more personal, ethical and imaginative ways to explore erotic content.",
-            "link_label": "Read expert article",
+            "link_label": "Read Expert Article",
             "link_url": "https://www.adminbyamariagency.com/blog/alternatives-to-mainstream-porn"
           }
         }
@@ -276,7 +276,7 @@
         "heading_font_size": 42,
         "heading_font_size_mobile": 32,
         "heading_color": "#000000",
-        "heading_tag": "h2",
+        "heading_tag": "h3",
         "description": "<p>Sexologists, educators and relationship experts explore SensOn S1 from professional perspectives.&nbsp;</p>",
         "description_font_size": 16,
         "description_font_size_mobile": 14,
