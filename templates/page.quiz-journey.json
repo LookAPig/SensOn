@@ -29,13 +29,20 @@
         "mobile_height": "710px",
         "tag": "How It Works",
         "title": "How SensOn S1 Works",
+        "heading_tag": "h1",
         "description": "<p>An app-connected intimacy device that brings<br/>the SensOn App, AI companions,</p>",
         "button_width_desktop": 220,
         "button_width_mobile": 200,
         "primary_button_text": "Start in 3 Steps",
+        "primary_button_action": "link",
         "primary_button_link": "",
+        "primary_button_scroll_target": "swiper",
+        "primary_button_scroll_custom": "",
         "secondary_button_text": "Choose Your Mode",
-        "secondary_button_link": ""
+        "secondary_button_action": "link",
+        "secondary_button_link": "",
+        "secondary_button_scroll_target": "control-1",
+        "secondary_button_scroll_custom": ""
       }
     },
     "newsletter_XhbKyD": {
@@ -73,7 +80,7 @@
           "settings": {
             "quiz_title": "Step into the scene.",
             "quiz_description": "It’s late. Your phone lights up with a message from someone you can’t stop thinking about.<br>\nFive moments. Five choices.<br>\nDon’t choose what sounds right. <br>Choose what you want to happen next.",
-            "start_button_text": "Enter the scene",
+            "start_button_text": "Enter the Scene",
             "desktop_width_percent": 100,
             "q1_chapter": "THE INVITATION",
             "question_1": "11:47 p.m.Your phone vibrates beside you.A new message appears:“I know what you need tonight. Come upstairs. No questions.”You read it twice. What makes you want to walk through that door?",
@@ -126,7 +133,7 @@
             "restart_button_text": "Restart Quiz",
             "results_subscribe_note": "Full profile + massive stories preview — locked",
             "results_email_placeholder": "name@email.com",
-            "results_cta_text": "Reveal my full profile",
+            "results_cta_text": "Reveal My Full Profile",
             "results_privacy_text": "Discreet by design — plain subject lines, no explicit sender name. Unsubscribe anytime. We never share your email.",
             "results_newsletter_tags": "newsletter, quiz-result",
             "results_loading_text": "Sending...",
