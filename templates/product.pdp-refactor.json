@@ -458,7 +458,7 @@
         "max_width": 1160,
         "heading": "Expert Insights",
         "tags": "",
-        "button_label": "See More Creator Reviews >",
+        "button_label": "View Creator Reviews",
         "button_link": "",
         "slider_type": "expert-insights-slider"
       }
@@ -699,7 +699,7 @@
         "max_width": 1200,
         "heading": "What Creators are Saying  About SensOn S1",
         "tags": "",
-        "button_label": "See More Creator Reviews >",
+        "button_label": "View Creator Reviews",
         "button_link": "shopify://pages/creator-reviews",
         "slider_type": "creator-buzz-slider"
       }
