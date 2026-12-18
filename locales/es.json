@@ -98,6 +98,7 @@
       "sold_out_badge": "Agotado",
       "on_sale_badge": "Oferta",
       "discount_badge_html": "Ahorra {{ savings }}",
+      "discount_off_percent": "{{ percent }}% DTO.",
       "sku": "SKU:",
       "variant": "Variante",
       "view_in_space": "Ver en tu espacio",

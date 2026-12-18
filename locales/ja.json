@@ -98,6 +98,7 @@
       "sold_out_badge": "売り切れ",
       "on_sale_badge": "セール",
       "discount_badge_html": "{{ savings }}オフ",
+      "discount_off_percent": "{{ percent }}%オフ",
       "sku": "SKU:",
       "variant": "バリエーション",
       "view_in_space": "自分のスペースで見る",

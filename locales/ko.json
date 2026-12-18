@@ -98,6 +98,7 @@
       "sold_out_badge": "매진",
       "on_sale_badge": "할인",
       "discount_badge_html": "{{ savings }} 할인",
+      "discount_off_percent": "{{ percent }}% 할인",
       "sku": "SKU:",
       "variant": "품목 옵션",
       "view_in_space": "사용자 공간에서 보기",
