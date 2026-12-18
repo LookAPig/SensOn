@@ -1,6 +1,9 @@
 {%- liquid
   assign cr_bid = block.id
   assign cr_title = block.settings.title | default: 'What Customers Say'
+  if cr_title == 'What Customers Say'
+    assign cr_title = 'product.general.what_customers_say' | t
+  endif
   assign cr_bg = block.settings.background_color | default: 'transparent'
   assign cr_accent = block.settings.accent_color | default: '#e91ead'
   assign cr_border = block.settings.tag_border_color | default: '#c8c4c0'
@@ -736,12 +739,15 @@
 
         var parsed = parseReviewsJson(dataEl.textContent.trim());
         var items = Array.isArray(parsed) ? parsed.map(normalizeReviewItem).filter(Boolean) : [];
+        var fallbackItems = getFallbackReviews(locale);
+        var isUntranslatedDefault =
+          items.length > 0 &&
+          /^(Hardcore thrillseekers|Privacy Seekers|Variety Seekers|AI Geeks|Roleplay lovers|First-Timers)$/i.test(
+            String(items[0].label || "").trim()
+          );
 
-        if (!items.length) {
-          var fallbackItems = getFallbackReviews(locale);
-          if (fallbackItems) {
-            items = fallbackItems.map(normalizeReviewItem).filter(Boolean);
-          }
+        if ((!items.length || isUntranslatedDefault) && fallbackItems) {
+          items = fallbackItems.map(normalizeReviewItem).filter(Boolean);
         }
 
         if (!items.length) return;
