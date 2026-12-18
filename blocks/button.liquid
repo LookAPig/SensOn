@@ -1,14 +1,5 @@
-{%- liquid
-  assign button_text = block.settings.text
-  assign button_text_downcase = button_text | strip | downcase
-  if button_text_downcase == 'listen on spotify'
-    assign button_text = 'blog.podcast.listen_on_spotify' | t: default: button_text
-  elsif button_text_downcase == 'apple podcasts'
-    assign button_text = 'blog.podcast.apple_podcasts' | t: default: button_text
-  endif
--%}
 {%- render 'button',
-  content: button_text,
+  content: block.settings.text,
   href: block.settings.url,
   style: block.settings.style,
   background: block.settings.background,

@@ -131,17 +131,29 @@
       </div>
     {%- else -%}
       {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+        {%- assign is_podcast_blog = false -%}
+        {%- if section.settings.enable_podcast_cards or template.suffix == 'podcast' -%}
+          {%- assign is_podcast_blog = true -%}
+        {%- endif -%}
         <ul class="blog-tags unstyled-list scroll-area bleed" role="list">
           <li class="link-reversed subheading" aria-current="{% if current_tags == blank %}true{% else %}false{% endif %}">
-            <a href="{{ blog.url }}">{{- 'blog.general.all_posts' | t -}}</a>
+            <a href="{{ blog.url }}">
+              {%- if is_podcast_blog -%}
+                All posts
+              {%- else -%}
+                {{- 'blog.general.all_posts' | t -}}
+              {%- endif -%}
+            </a>
           </li>
 
           {%- for tag in blog.all_tags -%}
-            {%- liquid
-              assign tag_handle = tag | handleize
-              assign tag_t_key = 'blog.tags.' | append: tag_handle
-              assign tag_label = tag_t_key | t: default: tag
-            -%}
+            {%- if is_podcast_blog -%}
+              {%- assign tag_label = tag -%}
+            {%- else -%}
+              {%- assign tag_handle = tag | handleize -%}
+              {%- assign tag_t_key = 'blog.tags.' | append: tag_handle -%}
+              {%- assign tag_label = tag_t_key | t: default: tag -%}
+            {%- endif -%}
             {%- if current_tags contains tag -%}
               <li class="link-reversed subheading" aria-current="true">{{- tag_label | link_to_remove_tag: tag -}}</li>
             {%- else -%}
