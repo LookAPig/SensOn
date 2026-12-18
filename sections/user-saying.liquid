@@ -63,9 +63,9 @@
       {% unless section.settings.button_label == blank %}
         <div class="cs-more-wrap">
           {% if section.settings.button_link != blank %}
-            <a class="cs-more" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+            <a class="cs-more" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape_once }}</a>
           {% else %}
-            <span class="cs-more">{{ section.settings.button_label | escape }}</span>
+            <span class="cs-more">{{ section.settings.button_label | escape_once }}</span>
           {% endif %}
         </div>
       {% endunless %}
