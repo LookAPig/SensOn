@@ -30,6 +30,10 @@
     class="pdp-customer-reviews"
     data-cr-root
     data-cr-block-id="{{ cr_bid }}"
+    data-cr-locale="{{ request.locale.iso_code | default: 'en' | escape }}"
+    data-cr-verified-label="{{ 'product.general.verified_buyer' | t | escape }}"
+    data-cr-read-more-label="{{ 'product.general.read_more' | t | escape }}"
+    data-cr-read-less-label="{{ 'product.general.read_less' | t | escape }}"
     {{ block.shopify_attributes }}
   >
     <style>
@@ -321,7 +325,7 @@
                     <div class="pdp-customer-reviews__avatar">{{ cr_author | slice: 0 | upcase }}</div>
                     <div class="pdp-customer-reviews__author-details">
                       <div class="pdp-customer-reviews__author-name">{{ cr_author | escape }}</div>
-                      <div class="pdp-customer-reviews__verified">Verified Buyer</div>
+                      <div class="pdp-customer-reviews__verified">{{ 'product.general.verified_buyer' | t }}</div>
                     </div>
                   </div>
                 {%- endif -%}
@@ -334,7 +338,7 @@
                     hidden
                     aria-expanded="false"
                   >
-                    Read more
+                    {{ 'product.general.read_more' | t }}
                   </button>
                 </div>
               </div>
@@ -410,9 +414,19 @@
         return window.innerWidth <= MOBILE_BREAKPOINT;
       }
 
+      function getLabels(root) {
+        return {
+          verified: (root && root.getAttribute("data-cr-verified-label")) || "Verified Buyer",
+          readMore: (root && root.getAttribute("data-cr-read-more-label")) || "Read more",
+          readLess: (root && root.getAttribute("data-cr-read-less-label")) || "Read less"
+        };
+      }
+
       function collapseQuoteWrap(wrap) {
         if (!wrap) return;
 
+        var root = wrap.closest("[data-cr-root]");
+        var labels = getLabels(root);
         var quote = wrap.querySelector(".pdp-customer-reviews__quote");
         var button = wrap.querySelector("[data-cr-read-more]");
 
@@ -421,7 +435,7 @@
         }
 
         if (button) {
-          button.textContent = "Read more";
+          button.textContent = labels.readMore;
           button.setAttribute("aria-expanded", "false");
           button.hidden = true;
           button.classList.remove("is-visible");
@@ -431,13 +445,15 @@
       function updateReadMoreVisibility(wrap) {
         if (!wrap) return;
 
+        var root = wrap.closest("[data-cr-root]");
+        var labels = getLabels(root);
         var quote = wrap.querySelector(".pdp-customer-reviews__quote");
         var button = wrap.querySelector("[data-cr-read-more]");
 
         if (!quote || !button) return;
 
         quote.classList.remove("is-expanded");
-        button.textContent = "Read more";
+        button.textContent = labels.readMore;
         button.setAttribute("aria-expanded", "false");
 
         if (!isMobileViewport()) {
@@ -484,6 +500,8 @@
       function toggleQuoteExpand(wrap) {
         if (!wrap || !isMobileViewport()) return;
 
+        var root = wrap.closest("[data-cr-root]");
+        var labels = getLabels(root);
         var quote = wrap.querySelector(".pdp-customer-reviews__quote");
         var button = wrap.querySelector("[data-cr-read-more]");
 
@@ -491,8 +509,145 @@
 
         var isExpanded = quote.classList.toggle("is-expanded");
 
-        button.textContent = isExpanded ? "Read less" : "Read more";
+        button.textContent = isExpanded ? labels.readLess : labels.readMore;
         button.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+      }
+
+      var FALLBACK_IMAGES = [
+        "https://cdn.shopify.com/s/files/1/0775/2446/7967/files/03_6b5a08a8-d865-408b-96b6-57fe6c986ec1.jpg?v=1781180898",
+        "https://cdn.shopify.com/s/files/1/0775/2446/7967/files/05.jpg?v=1781181815",
+        "https://cdn.shopify.com/s/files/1/0775/2446/7967/files/01_580590cf-69a2-412c-913a-7d7555e4a601.jpg?v=1781245153",
+        "https://cdn.shopify.com/s/files/1/0775/2446/7967/files/02_ab0ad54f-d8c4-4cda-86ef-28ebfb34b7cc.jpg?v=1781248912",
+        "https://cdn.shopify.com/s/files/1/0775/2446/7967/files/04_7d939289-c021-4173-9a82-45a13ab236d2.jpg?v=1781249127"
+      ];
+
+      var FALLBACK_REVIEWS_BY_LOCALE = {
+        ja: [
+          {
+            label: "刺激を求める方",
+            quote: "今までいろいろ試しましたが、これに勝るものはありません。吸引・挟み込み・パルスが同時に動く3in1で、最大出力にすると一気に頂点まで駆け上がります。頭が真っ白になるほどやみつきになります。",
+            author: "Roxy, 31",
+            image: FALLBACK_IMAGES[0]
+          },
+          {
+            label: "プライバシー重視派",
+            quote: "ルームメイトが音に敏感なので大きな音の出るアイテムは苦手でした。これは音声操作ができて、小声で「弱く」「止めて」と言うだけで反応してくれます。ノックされた時も小声で止めたら通話中と思われて安心でした。",
+            author: "Chloe, 24",
+            image: FALLBACK_IMAGES[1]
+          },
+          {
+            label: "変化を楽しみたい方",
+            quote: "普通の3段階スピードはすぐ飽きてしまいますが、これは優しい・強気・焦らしなどいろんなAIの性格があって、ペースを握ってくれます。2週間使ってみて、毎回違う相手と楽しんでいるような新鮮さがあります。",
+            author: "Mia, 29",
+            image: FALLBACK_IMAGES[2]
+          },
+          {
+            label: "AI好き",
+            quote: "見せかけのスマート機能ではなく、本当に私の好みを学習してくれます。数回使うだけでゆっくりから速くするパターンを覚えてくれて、「もっと優しく」「もっと強く」と伝えるだけでどんどん良くなります。",
+            author: "Nova, 37",
+            image: FALLBACK_IMAGES[3]
+          },
+          {
+            label: "ロールプレイ好き",
+            quote: "私が指示するとすぐに応えてくれます。ささやき声や一言だけで、望んでいることを理解してくれるような反応の速さです。自分の声を聞き返すたび、自分だけの親密なオーディオドラマを演出した気分になります。",
+            author: "Ivy, 27",
+            image: FALLBACK_IMAGES[4]
+          }
+        ],
+        ko: [
+          {
+            label: "강렬한 자극 선호",
+            quote: "여러 제품을 써봤지만 이만한 건 없었어요. 흡입, 클램프, 펄스가 동시에 작동하는 3-in-1이라 최대로 올리면 순식간에 절정에 도달해요. 머리가 하얘질 정도로 정말 중독적이에요.",
+            author: "Roxy, 31",
+            image: FALLBACK_IMAGES[0]
+          },
+          {
+            label: "프라이버시 중시",
+            quote: "룸메이트 귀가 밝아서 시끄러운 기기는 싫어하는데, 이건 음성으로 조작할 수 있어요. 작게 속삭여도 바로 반응하고, 노크했을 때 조용히 멈췄더니 통화 중인 줄 알더라고요. 그 안심감이 정말 커요.",
+            author: "Chloe, 24",
+            image: FALLBACK_IMAGES[1]
+          },
+          {
+            label: "다양한 경험 추구",
+            quote: "일반 제품은 3단계 속도뿐이라 금방 지루한데, 이건 다정하거나 리드하거나 장난스러운 다양한 AI 성격이 있어요. 2주 동안 써보니 매번 새로운 분위기로 즐길 수 있어 질리지 않아요.",
+            author: "Mia, 29",
+            image: FALLBACK_IMAGES[2]
+          },
+          {
+            label: "AI 마니아",
+            quote: "말뿐인 스마트 기능이 아니라 진짜 제 취향을 학습해요. 몇 번만 써도 천천히 시작해서 빨라지는 패턴을 기억하고, 더 부드럽게 혹은 더 강하게라고 말하면 바로 맞춰줘요.",
+            author: "Nova, 37",
+            image: FALLBACK_IMAGES[3]
+          },
+          {
+            label: "롤플레이 애호가",
+            quote: "제가 지시하면 지체 없이 바로 따라와요. 속삭임 한마디에도 제가 원하는 걸 아는 것처럼 반응해요. 제 목소리를 다시 들을 때마다 나만의 오디오 드라마를 연출한 기분이 들어요.",
+            author: "Ivy, 27",
+            image: FALLBACK_IMAGES[4]
+          }
+        ],
+        es: [
+          {
+            label: "Amantes de lo intenso",
+            quote: "He probado muchos productos y nada supera esto. Este tres en uno combina succión, sujeción y pulso a la vez. Cuando lo pongo al máximo llega a la cima al instante. Es totalmente adictivo.",
+            author: "Roxy, 31",
+            image: FALLBACK_IMAGES[0]
+          },
+          {
+            label: "Buscan privacidad",
+            quote: "Odio los dispositivos ruidosos porque mi compañera de piso lo oye todo. Este funciona por voz: susurro más suave o parar y obedece. Una vez tocó a la puerta, lo detuve susurrando y pensó que estaba en una llamada.",
+            author: "Chloe, 24",
+            image: FALLBACK_IMAGES[1]
+          },
+          {
+            label: "Buscan variedad",
+            quote: "Los productos normales aburren con solo tres velocidades. Este tiene distintas personalidades de IA: dulce, dominante o juguetona. Después de dos semanas se siente como vivir experiencias nuevas cada vez.",
+            author: "Mia, 29",
+            image: FALLBACK_IMAGES[2]
+          },
+          {
+            label: "Fans de la IA",
+            quote: "De verdad aprende lo que me gusta, nada de funciones falsas. Tras unos pocos usos recuerda mi ritmo lento y luego rápido. Solo digo más suave o más fuerte y lo entiende al momento.",
+            author: "Nova, 37",
+            image: FALLBACK_IMAGES[3]
+          },
+          {
+            label: "Amantes del roleplay",
+            quote: "Yo doy las órdenes y escucha al instante. Un susurro o una palabra y responde como si supiera exactamente lo que quiero. Cada vez siento que dirijo mi propio audiodrama íntimo.",
+            author: "Ivy, 27",
+            image: FALLBACK_IMAGES[4]
+          }
+        ]
+      };
+
+      function getFallbackReviews(locale) {
+        var lang = String(locale || "en").toLowerCase().split("-")[0];
+        return FALLBACK_REVIEWS_BY_LOCALE[lang] || null;
+      }
+
+      function parseReviewsJson(rawText) {
+        if (!rawText) return null;
+
+        try {
+          return JSON.parse(rawText);
+        } catch (error) {
+          var repaired = rawText
+            .replace(/[\u201C\u201D\u300C\u300D\u300E\u300F\uFF02]/g, '"')
+            .replace(/\uFF1A/g, ":")
+            .replace(/\uFF0C/g, ",")
+            .replace(/\uFF3B/g, "[")
+            .replace(/\uFF3D/g, "]")
+            .replace(/\uFF5B/g, "{")
+            .replace(/\uFF5D/g, "}")
+            .replace(/,\s*([}\]])/g, "$1");
+
+          try {
+            return JSON.parse(repaired);
+          } catch (repairError) {
+            console.warn("[pdp-customer-reviews] Invalid JSON:", error);
+            return null;
+          }
+        }
       }
 
       function normalizeReviewItem(raw) {
@@ -503,6 +658,27 @@
         var author = raw.author || "";
         var image = raw.image || "";
         var verified = raw.verified !== undefined ? raw.verified : true;
+
+        if (!label || !quote) {
+          var stringValues = [];
+          Object.keys(raw).forEach(function (key) {
+            var val = raw[key];
+            if (typeof val === "boolean") {
+              verified = val;
+            } else if (typeof val === "string") {
+              var trimmed = val.trim();
+              if (/^https?:\/\//i.test(trimmed)) {
+                if (!image) image = trimmed;
+              } else if (trimmed) {
+                stringValues.push(trimmed);
+              }
+            }
+          });
+
+          if (!label && stringValues[0]) label = stringValues[0];
+          if (!quote && stringValues[1]) quote = stringValues[1];
+          if (!author && stringValues[2]) author = stringValues[2];
+        }
 
         if (!label || !quote) return null;
 
@@ -553,24 +729,20 @@
         var panelsEl = root.querySelector("[data-cr-panels]");
         var tagsEl = root.querySelector("[data-cr-tags]");
         var blockId = root.getAttribute("data-cr-block-id");
+        var locale = root.getAttribute("data-cr-locale") || "en";
+        var labels = getLabels(root);
 
         if (!dataEl || !panelsEl || !tagsEl || !blockId) return;
 
-        var items;
+        var parsed = parseReviewsJson(dataEl.textContent.trim());
+        var items = Array.isArray(parsed) ? parsed.map(normalizeReviewItem).filter(Boolean) : [];
 
-        try {
-          items = JSON.parse(dataEl.textContent.trim());
-        } catch (error) {
-          console.warn("[pdp-customer-reviews] Invalid JSON:", error);
-          return;
+        if (!items.length) {
+          var fallbackItems = getFallbackReviews(locale);
+          if (fallbackItems) {
+            items = fallbackItems.map(normalizeReviewItem).filter(Boolean);
+          }
         }
-
-        if (!Array.isArray(items)) {
-          console.warn("[pdp-customer-reviews] JSON must be an array.");
-          return;
-        }
-
-        items = items.map(normalizeReviewItem).filter(Boolean);
 
         if (!items.length) return;
 
@@ -592,7 +764,7 @@
           
           if (item.author) {
             var firstLetter = item.author.charAt(0).toUpperCase();
-            var verifiedHtml = item.verified ? '<div class="pdp-customer-reviews__verified">Verified Buyer</div>' : '';
+            var verifiedHtml = item.verified ? '<div class="pdp-customer-reviews__verified">' + escapeHtml(labels.verified) + '</div>' : '';
             
             authorHtml = `
               <div class="pdp-customer-reviews__user-info">
@@ -617,7 +789,7 @@
                   hidden
                   aria-expanded="false"
                 >
-                  Read more
+                  ${escapeHtml(labels.readMore)}
                 </button>
               </div>
             </div>
