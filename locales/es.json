@@ -201,6 +201,15 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "Confesiones de la comunidad",
+      "modern-love-ai-tech": "Amor moderno y tecnología IA",
+      "sensory-voice-healing": "Sanación sensorial y de voz"
+    },
+    "podcast": {
+      "listen_on_spotify": "Escuchar en Spotify",
+      "apple_podcasts": "Escuchar en Apple Podcasts"
+    },
     "general": {
       "empty_blog": "Este blog está vacío",
       "back_to_home": "Volver a inicio",

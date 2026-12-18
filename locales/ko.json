@@ -197,6 +197,15 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "커뮤니티 고백",
+      "modern-love-ai-tech": "현대 연애 & AI 테크",
+      "sensory-voice-healing": "감각 & 보이스 힐링"
+    },
+    "podcast": {
+      "listen_on_spotify": "Spotify에서 듣기",
+      "apple_podcasts": "Apple 팟캐스트"
+    },
     "general": {
       "empty_blog": "이 블로그는 비었습니다",
       "back_to_home": "홈으로 돌아가기",

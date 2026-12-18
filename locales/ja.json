@@ -204,6 +204,15 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "コミュニティの告白",
+      "modern-love-ai-tech": "現代の恋愛とAIテック",
+      "sensory-voice-healing": "感覚と声のヒーリング"
+    },
+    "podcast": {
+      "listen_on_spotify": "Spotifyで聴く",
+      "apple_podcasts": "Apple Podcastで聴く"
+    },
     "general": {
       "empty_blog": "このブログには記事がありません",
       "back_to_home": "ホームページに戻る",
