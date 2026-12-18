@@ -204,7 +204,13 @@
     },
     "podcast": {
       "listen_on_spotify": "Spotify에서 듣기",
-      "apple_podcasts": "Apple 팟캐스트"
+      "apple_podcasts": "Apple 팟캐스트",
+      "episode_titles": {
+        "ep1": "진흙탕에 백마 탄 왕자는 없다: 내 데이트 최악의 경험담과 셀프러브 해피아워",
+        "ep2": "큐피드보다 월드컵: 축구 미망인의 고백과 나만의 AI 판타지 스쿼드 만들기",
+        "ep3": "너무 예민한 걸까? 성적 수치심, 킨크, 그리고 내 주도권 되찾기",
+        "ep4": "섹스의 미래 — 로봇과 할 수 있을까? | AI 섹스, AI 컴패니언과 친밀감의 미래"
+      }
     },
     "general": {
       "empty_blog": "이 블로그는 비었습니다",

@@ -202,7 +202,13 @@
     },
     "podcast": {
       "listen_on_spotify": "Listen on Spotify",
-      "apple_podcasts": "Apple Podcasts"
+      "apple_podcasts": "Apple Podcasts",
+      "episode_titles": {
+        "ep1": "No Prince Charming in a Cesspool: My Dating Horror Stories & a Self-Love Happy Hour",
+        "ep2": "Cup over Cupid: Confessions of a Football Widow & Designing My AI Fantasy Squad",
+        "ep3": "Too Sensitive? Sexual Shame, Kink & Taking Your Power Back",
+        "ep4": "The Future of Sex – would you 'do' a robot? | AI Seggs, AI Companions & The Future of Intimacy"
+      }
     },
     "general": {
       "empty_blog": "This blog is empty",

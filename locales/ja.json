@@ -211,7 +211,13 @@
     },
     "podcast": {
       "listen_on_spotify": "Spotifyで聴く",
-      "apple_podcasts": "Apple Podcastで聴く"
+      "apple_podcasts": "Apple Podcastで聴く",
+      "episode_titles": {
+        "ep1": "泥沼に白馬の王子様はいない：私のデート最悪体験とセルフラブ・ハッピーアワー",
+        "ep2": "キューピッドよりW杯：サッカー未亡人の告白と私だけのAIファンタジー軍団づくり",
+        "ep3": "敏感すぎる？性的な恥、キンク、そして自分の力を取り戻すこと",
+        "ep4": "セックスの未来 — ロボットと「する」？｜AIセックス、AIコンパニオンと親密さの未来"
+      }
     },
     "general": {
       "empty_blog": "このブログには記事がありません",

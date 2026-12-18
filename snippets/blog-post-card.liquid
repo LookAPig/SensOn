@@ -127,7 +127,18 @@ Supported parameters
       {%- endif -%}
 
       {%- if article -%}
-        <span class="{{ heading_size | default: 'h5' }} blog-post-card__title">{{ article.title }}</span>
+        {%- liquid
+          assign card_title = article.title
+          if podcast_mode_enabled and audio_title != blank and request.locale.iso_code != 'en'
+            assign ep_key = audio_title | handleize
+            assign ep_t_key = 'blog.podcast.episode_titles.' | append: ep_key
+            assign ep_translated = ep_t_key | t: default: ''
+            if ep_translated != blank
+              assign card_title = ep_translated
+            endif
+          endif
+        -%}
+        <span class="{{ heading_size | default: 'h5' }} blog-post-card__title">{{ card_title }}</span>
       {%- else -%}
         <span class="{{ heading_size | default: 'h5' }} blog-post-card__title">{{- 'general.on_boarding.blog_post_title' | t -}}</span>
       {%- endif -%}

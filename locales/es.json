@@ -208,7 +208,13 @@
     },
     "podcast": {
       "listen_on_spotify": "Escuchar en Spotify",
-      "apple_podcasts": "Escuchar en Apple Podcasts"
+      "apple_podcasts": "Escuchar en Apple Podcasts",
+      "episode_titles": {
+        "ep1": "No hay príncipe azul en el caos: mis historias de terror en citas y una hora feliz de amor propio",
+        "ep2": "Copa sobre Cupido: Confesiones de una viuda del fútbol y diseñando mi equipo fantástico de IA",
+        "ep3": "¿Demasiado sensible? Vergüenza sexual, fetiches y recuperar tu poder",
+        "ep4": "El futuro del sexo: ¿lo harías con un robot? | Sexo con IA, compañeros de IA y el futuro de la intimidad"
+      }
     },
     "general": {
       "empty_blog": "Este blog está vacío",
