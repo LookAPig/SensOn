@@ -98,6 +98,11 @@
       "sold_out_badge": "매진",
       "on_sale_badge": "할인",
       "discount_badge_html": "{{ savings }} 할인",
+      "discount_off_percent": "{{ percent }}% 할인",
+      "verified_buyer": "인증된 구매자",
+      "read_more": "더 보기",
+      "read_less": "접기",
+      "what_customers_say": "고객 후기",
       "sku": "SKU:",
       "variant": "품목 옵션",
       "view_in_space": "사용자 공간에서 보기",
@@ -192,6 +197,21 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "커뮤니티 고백",
+      "modern-love-ai-tech": "현대 연애 & AI 테크",
+      "sensory-voice-healing": "감각 & 보이스 힐링"
+    },
+    "podcast": {
+      "listen_on_spotify": "Spotify에서 듣기",
+      "apple_podcasts": "Apple 팟캐스트",
+      "episode_titles": {
+        "ep1": "진흙탕에 백마 탄 왕자는 없다: 내 데이트 최악의 경험담과 셀프러브 해피아워",
+        "ep2": "큐피드보다 월드컵: 축구 미망인의 고백과 나만의 AI 판타지 스쿼드 만들기",
+        "ep3": "너무 예민한 걸까? 성적 수치심, 킨크, 그리고 내 주도권 되찾기",
+        "ep4": "섹스의 미래 — 로봇과 할 수 있을까? | AI 섹스, AI 컴패니언과 친밀감의 미래"
+      }
+    },
     "general": {
       "empty_blog": "이 블로그는 비었습니다",
       "back_to_home": "홈으로 돌아가기",

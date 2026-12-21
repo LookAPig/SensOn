@@ -492,14 +492,23 @@
             <div class="product-countdown" style="background:{{ block.settings.background }}; color:{{block.settings.text_color }}  ">
               {%- if block.settings.text != blank -%}
                 <div class="product-countdown-discount-percentage">
-                 {% if product.compare_at_price > product.price %}
-                    {% assign discount = product.compare_at_price | minus: product.price %}
-                    {% assign discount_percent = discount | times: 100.0 | divided_by: product.compare_at_price | round %}
+                  {%- liquid
+                    assign countdown_variant = product.selected_or_first_available_variant
+                    assign countdown_price = countdown_variant.price | default: product.price
+                    assign countdown_compare_at_price = countdown_variant.compare_at_price | default: product.compare_at_price | default: product.compare_at_price_max
+                    assign discount_percent = 0
+
+                    if countdown_compare_at_price != blank and countdown_price != blank and countdown_compare_at_price > countdown_price
+                      assign discount = countdown_compare_at_price | minus: countdown_price
+                      assign discount_percent = discount | times: 100.0 | divided_by: countdown_compare_at_price | round
+                    endif
+                  -%}
+                  {%- if discount_percent > 0 -%}
                     <span class="discount-percentage">
-                      {{ discount_percent }}% OFF
+                      {{- 'product.general.discount_off_percent' | t: percent: discount_percent -}}
                     </span>
-                {% endif %}
-                <p class="product-countdown__text text-start prose">{{ block.settings.text }}</p>
+                  {%- endif -%}
+                  <p class="product-countdown__text text-start prose">{{ block.settings.text }}</p>
                 </div>
               {%- endif -%}
 

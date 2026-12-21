@@ -98,6 +98,11 @@
       "sold_out_badge": "Agotado",
       "on_sale_badge": "Oferta",
       "discount_badge_html": "Ahorra {{ savings }}",
+      "discount_off_percent": "{{ percent }}% DTO.",
+      "verified_buyer": "Comprador verificado",
+      "read_more": "Leer más",
+      "read_less": "Leer menos",
+      "what_customers_say": "Lo que dicen nuestros clientes",
       "sku": "SKU:",
       "variant": "Variante",
       "view_in_space": "Ver en tu espacio",
@@ -196,6 +201,21 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "Confesiones de la comunidad",
+      "modern-love-ai-tech": "Amor moderno y tecnología IA",
+      "sensory-voice-healing": "Sanación sensorial y de voz"
+    },
+    "podcast": {
+      "listen_on_spotify": "Escuchar en Spotify",
+      "apple_podcasts": "Escuchar en Apple Podcasts",
+      "episode_titles": {
+        "ep1": "No hay príncipe azul en el caos: mis historias de terror en citas y una hora feliz de amor propio",
+        "ep2": "Copa sobre Cupido: Confesiones de una viuda del fútbol y diseñando mi equipo fantástico de IA",
+        "ep3": "¿Demasiado sensible? Vergüenza sexual, fetiches y recuperar tu poder",
+        "ep4": "El futuro del sexo: ¿lo harías con un robot? | Sexo con IA, compañeros de IA y el futuro de la intimidad"
+      }
+    },
     "general": {
       "empty_blog": "Este blog está vacío",
       "back_to_home": "Volver a inicio",

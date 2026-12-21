@@ -89,6 +89,11 @@
       "sold_out_badge": "Sold out",
       "on_sale_badge": "On sale",
       "discount_badge_html": "Save {{ savings }}",
+      "discount_off_percent": "{{ percent }}% OFF",
+      "verified_buyer": "Verified Buyer",
+      "read_more": "Read more",
+      "read_less": "Read less",
+      "what_customers_say": "What Customers Say",
       "sku": "SKU:",
       "variant": "Variant",
       "view_in_space": "View in your space",
@@ -190,6 +195,21 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "Community Confessions",
+      "modern-love-ai-tech": "Modern Love & AI Tech",
+      "sensory-voice-healing": "Sensory & Voice Healing"
+    },
+    "podcast": {
+      "listen_on_spotify": "Listen on Spotify",
+      "apple_podcasts": "Apple Podcasts",
+      "episode_titles": {
+        "ep1": "No Prince Charming in a Cesspool: My Dating Horror Stories & a Self-Love Happy Hour",
+        "ep2": "Cup over Cupid: Confessions of a Football Widow & Designing My AI Fantasy Squad",
+        "ep3": "Too Sensitive? Sexual Shame, Kink & Taking Your Power Back",
+        "ep4": "The Future of Sex – would you 'do' a robot? | AI Seggs, AI Companions & The Future of Intimacy"
+      }
+    },
     "general": {
       "empty_blog": "This blog is empty",
       "back_to_home": "Back to home",

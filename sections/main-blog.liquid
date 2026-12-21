@@ -137,10 +137,15 @@
           </li>
 
           {%- for tag in blog.all_tags -%}
+            {%- liquid
+              assign tag_handle = tag | handleize
+              assign tag_t_key = 'blog.tags.' | append: tag_handle
+              assign tag_label = tag_t_key | t: default: tag
+            -%}
             {%- if current_tags contains tag -%}
-              <li class="link-reversed subheading" aria-current="true">{{- tag | link_to_remove_tag: tag -}}</li>
+              <li class="link-reversed subheading" aria-current="true">{{- tag_label | link_to_remove_tag: tag -}}</li>
             {%- else -%}
-              <li class="link-reversed subheading" aria-current="false">{{- tag | link_to_tag: tag -}}</li>
+              <li class="link-reversed subheading" aria-current="false">{{- tag_label | link_to_tag: tag -}}</li>
             {%- endif -%}
           {%- endfor -%}
           

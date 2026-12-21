@@ -98,6 +98,11 @@
       "sold_out_badge": "売り切れ",
       "on_sale_badge": "セール",
       "discount_badge_html": "{{ savings }}オフ",
+      "discount_off_percent": "{{ percent }}%オフ",
+      "verified_buyer": "購入確認済み",
+      "read_more": "もっと見る",
+      "read_less": "閉じる",
+      "what_customers_say": "お客様の声",
       "sku": "SKU:",
       "variant": "バリエーション",
       "view_in_space": "自分のスペースで見る",
@@ -199,6 +204,21 @@
     }
   },
   "blog": {
+    "tags": {
+      "community-confessions": "コミュニティの告白",
+      "modern-love-ai-tech": "現代の恋愛とAIテック",
+      "sensory-voice-healing": "感覚と声のヒーリング"
+    },
+    "podcast": {
+      "listen_on_spotify": "Spotifyで聴く",
+      "apple_podcasts": "Apple Podcastで聴く",
+      "episode_titles": {
+        "ep1": "泥沼に白馬の王子様はいない：私のデート最悪体験とセルフラブ・ハッピーアワー",
+        "ep2": "キューピッドよりW杯：サッカー未亡人の告白と私だけのAIファンタジー軍団づくり",
+        "ep3": "敏感すぎる？性的な恥、キンク、そして自分の力を取り戻すこと",
+        "ep4": "セックスの未来 — ロボットと「する」？｜AIセックス、AIコンパニオンと親密さの未来"
+      }
+    },
     "general": {
       "empty_blog": "このブログには記事がありません",
       "back_to_home": "ホームページに戻る",
