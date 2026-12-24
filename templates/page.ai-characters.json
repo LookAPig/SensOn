@@ -119,7 +119,7 @@
           "type": "character",
           "settings": {
             "portrait": "shopify://shop_images/Carmen.webp",
-            "name": "",
+            "name": "Carmen",
             "tags": "美女（tag去参考竞品）",
             "quote": "",
             "audio": "",
@@ -213,6 +213,80 @@
         "card_background": "#1b1622",
         "text_color": "#ffffff",
         "accent": "#f287ec"
+      }
+    },
+    "ai_story_cards_zy4CrA": {
+      "type": "ai-story-cards",
+      "blocks": {
+        "story_VzeQgD": {
+          "type": "story",
+          "settings": {
+            "genre": "",
+            "name": "",
+            "character": "",
+            "character_link": "",
+            "description": "",
+            "audio": ""
+          }
+        },
+        "story_DmWwan": {
+          "type": "story",
+          "settings": {
+            "genre": "",
+            "name": "",
+            "character": "",
+            "character_link": "",
+            "description": "",
+            "audio": ""
+          }
+        },
+        "story_jK9Vi6": {
+          "type": "story",
+          "settings": {
+            "genre": "",
+            "name": "",
+            "character": "",
+            "character_link": "",
+            "description": "",
+            "audio": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_VzeQgD",
+        "story_DmWwan",
+        "story_jK9Vi6"
+      ],
+      "name": "AI Story Cards",
+      "settings": {
+        "color_background": "#ffffff",
+        "subtitle": "Interactive Stories",
+        "subtitle_font_size": 24,
+        "subtitle_font_size_mobile": 16,
+        "subtitle_color": "#f287ec",
+        "heading": "Start with a story",
+        "heading_mobile": "",
+        "heading_font_size": 42,
+        "heading_font_size_mobile": 28,
+        "heading_color": "#000000",
+        "heading_tag": "h2",
+        "description": "<p>Preview a scene and discover the characters behind the story.</p>",
+        "description_font_size": 16,
+        "description_font_size_mobile": 14,
+        "description_color": "#000000",
+        "all_stories_label": "All stories",
+        "all_stories_link": "",
+        "play_label": "Play preview",
+        "pause_label": "Pause preview",
+        "card_bg": "#f7e9f8",
+        "role_color": "#000000",
+        "name_color": "#000000",
+        "followers_color": "#000000",
+        "quote_color": "#000000",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60,
+        "mobile_padding_top": 45,
+        "mobile_padding_bottom": 45
       }
     },
     "how_it_work_swiper_m8wRHg": {
@@ -396,80 +470,6 @@
         "badge_text": "Limited Time Price",
         "button_text": "Shop Now",
         "button_url": ""
-      }
-    },
-    "ai_story_cards_zy4CrA": {
-      "type": "ai-story-cards",
-      "blocks": {
-        "story_VzeQgD": {
-          "type": "story",
-          "settings": {
-            "genre": "",
-            "name": "",
-            "character": "",
-            "character_link": "",
-            "description": "",
-            "audio": ""
-          }
-        },
-        "story_DmWwan": {
-          "type": "story",
-          "settings": {
-            "genre": "",
-            "name": "",
-            "character": "",
-            "character_link": "",
-            "description": "",
-            "audio": ""
-          }
-        },
-        "story_jK9Vi6": {
-          "type": "story",
-          "settings": {
-            "genre": "",
-            "name": "",
-            "character": "",
-            "character_link": "",
-            "description": "",
-            "audio": ""
-          }
-        }
-      },
-      "block_order": [
-        "story_VzeQgD",
-        "story_DmWwan",
-        "story_jK9Vi6"
-      ],
-      "name": "AI Story Cards",
-      "settings": {
-        "color_background": "#FFFFFF",
-        "subtitle": "Interactive Stories",
-        "subtitle_font_size": 24,
-        "subtitle_font_size_mobile": 16,
-        "subtitle_color": "#F287EC",
-        "heading": "Start with a story",
-        "heading_mobile": "",
-        "heading_font_size": 42,
-        "heading_font_size_mobile": 28,
-        "heading_color": "#000000",
-        "heading_tag": "h2",
-        "description": "<p>Preview a scene and discover the characters behind the story.</p>",
-        "description_font_size": 16,
-        "description_font_size_mobile": 14,
-        "description_color": "#000000",
-        "all_stories_label": "All stories",
-        "all_stories_link": "",
-        "play_label": "Play preview",
-        "pause_label": "Pause preview",
-        "card_bg": "#F7E9F8",
-        "role_color": "#000000",
-        "name_color": "#000000",
-        "followers_color": "#000000",
-        "quote_color": "#000000",
-        "desktop_padding_top": 60,
-        "desktop_padding_bottom": 60,
-        "mobile_padding_top": 45,
-        "mobile_padding_bottom": 45
       }
     }
   },
