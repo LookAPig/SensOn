@@ -1,4 +1,4 @@
-{%- assign character_filters = section.settings.categories | split: ',' -%}
+{%- assign character_filters = section.settings.categories | replace: '，', ',' | replace: '、', ',' | replace: '；', ',' | replace: ';', ',' | split: ',' -%}
 {%- assign configured_count = 0 -%}
 {%- for block in section.blocks -%}
   {%- if block.settings.name != blank and block.settings.portrait != blank -%}
@@ -22,15 +22,26 @@
         {% endif %}
       {% endfor %}
     </div>
-    <div class="acg__grid">
+    <div class="acg__grid" tabindex="-1">
       {% for block in section.blocks %}
         {% if request.design_mode or block.settings.name != blank and block.settings.portrait != blank %}
-          <article class="acg__card" data-acg-card data-tags="{{ block.settings.tags | downcase | escape }}" {{ block.shopify_attributes }}>
+          {%- assign normalized_tags = block.settings.tags | replace: '，', ',' | replace: '、', ',' | replace: '；', ',' | replace: ';', ',' -%}
+          {%- assign role_tags = normalized_tags | split: ',' -%}
+          <article class="acg__card" data-acg-card data-tags="{{ normalized_tags | downcase | escape }}" {{ block.shopify_attributes }}>
             <div class="acg__media">
               {% if block.settings.portrait != blank %}
                 {{ block.settings.portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 20vw', class: 'acg__portrait', loading: 'lazy', alt: block.settings.name }}
               {% else %}
                 {{ 'image' | placeholder_svg_tag: 'acg__placeholder' }}
+              {% endif %}
+              {% if normalized_tags != blank or request.design_mode %}
+                <div class="acg__tag-stack">
+                  {%- for role_tag in role_tags -%}
+                    {%- assign tag_label = role_tag | strip -%}
+                    {%- if tag_label != blank -%}<span class="acg__tag">{{ tag_label | escape }}</span>{%- endif -%}
+                  {%- endfor -%}
+                  {%- if normalized_tags == blank and request.design_mode -%}<span class="acg__tag">Character tags</span>{%- endif -%}
+                </div>
               {% endif %}
               {% if block.settings.audio != blank %}
                 <button type="button" class="acg__preview" data-acg-preview aria-pressed="false" data-play-label="{{ section.settings.preview_label | escape }}" data-pause-label="{{ section.settings.pause_label | escape }}">
@@ -42,12 +53,6 @@
               {% endif %}
             </div>
             <div class="acg__content">
-              {% if block.settings.tags != blank %}
-                {%- assign role_tags = block.settings.tags | split: ',' -%}
-                <p class="acg__tags">{% for role_tag in role_tags %}{% unless forloop.first %} · {% endunless %}{{ role_tag | strip | escape }}{% endfor %}</p>
-              {% elsif request.design_mode %}
-                <p class="acg__tags">Character tags</p>
-              {% endif %}
               <h3 class="acg__name">{{ block.settings.name | default: 'Character name' | escape }}</h3>
               {% if block.settings.quote != blank %}
                 <p class="acg__quote">{{ block.settings.quote | escape | newline_to_br }}</p>
@@ -65,6 +70,12 @@
       {% endfor %}
     </div>
     <p class="acg__empty" data-acg-empty role="status" hidden>{{ section.settings.empty_label | escape }}</p>
+    <nav class="acg__pagination" data-acg-pagination aria-label="{{ 'general.accessibility.pagination' | t | escape }}" data-page-label="{{ 'general.accessibility.go_to_page' | t: index: '__PAGE__' | escape }}" hidden>
+      <button type="button" class="acg__page-button acg__page-arrow" data-acg-prev aria-label="{{ 'general.accessibility.previous' | t | escape }}"><span aria-hidden="true">‹</span></button>
+      <div class="acg__page-numbers" data-acg-pages></div>
+      <button type="button" class="acg__page-button acg__page-arrow" data-acg-next aria-label="{{ 'general.accessibility.next' | t | escape }}"><span aria-hidden="true">›</span></button>
+      <span class="acg__page-status visually-hidden" data-acg-page-status role="status" aria-live="polite"></span>
+    </nav>
   </div>
 </ai-character-grid>
 {% endif %}
@@ -88,27 +99,57 @@
   #CharacterGrid-{{ section.id }} .acg__preview {position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(12,9,16,.8);color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer;}
   #CharacterGrid-{{ section.id }} .acg__content {display:flex;flex-direction:column;flex:1;padding:16px;gap:8px;}
   #CharacterGrid-{{ section.id }} .acg__name {font-family:inherit;font-size:18px;line-height:1.2;font-weight:500;color:inherit;margin:0;overflow-wrap:anywhere;}
-  #CharacterGrid-{{ section.id }} .acg__tags {font-size:14px;font-weight:700;line-height:1.2;color:var(--acg-accent);margin:0;overflow-wrap:anywhere;}
+  #CharacterGrid-{{ section.id }} .acg__tag-stack {position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;pointer-events:none;z-index:1;}
+  #CharacterGrid-{{ section.id }} .acg__tag {display:inline-block;max-width:100%;padding:5px 9px;border-radius:999px;background:rgba(16,11,21,.78);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:14px;font-weight:500;line-height:1.2;overflow-wrap:anywhere;}
+  @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__tag-stack {top:8px;left:8px;right:8px;gap:4px;}#CharacterGrid-{{ section.id }} .acg__tag {font-size:13px;padding:4px 7px;}}
   #CharacterGrid-{{ section.id }} .acg__quote {font-size:14px;font-weight:400;line-height:1.4;margin:0;opacity:.82;overflow-wrap:anywhere;flex:1;}
   #CharacterGrid-{{ section.id }} .acg__chat {display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;margin-top:auto;border-radius:999px;background:var(--acg-accent);color:#170b17;text-decoration:none;text-align:center;font-size:14px;line-height:1.2;font-weight:500;}
   #CharacterGrid-{{ section.id }} .acg__preview--disabled,#CharacterGrid-{{ section.id }} .acg__chat--disabled {opacity:.6;cursor:default;}
   #CharacterGrid-{{ section.id }} .acg__empty {font-size:14px;line-height:1.4;margin:24px 0;}
+  #CharacterGrid-{{ section.id }} .acg__grid {scroll-margin-top:calc(var(--sticky-area-height, 72px) + 16px);}
+  #CharacterGrid-{{ section.id }} .acg__pagination {display:flex;justify-content:center;align-items:center;gap:8px;margin-top:24px;}
+  #CharacterGrid-{{ section.id }} .acg__pagination[hidden] {display:none;}
+  #CharacterGrid-{{ section.id }} .acg__page-numbers {display:flex;gap:8px;align-items:center;}
+  #CharacterGrid-{{ section.id }} .acg__page-button {display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.65);color:inherit;background:transparent;font:inherit;font-size:14px;line-height:1;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__page-arrow {font-size:22px;}
+  #CharacterGrid-{{ section.id }} .acg__page-button[aria-current="page"] {background:var(--acg-accent);border-color:var(--acg-accent);color:#170b17;}
+  #CharacterGrid-{{ section.id }} .acg__page-button:disabled {opacity:.35;cursor:default;}
   #CharacterGrid-{{ section.id }} button:focus-visible,#CharacterGrid-{{ section.id }} a:focus-visible {outline:2px solid var(--acg-accent);outline-offset:3px;}
   @media(max-width:999px) {#CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
   @media(max-width:749px) {
     #CharacterGrid-{{ section.id }} .acg__inner {padding-block:45px;}
-    #CharacterGrid-{{ section.id }} .acg__header {margin-bottom:20px;}
+    #CharacterGrid-{{ section.id }} .acg__header {margin-bottom:20px;text-align:left;}
     #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:16px;margin-bottom:8px;}
     #CharacterGrid-{{ section.id }} .acg__heading {font-size:27px;line-height:1.2;}
     #CharacterGrid-{{ section.id }} .acg__description {font-size:14px;margin-top:12px;}
-    #CharacterGrid-{{ section.id }} .acg__filters {flex-wrap:wrap;justify-content:center;margin-bottom:16px;}
-    #CharacterGrid-{{ section.id }} .acg__filter {flex-shrink:0;padding:8px 12px;}
+    #CharacterGrid-{{ section.id }} .acg__filters {
+      flex-wrap:nowrap;justify-content:flex-start;max-width:100%;min-width:0;
+      overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;margin-bottom:16px;padding:5px 5px;
+    }
+    #CharacterGrid-{{ section.id }} .acg__filters::-webkit-scrollbar {display:none;}
+    #CharacterGrid-{{ section.id }} .acg__filter {flex:0 0 auto;padding:8px 12px;}
+    #CharacterGrid-{{ section.id }} .acg__filter:first-child {margin-inline-start:auto;}
+    #CharacterGrid-{{ section.id }} .acg__filter:last-child {margin-inline-end:auto;}
     #CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
     #CharacterGrid-{{ section.id }} .acg__card {border-radius:12px;}
     #CharacterGrid-{{ section.id }} .acg__content {padding:12px;}
     #CharacterGrid-{{ section.id }} .acg__name {font-size:16px;}
     #CharacterGrid-{{ section.id }} .acg__preview {left:8px;bottom:8px;padding:8px;}
   }
+  {% if template.suffix == 'ai-characters' %}
+    #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:24px;font-weight:600;line-height:1.25;margin:0 0 12px;}
+    #CharacterGrid-{{ section.id }} .acg__heading {font-size:42px;font-weight:500;letter-spacing:-.035em;line-height:1.1;margin:0;}
+    #CharacterGrid-{{ section.id }} .acg__description {font-size:16px;line-height:1.4;margin:16px 0 0;}
+    @media(max-width:749px) {
+      #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:16px;margin-bottom:13px;}
+      #CharacterGrid-{{ section.id }} .acg__heading {font-size:27px;line-height:1.02;}
+      #CharacterGrid-{{ section.id }} .acg__description {font-size:16px;line-height:1.27;margin-top:17px;}
+      #CharacterGrid-{{ section.id }} .acg__pagination {gap:6px;}
+      #CharacterGrid-{{ section.id }} .acg__page-numbers {gap:6px;}
+      #CharacterGrid-{{ section.id }} .acg__page-button {min-width:36px;height:36px;padding:0 8px;}
+    }
+  {% endif %}
 {% endstyle %}
 <script>
 if (!customElements.get('ai-character-grid')) {
@@ -121,17 +162,53 @@ if (!customElements.get('ai-character-grid')) {
       const cards = [...this.querySelectorAll('[data-acg-card]')];
       const empty = this.querySelector('[data-acg-empty]');
       const audios = [...this.querySelectorAll('[data-acg-audio]')];
-      const applyFilter = (filter) => {
-        filters.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.acgFilter === filter)));
-        let count=0;
-        cards.forEach(card => {
-          const tags=card.dataset.tags.split(',').map(t=>t.trim().toLowerCase());
-          card.hidden=filter!=='all' && !tags.includes(filter);
-          if (card.hidden) card.querySelector('audio')?.pause(); else count++;
-        });
-        if(empty) empty.hidden=count>0;
+      const pagination = this.querySelector('[data-acg-pagination]');
+      const numbers = this.querySelector('[data-acg-pages]');
+      const prev = this.querySelector('[data-acg-prev]');
+      const next = this.querySelector('[data-acg-next]');
+      const status = this.querySelector('[data-acg-page-status]');
+      const grid = this.querySelector('.acg__grid');
+      const desktop = window.matchMedia('(min-width:1000px)');
+      const getSize = () => desktop.matches ? 10 : 6;
+      let activeFilter = 'all', page = 1;
+      const getMatches = () => cards.filter(card => activeFilter === 'all' || card.dataset.tags.split(',').map(t=>t.trim().toLowerCase()).includes(activeFilter));
+      const renderPage = () => {
+        const matched = getMatches(), size = getSize(), pageCount = Math.ceil(matched.length / size);
+        page = Math.min(Math.max(1,page),Math.max(1,pageCount));
+        const visible = new Set(matched.slice((page-1)*size,page*size));
+        cards.forEach(card=>{card.hidden=!visible.has(card);if(card.hidden)card.querySelector('audio')?.pause();});
+        if(empty)empty.hidden=matched.length>0;
+        if(pagination)pagination.hidden=pageCount<=1;
+        if(prev)prev.disabled=page<=1;
+        if(next)next.disabled=page>=pageCount;
+        if(status)status.textContent=pageCount>1?page+' / '+pageCount:'';
+        if(numbers){
+          numbers.replaceChildren();
+          for(let i=1;i<=pageCount;i++){
+            const btn=document.createElement('button');
+            btn.type='button';btn.className='acg__page-button';btn.dataset.acgPage=String(i);btn.textContent=String(i);
+            btn.setAttribute('aria-label',(pagination?.dataset.pageLabel||'Go to page __PAGE__').replace('__PAGE__',String(i)));
+            if(i===page)btn.setAttribute('aria-current','page');
+            numbers.appendChild(btn);
+          }
+        }
+      };
+      const applyFilter=(filter,selectedCard)=>{
+        activeFilter=filter;page=1;
+        if(selectedCard){const index=getMatches().indexOf(selectedCard);if(index>=0)page=Math.floor(index/getSize())+1;}
+        filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.acgFilter===filter)));
+        renderPage();
+      };
+      const changePage=(target)=>{
+        const oldPage=page;page=target;renderPage();
+        if(page!==oldPage&&grid){grid.focus({preventScroll:true});grid.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
       };
       filters.forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.acgFilter),opts));
+      prev?.addEventListener('click',()=>changePage(page-1),opts);
+      next?.addEventListener('click',()=>changePage(page+1),opts);
+      numbers?.addEventListener('click',e=>{const btn=e.target.closest('[data-acg-page]');if(btn)changePage(Number(btn.dataset.acgPage));},opts);
+      desktop.addEventListener('change',()=>{page=1;renderPage();},opts);
+      applyFilter('all');
       audios.forEach(audio=>{
         const btn=audio.parentElement.querySelector('[data-acg-preview]');
         const label=btn.querySelector('[data-acg-label]');
@@ -144,7 +221,7 @@ if (!customElements.get('ai-character-grid')) {
         },opts);
         ['play','pause','ended','error'].forEach(event=>audio.addEventListener(event,sync,opts));
       });
-      this.addEventListener('shopify:block:select',()=>applyFilter('all'),opts);
+      this.addEventListener('shopify:block:select',e=>applyFilter('all',e.target.closest?.('[data-acg-card]')),opts);
     }
     disconnectedCallback(){this.querySelectorAll('audio').forEach(a=>a.pause());this.controller?.abort();this.controller=null;}
   });
@@ -166,7 +243,7 @@ if (!customElements.get('ai-character-grid')) {
     {
       "type": "text",
       "id": "categories",
-      "label": "Categories (comma separated)",
+      "label": "Categories (comma, semicolon or 、 separated)",
       "default": "Romance, Mysterious, Protective, Playful, Fantasy, Sci-fi"
     },
     {
@@ -243,8 +320,8 @@ if (!customElements.get('ai-character-grid')) {
         {
           "type": "text",
           "id": "tags",
-          "label": "Categories / tags (comma separated)",
-          "info": "Use the same spelling as the section’s filter categories."
+          "label": "Categories / tags",
+          "info": "Separate tags with commas, semicolons, Chinese commas or 、. Use the same spelling as the section’s filter categories."
         },
         {
           "type": "textarea",

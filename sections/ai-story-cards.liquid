@@ -58,11 +58,11 @@
   }
   #shopify-section-{{ section.id }} .asc .grid::-webkit-scrollbar { display: none; }
   #shopify-section-{{ section.id }} .asc .card {
-    background: var(--card-bg); border-radius: 16px; display: flex; flex: 0 0 calc(100vw - 64px);
-    flex-direction: column; max-width: 320px; overflow: hidden; scroll-snap-align: start;
+    background: transparent; display: flex; flex: 0 0 calc(100vw - 64px);
+    flex-direction: column; max-width: 320px; min-width: 0; scroll-snap-align: start;
   }
   #shopify-section-{{ section.id }} .asc .media {
-    aspect-ratio: 3 / 2; background: #111; overflow: hidden; position: relative; width: 100%;
+    aspect-ratio: 3 / 2; background: #111; border-radius: 16px; overflow: hidden; position: relative; width: 100%;
   }
   #shopify-section-{{ section.id }} .asc .poster,
   #shopify-section-{{ section.id }} .asc .player,
@@ -74,44 +74,46 @@
   #shopify-section-{{ section.id }} .asc .poster,
   #shopify-section-{{ section.id }} .asc .player { inset: 0; position: absolute; }
   #shopify-section-{{ section.id }} .asc .play {
-    align-items: center; background: rgb(0 0 0 / 0.28); border: 0; border-radius: 100px; color: #fff; cursor: pointer;
-    display: flex; height: 52px; justify-content: center; left: 50%; padding: 0; position: absolute; top: 50%;
-    transform: translate(-50%, -50%); width: 52px; z-index: 3;
+    align-items: center; background: #fff; border: 0; border-radius: 100px; color: #241623; cursor: pointer;
+    display: flex; height: 36px; justify-content: center; left: 12px; bottom: 12px; padding: 0; position: absolute;
+    width: 36px; z-index: 3;
   }
   #shopify-section-{{ section.id }} .asc .play svg { display: block; margin-left: 2px; }
-  #shopify-section-{{ section.id }} .asc .body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 20px 16px 24px; }
+  #shopify-section-{{ section.id }} .asc .body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 16px 0 0; min-width: 0; }
+  #shopify-section-{{ section.id }} .asc .card--filled { background: var(--card-bg); border-radius: 16px; overflow: hidden; }
+  #shopify-section-{{ section.id }} .asc .card--filled .body { padding: 16px; }
   #shopify-section-{{ section.id }} .asc .role {
     color: var(--role-color); font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0;
   }
-  #shopify-section-{{ section.id }} .asc .meta {
-    align-items: center; display: flex; gap: 12px; justify-content: space-between; margin-top: 8px;
+  #shopify-section-{{ section.id }} .asc .character-row {
+    align-items: center; display: flex; margin-top: auto; padding-top: 16px; min-width: 0;
   }
   #shopify-section-{{ section.id }} .asc .name {
-    color: var(--name-color); flex: 1 1 auto; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 0; min-width: 0;
+    color: var(--name-color); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 8px 0 0; min-width: 0;
   }
   #shopify-section-{{ section.id }} .asc .followers {
-    align-items: center; color: var(--followers-color); display: inline-flex; flex: 0 0 auto; font-size: 14px; font-weight: 500; gap: 6px; line-height: 1;
+    align-items: center; color: var(--followers-color); display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; line-height: 1.2; max-width: 100%; min-width: 0;
   }
   #shopify-section-{{ section.id }} .asc .followers svg { display: block; flex: 0 0 auto; height: 17px; width: 17px; }
   #shopify-section-{{ section.id }} .asc .followers .character-avatar {
-    display: block; flex: 0 0 32px; width: 32px; height: 32px; aspect-ratio: 1;
+    display: block; flex: 0 0 24px; width: 24px; height: 24px; aspect-ratio: 1;
     object-fit: cover; border-radius: 50%;
   }
   #shopify-section-{{ section.id }} .asc .followers .character-name {
     min-width: 0; overflow-wrap: anywhere;
   }
   #shopify-section-{{ section.id }} .asc .quote {
-    color: var(--quote-color); font-size: 14px; font-weight: 400; line-height: 1.45; margin: 16px 0 0;
+    color: var(--quote-color); font-size: 14px; font-weight: 400; line-height: 1.4; margin: 12px 0 0; overflow-wrap: anywhere;
   }
   #shopify-section-{{ section.id }} .asc .placeholder {width:100%; height:100%; fill:rgba(255,255,255,.16); background:#302735;}
-  #shopify-section-{{ section.id }} .asc .play[aria-pressed="true"] {background:rgb(0 0 0 / .68);}
+  #shopify-section-{{ section.id }} .asc .play[aria-pressed="true"] {background:#241623;color:#fff;}
   #shopify-section-{{ section.id }} .asc .play[aria-disabled="true"] {opacity:.55;cursor:default;}
   #shopify-section-{{ section.id }} .asc .play:focus-visible,
   #shopify-section-{{ section.id }} .asc a:focus-visible {outline:2px solid #F287EC;outline-offset:3px;}
-  #shopify-section-{{ section.id }} .asc .story-link {display:inline-flex;gap:8px;align-items:center;color:var(--heading-color);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;line-height:1.2;}
-  #shopify-section-{{ section.id }} .asc .story-link[aria-disabled="true"] {opacity:.55;text-decoration:none;}
-  #shopify-section-{{ section.id }} .asc .meta {align-items:flex-start;flex-wrap:wrap;gap:8px;}
-  #shopify-section-{{ section.id }} .asc .followers {overflow-wrap:anywhere;flex:0 1 auto;line-height:1.2;color:var(--followers-color);}
+  #shopify-section-{{ section.id }} .asc .story-cta {display:flex;justify-content:center;margin-top:32px;}
+  #shopify-section-{{ section.id }} .asc .story-cta .button {min-width:min(100%,180px);}
+  #shopify-section-{{ section.id }} .asc .story-cta .button[disabled] {opacity:1;cursor:default;}
+  #shopify-section-{{ section.id }} .asc .followers {overflow-wrap:anywhere;}
   #shopify-section-{{ section.id }} .asc .name {overflow-wrap:anywhere;}
   @media screen and (min-width: 750px) {
     #shopify-section-{{ section.id }} .asc {
@@ -138,12 +140,28 @@
     #shopify-section-{{ section.id }} .asc .card {
       flex: none; max-width: none; width: auto;
     }
-    #shopify-section-{{ section.id }} .asc .body { padding: 24px; }
+    #shopify-section-{{ section.id }} .asc .body { padding: 16px 0 0; }
+    #shopify-section-{{ section.id }} .asc .card--filled .body { padding: 24px; }
     #shopify-section-{{ section.id }} .asc .role { font-size: 14px; }
-    #shopify-section-{{ section.id }} .asc .name { font-size: 18px; }
+    #shopify-section-{{ section.id }} .asc .name { font-size: 20px; }
+    #shopify-section-{{ section.id }} .asc .play {width:40px;height:40px;left:12px;bottom:12px;}
+    #shopify-section-{{ section.id }} .asc .story-cta {margin-top:45px;}
     #shopify-section-{{ section.id }} .asc .followers { font-size: 14px; }
     #shopify-section-{{ section.id }} .asc .quote { font-size: 14px; }
   }
+  {% if template.suffix == 'ai-characters' %}
+    #shopify-section-{{ section.id }} .asc .header {gap:0;}
+    #shopify-section-{{ section.id }} .asc .subtitle {font-size:24px;font-weight:600;line-height:1.25;}
+    #shopify-section-{{ section.id }} .asc .title {font-size:42px;font-weight:500;letter-spacing:-.035em;line-height:1.1;}
+    #shopify-section-{{ section.id }} .asc .subtitle ~ .title {margin-top:12px;}
+    #shopify-section-{{ section.id }} .asc .description {font-size:16px;line-height:1.4;margin-top:16px;}
+    @media(max-width:749px) {
+      #shopify-section-{{ section.id }} .asc .subtitle {font-size:16px;}
+      #shopify-section-{{ section.id }} .asc .title {font-size:27px;line-height:1.02;}
+      #shopify-section-{{ section.id }} .asc .subtitle ~ .title {margin-top:13px;}
+      #shopify-section-{{ section.id }} .asc .description {font-size:16px;line-height:1.27;margin-top:17px;}
+    }
+  {% endif %}
 </style>
 {% if configured_count > 0 or request.design_mode %}
 <ai-story-cards class="asc">
@@ -167,18 +185,13 @@
       {%- if section.settings.description != blank -%}
         <div class="description">{{ section.settings.description }}</div>
       {%- endif -%}
-      {% if section.settings.all_stories_link != blank %}
-        <a class="story-link" href="{{ section.settings.all_stories_link | escape }}">{{ section.settings.all_stories_label | escape }} <span aria-hidden="true">→</span></a>
-      {% elsif request.design_mode %}
-        <span class="story-link" aria-disabled="true">{{ section.settings.all_stories_label | escape }} <span aria-hidden="true">→</span></span>
-      {% endif %}
     </div>
 
 
     <div class="grid">
       {% for block in section.blocks %}
         {% if request.design_mode or block.settings.name != blank and block.settings.image != blank %}
-          <article class="card" {{ block.shopify_attributes }}>
+          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" {{ block.shopify_attributes }}>
             <div class="media">
               <div class="poster">
                 {% if block.settings.image != blank %}
@@ -199,12 +212,14 @@
             </div>
             <div class="body">
               {% if block.settings.genre != blank %}<p class="role">{{ block.settings.genre | escape }}</p>{% elsif request.design_mode %}<p class="role">Genre · Episodes</p>{% endif %}
-              <div class="meta">
-                <h3 class="name">{{ block.settings.name | default: 'Story title' | escape }}</h3>
+              <h3 class="name">{{ block.settings.name | default: 'Story title' | escape }}</h3>
+              {% if block.settings.description != blank %}<p class="quote">{{ block.settings.description | escape | newline_to_br }}</p>{% elsif request.design_mode %}<p class="quote">Story introduction</p>{% endif %}
+              {% if block.settings.character != blank or block.settings.character_avatar != blank or request.design_mode %}
+              <div class="character-row">
                 {% if block.settings.character != blank or block.settings.character_avatar != blank %}
                   {%- capture character_content -%}
                     {%- if block.settings.character_avatar != blank -%}
-                      {{ block.settings.character_avatar | image_url: width: 96 | image_tag: loading: 'lazy', widths: '32,64,96', sizes: '32px', class: 'character-avatar', alt: '' }}
+                      {{ block.settings.character_avatar | image_url: width: 96 | image_tag: loading: 'lazy', widths: '24,48,72,96', sizes: '24px', class: 'character-avatar', alt: '' }}
                     {%- endif -%}
                     {%- if block.settings.character != blank -%}
                       <span class="character-name">{{ block.settings.character | escape }}</span>
@@ -217,12 +232,23 @@
                   {% endif %}
                 {% elsif request.design_mode %}<span class="followers">Character</span>{% endif %}
               </div>
-              {% if block.settings.description != blank %}<p class="quote">{{ block.settings.description | escape | newline_to_br }}</p>{% elsif request.design_mode %}<p class="quote">Story introduction</p>{% endif %}
+              {% endif %}
             </div>
           </article>
         {% endif %}
       {% endfor %}
     </div>
+    {% if section.settings.all_stories_label != blank %}
+      {% if section.settings.all_stories_link != blank or request.design_mode %}
+        <div class="story-cta">
+          {% if section.settings.all_stories_link != blank %}
+            {%- render 'button', content: section.settings.all_stories_label, href: section.settings.all_stories_link, style: 'solid', background: section.settings.all_stories_background, text_color: section.settings.all_stories_text_color -%}
+          {% else %}
+            {%- render 'button', content: section.settings.all_stories_label, style: 'solid', background: section.settings.all_stories_background, text_color: section.settings.all_stories_text_color, disabled: true -%}
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
   </div>
 </ai-story-cards>
 {% endif %}
@@ -415,6 +441,18 @@ if (!customElements.get('ai-story-cards')) {
       "label": "All stories link"
     },
     {
+      "type": "color",
+      "id": "all_stories_background",
+      "label": "All stories button background",
+      "default": "#B83BA7"
+    },
+    {
+      "type": "color",
+      "id": "all_stories_text_color",
+      "label": "All stories button text",
+      "default": "#FFFFFF"
+    },
+    {
       "type": "text",
       "id": "play_label",
       "label": "Play preview label",
@@ -429,6 +467,12 @@ if (!customElements.get('ai-story-cards')) {
     {
       "type": "header",
       "content": "卡片样式"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_background",
+      "label": "Show card background",
+      "default": false
     },
     {
       "type": "color",
