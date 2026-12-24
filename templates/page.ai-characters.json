@@ -1,0 +1,998 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-7",
+        "show_title": true,
+        "content_width": "md"
+      }
+    },
+    "how_it_work_banner_ErFRkT": {
+      "type": "how-it-work-banner",
+      "name": "How it works banner",
+      "settings": {
+        "allow_transparent_header": true,
+        "disable_overlay": false,
+        "desktop_image": "shopify://shop_images/works_8db92d1d-71ee-4bb4-b981-ea7bcd7d2310.jpg",
+        "mobile_image": "shopify://shop_images/works.jpg",
+        "desktop_height": "100svh",
+        "mobile_height": "710px",
+        "tag": "How It Works",
+        "title": "How SensOn S1 Works",
+        "heading_tag": "h1",
+        "description": "<p>An app-connected intimacy device that brings the SensOn App, AI companions, interactive audio, and synchronized response together.</p>",
+        "button_width_desktop": 220,
+        "button_width_mobile": 200,
+        "primary_button_text": "Start in 3 Steps",
+        "primary_button_action": "scroll",
+        "primary_button_link": "",
+        "primary_button_scroll_target": "swiper",
+        "primary_button_scroll_custom": "",
+        "secondary_button_text": "Choose Your Mode",
+        "secondary_button_action": "scroll",
+        "secondary_button_link": "shopify://products/senson-s1-wellness-companion",
+        "secondary_button_scroll_target": "control-1",
+        "secondary_button_scroll_custom": ""
+      }
+    },
+    "how_it_work_swiper_m8wRHg": {
+      "type": "how-it-work-swiper",
+      "blocks": {
+        "step_8pdeYT": {
+          "type": "step",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Download_and_Connect.jpg",
+            "mobile_image": "shopify://shop_images/how_it_works1.jpg",
+            "subtitle": "Step 01",
+            "title": "Download and Connect",
+            "description": "<p>Download the SensOn App, turn on Bluetooth, and choose the control mode you prefer.</p>"
+          }
+        },
+        "step_T4m9w9": {
+          "type": "step",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Assemble_and_Fit.jpg",
+            "subtitle": "Step 02",
+            "title": "Assemble and Fit",
+            "description": "<p>Connect the magnetic components and adjust the setup for a secure, comfortable fit.</p>"
+          }
+        },
+        "step_H9rGRe": {
+          "type": "step",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Choose_and_Begin.jpg",
+            "mobile_image": "shopify://shop_images/how_it_works3.jpg",
+            "subtitle": "Step 03",
+            "title": "Choose and Begin",
+            "description": "<p>Choose the control mode you prefer and start your interactive experience.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_8pdeYT",
+        "step_T4m9w9",
+        "step_H9rGRe"
+      ],
+      "name": "How it works swiper",
+      "settings": {
+        "subtitle": "Start Simple",
+        "title": "The SensOn S1 Experience in 3 Simple Steps",
+        "description": "<p>A clearer flow helps you understand the full experience quickly, while detailed setup guidance remains available when you need it.</p>",
+        "accent_color": "#f287ec",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48,
+        "details_title": "Need more setup details?",
+        "details_content": "<p><strong>1. Download and prepare</strong>Download the SensOn App and turn on Bluetooth.Open the charging case and remove the components.</p><p><strong>2. Choose your setup</strong>The parts connect magnetically and separate with a gentle twist. Assemble the configuration that feels right for you.</p><p><strong>3. Insert and adjust</strong>Gently insert the vaginal stimulator and let the Core rest naturally between your thighs. Adjust the clitoral stimulator head until it sits comfortably in place.</p><p><strong>4. Wear and fit</strong>Place the nipple stimulators on the nipples. Use the clasp to adjust tension for a secure, comfortable fit.</p><p><strong>5. Power on</strong>Press and hold the Core power button to turn on SensOn S1. The device will enter standby mode.</p><p><strong>6. Connect and play</strong>Follow the on-screen steps to connect through Bluetooth. Choose your audio story and begin. During the experience, you can interact with AI characters anytime by voice or text.</p>"
+      }
+    },
+    "how_it_work_control_F7F6LC": {
+      "type": "how-it-work-control",
+      "blocks": {
+        "control_pJ996X": {
+          "type": "control",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
+            "mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
+            "title": "AI Mode",
+            "description": "<p>Select AI Mode in the SensOn App and optionally set minimum and maximum intensity limits. SensOn S1 then responds automatically to interactive AI voice and character interactions.</p>"
+          }
+        },
+        "control_pDDqit": {
+          "type": "control",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
+            "mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
+            "title": "Manual Mode",
+            "description": "<p>Select Manual Mode in the app to adjust each component's intensity in real time, giving you direct control over rhythm, strength, and pacing.</p>"
+          }
+        },
+        "control_4LfLrp": {
+          "type": "control",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
+            "mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
+            "title": "Physical Buttons",
+            "description": "<p>Use the on-device buttons to switch between 5 intensity levels, even without <strong>the</strong> app connection.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "control_pJ996X",
+        "control_pDDqit",
+        "control_4LfLrp"
+      ],
+      "name": "How it works control",
+      "settings": {
+        "subtitle": "Control Modes",
+        "title": "Choose How You Control SensOn S1",
+        "description": "<p>SensOn S1 gives you flexible ways to control the experience, whether you want AI-powered response, direct app control, or simple on-device buttons.</p>",
+        "subtitle_color": "#f287ec",
+        "title_color": "#ffffff",
+        "description_color": "#ffffff",
+        "item_title_color": "#ffffff",
+        "item_description_color": "#ffffff",
+        "accent_color": "#f287ec",
+        "image_mode": "single",
+        "fixed_desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
+        "fixed_mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
+        "desktop_layout": "image_left",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48
+      }
+    },
+    "how_it_work_app_4LghmF": {
+      "type": "how-it-work-app",
+      "blocks": {
+        "app_feature_j4y7Ci": {
+          "type": "app_feature",
+          "settings": {
+            "video": "shopify://files/videos/02.mp4",
+            "mobile_video": "shopify://files/videos/02.mp4",
+            "title": "Choose Interactive Audio",
+            "description": "<p>Explore interactive audio stories created with women in mind.</p>"
+          }
+        },
+        "app_feature_xf4bjy": {
+          "type": "app_feature",
+          "settings": {
+            "video": "shopify://files/videos/001.mp4",
+            "mobile_video": "shopify://files/videos/001.mp4",
+            "title": "Explore AI Fantasy",
+            "description": "<p>Interact with an AI voice companion or text-based character anytime.</p>"
+          }
+        },
+        "app_feature_JBbnir": {
+          "type": "app_feature",
+          "settings": {
+            "video": "shopify://files/videos/003.mp4",
+            "mobile_video": "shopify://files/videos/003.mp4",
+            "title": "Control Your Device",
+            "description": "<p>Let content, voice interaction, and SensOn device response move together.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "app_feature_j4y7Ci",
+        "app_feature_xf4bjy",
+        "app_feature_JBbnir"
+      ],
+      "name": "How it works app",
+      "settings": {
+        "subtitle": "SensOn App",
+        "title": "What You Can Do in the SensOn App",
+        "description": "<p>The SensOn App is an AI intimacy app where AI fantasy, interactive audio, and device control come together.</p>",
+        "accent_color": "#f287ec",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48
+      }
+    },
+    "how_it_work_control_EYzwxq": {
+      "type": "how-it-work-control",
+      "blocks": {
+        "control_am6mT4": {
+          "type": "control",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Design_Around.jpg",
+            "mobile_image": "shopify://shop_images/works1.jpg",
+            "title": "Smart Intimacy Design",
+            "description": "<p>More than a basic smart vibrator, SensOn S1 is built around content-led interaction and synchronized control.<br/><br/></p>"
+          }
+        },
+        "control_mxtmH4": {
+          "type": "control",
+          "settings": {
+            "title": "AI Mode",
+            "description": "<p>Select AI Mode in the SensOn App and set minimum and maximum intensity limits. SensOn S1 then responds automatically to interactive audio, AI voice, and character interaction.</p>"
+          }
+        },
+        "control_JkYpKM": {
+          "type": "control",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Design_Around.jpg",
+            "mobile_image": "shopify://shop_images/works1.jpg",
+            "title": "AI-Powered Interaction",
+            "description": "<p>For users comparing it with an AI vibrator, SensOn S1 adds AI companion response, story, and app-guided pacing.</p>"
+          }
+        },
+        "control_NXhiL8": {
+          "type": "control",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Design_Around.jpg",
+            "mobile_image": "shopify://shop_images/works1.jpg",
+            "title": "Bluetooth, But Deeper",
+            "description": "<p>Unlike many connected sex toys or a basic Bluetooth vibrator, SensOn S1 connects erotic audio stories, app control, and AI interaction.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "control_am6mT4",
+        "control_mxtmH4",
+        "control_JkYpKM",
+        "control_NXhiL8"
+      ],
+      "name": "How it works control",
+      "settings": {
+        "subtitle": "Why It Feels Different",
+        "title": "Designed Around Content, Control, and Response",
+        "description": "<p>Compared with many connected sex toys or a basic Bluetooth vibrator, it is built around content-led interaction, AI companion response, and synchronized control.</p>",
+        "subtitle_color": "#f287ec",
+        "title_color": "#ffffff",
+        "description_color": "#ffffff",
+        "item_title_color": "#ffffff",
+        "item_description_color": "#ffffff",
+        "accent_color": "#f287ec",
+        "image_mode": "multiple",
+        "fixed_desktop_image": "shopify://shop_images/Design_Around.jpg",
+        "fixed_mobile_image": "shopify://shop_images/works1.jpg",
+        "desktop_layout": "text_left",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48
+      }
+    },
+    "how_it_work_card_4HVPha": {
+      "type": "how-it-work-card",
+      "blocks": {
+        "card_Qx8YUw": {
+          "type": "card",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Soft_Romantic.jpg",
+            "mobile_image": "shopify://shop_images/cards1.jpg",
+            "title": "Soft & Romantic"
+          }
+        },
+        "card_AybRDj": {
+          "type": "card",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Voice-Led_Fantasy.jpg",
+            "mobile_image": "shopify://shop_images/cards2.jpg",
+            "title": "Voice-Led Fantasy"
+          }
+        },
+        "card_JXJz6A": {
+          "type": "card",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Character_Interaction.jpg",
+            "mobile_image": "shopify://shop_images/cards3.jpg",
+            "title": "Character Interaction"
+          }
+        },
+        "card_HtTK9P": {
+          "type": "card",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Immersive_Audio.jpg",
+            "mobile_image": "shopify://shop_images/cards4.jpg",
+            "title": "Immersive Audio"
+          }
+        }
+      },
+      "block_order": [
+        "card_Qx8YUw",
+        "card_AybRDj",
+        "card_JXJz6A",
+        "card_HtTK9P"
+      ],
+      "name": "How it works cards",
+      "settings": {
+        "subtitle": "Turn On Your Fantasy",
+        "title": "Interactive Stories Created with Women in Mind",
+        "description": "<p>SensOn offers a curated library of interactive audio stories and erotic audio stories covering different moods, fantasies, and desires. Choose a story, connect SensOn S1, and let immersive audio, AI interaction, and synchronized response work together.</p>",
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "accent_color": "#f287ec",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48
+      }
+    },
+    "how_it_work_policy_NMzHPd": {
+      "type": "how-it-work-policy",
+      "blocks": {
+        "policy_FkTRaY": {
+          "type": "policy",
+          "settings": {
+            "icon": "privacy",
+            "title": "Private by design",
+            "description": "<p>Built for private self-care moments with simple app and button control.</p>"
+          }
+        },
+        "policy_hqBGxU": {
+          "type": "policy",
+          "settings": {
+            "icon": "comfort",
+            "title": "Comfort-focused setup",
+            "description": "<p>Magnetic components and adjustable fit help SensOn S1 feel easier to prepare and use.</p>"
+          }
+        },
+        "policy_iNyD66": {
+          "type": "policy",
+          "settings": {
+            "icon": "support",
+            "title": "Support when needed",
+            "description": "<p>Use the FAQ for details about privacy, safety, cleaning, connectivity, and support.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "policy_FkTRaY",
+        "policy_hqBGxU",
+        "policy_iNyD66"
+      ],
+      "name": "How it works policy",
+      "settings": {
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "description_color": "#b3b3b3",
+        "accent_color": "#f287ec",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48
+      }
+    },
+    "how_it_work_banner_P6By9c": {
+      "type": "how-it-work-banner",
+      "name": "How it works banner",
+      "settings": {
+        "allow_transparent_header": true,
+        "disable_overlay": true,
+        "desktop_image": "shopify://shop_images/One_Seamless_SensOn_Experience.jpg",
+        "mobile_image": "shopify://shop_images/36e4d73bf8f328e5aa44651fcdd5af4a_2.webp",
+        "desktop_height": "600px",
+        "mobile_height": "480px",
+        "tag": "",
+        "title": "One Seamless\nSensOn Experience",
+        "heading_tag": "h2",
+        "description": "<p>SensOn combines AI fantasy, immersive audio, app control, and synchronized stimulation into one seamless experience. Connect, choose your mode, and let the moment unfold.<br/><br/></p>",
+        "button_width_desktop": 280,
+        "button_width_mobile": 240,
+        "primary_button_text": "Shop SensOn S1",
+        "primary_button_action": "link",
+        "primary_button_link": "shopify://products/senson-s1-wellness-companion",
+        "primary_button_scroll_target": "swiper",
+        "primary_button_scroll_custom": "",
+        "secondary_button_text": "Explore the App",
+        "secondary_button_action": "link",
+        "secondary_button_link": "https://apps.apple.com/us/app/senson/id6755462239",
+        "secondary_button_scroll_target": "control-1",
+        "secondary_button_scroll_custom": ""
+      }
+    },
+    "text_with_fixed_background_4BQcA8": {
+      "type": "text-with-fixed-background",
+      "blocks": {
+        "title_beGCM7": {
+          "type": "title",
+          "settings": {
+            "content_position": "md:place-self-center",
+            "subheading": "",
+            "title": "How <em>SensOn S1</em> Works",
+            "heading_tag": "h2",
+            "highlight_effect": "marker",
+            "highlight_accent_color": "#f287ec",
+            "highlight_text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "title_beGCM7"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".min-h-fill {min-height: 500px;}",
+        "@media screen and (max-width: 768px) {.min-h-fill {min-height: 300px; }}"
+      ],
+      "name": "t:sections.text_with_fixed_background.name",
+      "settings": {
+        "color_scheme": "",
+        "image": "shopify://shop_images/2026-01-21_15.29.45.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 10
+      }
+    },
+    "1769342421c8d5c13c": {
+      "type": "_blocks",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "class": "",
+            "subheading": "",
+            "title": "Header",
+            "content": "<p>Use this content to share information about your store and products.</p>",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "outline",
+            "text_alignment": "left",
+            "heading_size": "h3",
+            "title_icon": "none",
+            "show_scrolling_title": false
+          },
+          "blocks": {}
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-7",
+        "add_vertical_spacing": false,
+        "add_horizontal_spacing": false
+      }
+    },
+    "image_with_text_overlay_gdrnBr": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_g4e4jX": {
+          "type": "subheading",
+          "settings": {
+            "text": "How It Works"
+          },
+          "blocks": {}
+        },
+        "heading_KeKUMp": {
+          "type": "heading",
+          "settings": {
+            "text": "How SensOn S1 Works",
+            "pc_font_size": 40,
+            "h5_font_size": 28,
+            "pc_line_height": 1.2,
+            "h5_line_height": 1.2,
+            "heading_size": "h3",
+            "html_tag": "p"
+          },
+          "blocks": {}
+        },
+        "rich_text_yHH9YG": {
+          "type": "rich-text",
+          "settings": {
+            "text": "<p>An app-connected intimacy device that brings the SensOn App, AI companions,</p>",
+            "content_width": "sm",
+            "font_size_desktop": 0,
+            "font_size_mobile": 0
+          },
+          "blocks": {}
+        },
+        "button_group_GwfQag": {
+          "type": "button-group",
+          "name": "t:blocks.button_group.name",
+          "settings": {},
+          "blocks": {
+            "button_wrA66X": {
+              "type": "button",
+              "name": "t:blocks.button.name",
+              "settings": {
+                "text": "Start in 3 Steps",
+                "icon": "",
+                "url": "",
+                "open_in_new_tab": false,
+                "style": "solid",
+                "background": "#f287ec",
+                "text_color": "#000000"
+              },
+              "blocks": {}
+            },
+            "button_rB9dRP": {
+              "type": "button",
+              "settings": {
+                "text": "Choose Your Mode",
+                "icon": "",
+                "url": "",
+                "open_in_new_tab": false,
+                "style": "solid",
+                "background": "#f287ec",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "button_wrA66X",
+            "button_rB9dRP"
+          ]
+        }
+      },
+      "block_order": [
+        "subheading_g4e4jX",
+        "heading_KeKUMp",
+        "rich_text_yHH9YG",
+        "button_group_GwfQag"
+      ],
+      "disabled": true,
+      "name": "t:sections.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "",
+        "allow_transparent_header": true,
+        "image_size": "fill",
+        "image": "shopify://shop_images/works.jpg",
+        "mobile_image": "shopify://shop_images/works.jpg",
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "enable_sticky_content": false,
+        "content_width": "md",
+        "desktop_text_position": "sm:place-self-center",
+        "mobile_text_position": "place-self-center"
+      }
+    },
+    "img_cars_Mxtbjq": {
+      "type": "img-cars",
+      "blocks": {
+        "item_d3DcpG": {
+          "type": "item",
+          "settings": {
+            "title": "Choose Interactive Audio",
+            "description": "Explore interactive audio stories created with women in mind.",
+            "image_mobile": "shopify://shop_images/how_it_works1.jpg",
+            "image_desktop": "shopify://shop_images/how_it_works1.jpg"
+          }
+        },
+        "item_HEh7UL": {
+          "type": "item",
+          "settings": {
+            "title": "Talk or text with AI characters",
+            "description": "",
+            "image_mobile": "shopify://shop_images/how_it_works2.jpg",
+            "image_desktop": "shopify://shop_images/how_it_works2.jpg"
+          }
+        },
+        "item_deU97j": {
+          "type": "item",
+          "settings": {
+            "title": "Sync SensOn S1",
+            "description": "",
+            "image_mobile": "shopify://shop_images/how_it_works3.jpg",
+            "image_desktop": "shopify://shop_images/how_it_works3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item_d3DcpG",
+        "item_HEh7UL",
+        "item_deU97j"
+      ],
+      "disabled": true,
+      "name": "Images card",
+      "settings": {
+        "heading": "The SensOn S1 Experience in 3 Simple Steps"
+      }
+    },
+    "blocks_G4yn7H": {
+      "type": "_blocks",
+      "blocks": {
+        "step_section_7QfezR": {
+          "type": "step_section",
+          "name": "步骤 steps",
+          "settings": {
+            "subtitle": "How it works",
+            "title": "The Experience, Step by Step",
+            "background_color": "#000000",
+            "background_gradient": "#000000",
+            "text_color": "#ffffff",
+            "accent_color": "#f287ec",
+            "accent_light": "#e8d4d4",
+            "quote_color": "#f287ec",
+            "quote_background": "#000000",
+            "placeholder_bg_1": "#f287ec",
+            "placeholder_bg_2": "#f287ec",
+            "step_1_label": "Step 1",
+            "step_1_title": "Download and prepare",
+            "step_1_description": "<p>Download the SensOn App and turn on Bluetooth.<br/>Open the Charging Case and remove the components.</p>",
+            "step_1_quote": "",
+            "step_1_image": "shopify://shop_images/step-1.jpg",
+            "step_2_label": "Step 2",
+            "step_2_title": "Choose your setup",
+            "step_2_description": "<p>Parts connect magnetically and separate with a gentle twist.<br/> Assemble the configuration you prefer.</p>",
+            "step_2_quote": "",
+            "step_2_image": "shopify://shop_images/step-2.jpg",
+            "step_3_label": "Step 3",
+            "step_3_title": "Insert and adjust",
+            "step_3_description": "<p>Gently insert the Vaginal Stimulator. Let the Core rest naturally between your thighs.<br/>Adjust the Clitoral Stimulator head up or down until it sits snugly against the clitoris.</p>",
+            "step_3_quote": "",
+            "step_3_image": "shopify://shop_images/step-3.jpg",
+            "step_4_label": "Step 4",
+            "step_4_title": "Wear and fit",
+            "step_4_description": "<p>Place the Nipple Stimulators on the nipples.<br/>Use the clasp to adjust tension for a secure, comfortable fit.</p>",
+            "step_4_quote": "",
+            "step_4_image": "shopify://shop_images/step-4.jpg",
+            "step_5_label": "Step 5",
+            "step_5_title": "Power on",
+            "step_5_description": "<p>Press and hold the Core power button to turn on.<br/>The device enters standby mode.</p>",
+            "step_5_quote": "",
+            "step_5_image": "shopify://shop_images/step-5.jpg",
+            "step_6_label": "Step 6",
+            "step_6_title": "Connect and play",
+            "step_6_description": "<p>Follow the on-screen steps to connect via Bluetooth.<br/>Choose your erotic audio and start. During the experience, you can interact with AI characters anytime by voice or text.</p>",
+            "step_6_quote": "",
+            "step_6_image": "shopify://shop_images/step-6.jpg"
+          },
+          "blocks": {}
+        },
+        "section-header": {
+          "type": "_section-header",
+          "disabled": true,
+          "static": true,
+          "settings": {
+            "class": "",
+            "subheading": "",
+            "title": "Header",
+            "content": "<p>Use this content to share information about your store and products.</p>",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "outline",
+            "text_alignment": "left",
+            "heading_size": "h3",
+            "title_icon": "none",
+            "show_scrolling_title": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "step_section_7QfezR"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "[class^=\"ai-steps__step-title\"] {text-transform: none !important;}"
+      ],
+      "name": "Experience steps",
+      "settings": {
+        "color_scheme": "scheme-7",
+        "add_vertical_spacing": false,
+        "add_horizontal_spacing": true
+      }
+    },
+    "17693451417d23555f": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_054164a_4Kha6n": {
+          "type": "ai_gen_block_054164a",
+          "settings": {
+            "title": "Choose Your Mode",
+            "title_size": 42,
+            "tab_text_size": 18,
+            "description_text_size": 16,
+            "underline_color": "#f287ec",
+            "tab_1_label": "AI Mode",
+            "tab_1_image": "shopify://shop_images/AI_Mode.jpg",
+            "tab_1_description": "<ul><li>Select AI Mode in the app</li><li>Set minimum and maximum intensity limits for each component</li><li>The device responds automatically to content and interaction</li></ul>",
+            "tab_2_label": "Manual Mode",
+            "tab_2_image": "shopify://shop_images/Manual_Mode.jpg",
+            "tab_2_description": "<ul><li>Select Manual Mode in the app</li><li>Manually adjust intensity for each component</li></ul>",
+            "tab_3_label": "Physical Buttons",
+            "tab_3_image": "shopify://shop_images/Physical_Buttons.jpg",
+            "tab_3_description": "<ul><li>Use on-device buttons to switch between 5 intensity levels</li><li>Works even without app connection</li></ul>"
+          },
+          "blocks": {}
+        },
+        "product_3_col_img_text_MpPMwA": {
+          "type": "product_3_col_img_text",
+          "name": "SensOn App",
+          "settings": {
+            "title": "SensOn App",
+            "subtitle": "Follow these simple steps",
+            "header_spacing": 50,
+            "step_1_title": "1. Choose and explore",
+            "step_1_description": "",
+            "step_1_video": "shopify://files/videos/飞书20260214-224829.mp4",
+            "step_1_media_size": "large",
+            "step_2_title": "2. Play and interact",
+            "step_2_description": "",
+            "step_2_video": "shopify://files/videos/2. Play and interact.mp4",
+            "step_2_media_size": "large",
+            "step_3_title": "3. Connect and enjoy",
+            "step_3_description": "",
+            "step_3_video": "shopify://files/videos/3. Connect and enjoy.mp4",
+            "step_3_media_size": "large",
+            "max_width": 1400,
+            "step_gap_mobile": 40,
+            "step_gap_desktop": 50,
+            "content_gap": 25,
+            "content_padding_top": 4,
+            "media_spacing": 20,
+            "media_border_radius": 12,
+            "media_background": "#f5f5f5",
+            "show_connector": false,
+            "connector_width": 3,
+            "connector_color": "#e0e0e0",
+            "background_color": "#000000",
+            "title_color": "#ffffff",
+            "subtitle_color": "#666666",
+            "step_title_color": "#ffffff",
+            "step_description_color": "#666666",
+            "number_background": "#000000",
+            "number_color": "#ffffff",
+            "icon_background": "#000000",
+            "icon_color": "#000000",
+            "title_size_mobile": 32,
+            "title_size_desktop": 44,
+            "title_bottom_spacing": 10,
+            "subtitle_size_mobile": 16,
+            "subtitle_size_desktop": 18,
+            "step_title_size_mobile": 18,
+            "step_title_size_desktop": 20,
+            "title_spacing": 10,
+            "step_description_size_mobile": 15,
+            "step_description_size_desktop": 16,
+            "number_size": 50,
+            "number_font_size": 24,
+            "number_border_width": 4,
+            "show_icons": false,
+            "icon_size": 60,
+            "icon_padding": 12,
+            "icon_border_radius": 12,
+            "icon_spacing": 15,
+            "section_padding_mobile": 50,
+            "section_padding_desktop": 80
+          },
+          "blocks": {}
+        },
+        "section-header": {
+          "type": "_section-header",
+          "disabled": true,
+          "static": true,
+          "settings": {
+            "class": "",
+            "subheading": "",
+            "title": "Header",
+            "content": "<p>Use this content to share information about your store and products.</p>",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "outline",
+            "text_alignment": "left",
+            "heading_size": "h3",
+            "title_icon": "none",
+            "show_scrolling_title": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_054164a_4Kha6n",
+        "product_3_col_img_text_MpPMwA"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "[class^=\"ai-how-to-use-step-title\"] {text-transform: none !important;}",
+        "[class^=\".ai-how-to-use-step-media-\"] {background-color: transparent;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-7",
+        "add_vertical_spacing": false,
+        "add_horizontal_spacing": true
+      }
+    },
+    "swiper_list_3BB8Hc": {
+      "type": "swiper-list",
+      "blocks": {
+        "slide_4fmNni": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20260205-211623.jpg",
+            "video": "https://cdn.shopify.com/videos/c/o/v/a5d91bf682064f4e9b98c8eb20e6fc0c.mp4",
+            "name": "Cedric"
+          }
+        },
+        "slide_ixrNPt": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20260205-211630.jpg",
+            "video": "https://cdn.shopify.com/videos/c/o/v/12225cb270c04dfbaa47ae112b6ed528.mp4",
+            "name": "Viola"
+          }
+        },
+        "slide_3YzxHy": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20260203-222738.png",
+            "video": "https://cdn.shopify.com/videos/c/o/v/4d5c592c6d1b486c984a05d8520dbb9f.mp4",
+            "name": "Miles"
+          }
+        },
+        "slide_9jALpx": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20260204-210257.jpg",
+            "video": "https://cdn.shopify.com/videos/c/o/v/2b4b8cb7a97146b6802af493fc0340fe.mp4",
+            "name": "Charlie"
+          }
+        },
+        "slide_JjbfrQ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/20260204-210252.jpg",
+            "video": "https://cdn.shopify.com/videos/c/o/v/ef1302572e284b09b2a3d7dd8bd21bba.mp4",
+            "name": "Nolan"
+          }
+        }
+      },
+      "block_order": [
+        "slide_4fmNni",
+        "slide_ixrNPt",
+        "slide_3YzxHy",
+        "slide_9jALpx",
+        "slide_JjbfrQ"
+      ],
+      "disabled": true,
+      "name": "Custom Swiper",
+      "settings": {
+        "title": "Turn On Your Fantasy",
+        "subtitle": "SensOn offers a curated library of interactive audio stories created for women, spanning a wide spectrum of desires and kinks.",
+        "title_color": "#000000",
+        "subtitle_color": "#000000",
+        "title_size": 32,
+        "subtitle_size": 18,
+        "title_size_mobile": 32,
+        "subtitle_size_mobile": 24,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 30,
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 40,
+        "button_label": "Listen More",
+        "button_link": ""
+      }
+    },
+    "quize_T6yrTE": {
+      "type": "quize",
+      "blocks": {
+        "quize_result_YATcen": {
+          "type": "quize_result",
+          "settings": {
+            "result_img_dom_gentle": "shopify://shop_images/002-min.png",
+            "result_title_dom_gentle": "Dom Gentle",
+            "result_desc_dom_gentle": "<p>Dom Gentle</p>",
+            "result_title_dom_rough": "Dom Rough",
+            "result_desc_dom_rough": "<p>Dom Rough</p>",
+            "result_title_dom_training": "Dom Training",
+            "result_desc_dom_training": "<p>Dom Training</p>",
+            "result_title_sub_gentle": "Sub Gentle",
+            "result_desc_sub_gentle": "<p>Sub Gentle</p>",
+            "result_title_sub_rough": "Sub Rough",
+            "result_desc_sub_rough": "<p>Sub Rough</p>",
+            "result_title_sub_training": "Sub Training",
+            "result_desc_sub_training": "<p>Sub Training</p>",
+            "result_title_equal_gentle": "Equal Gentle",
+            "result_desc_equal_gentle": "<p>Equal Gentle</p>",
+            "result_title_equal_rough": "Equal Rough",
+            "result_desc_equal_rough": "<p>Equal Rough</p>",
+            "result_title_equal_training": "Equal Training",
+            "result_desc_equal_training": "<p>Equal Training</p>"
+          }
+        },
+        "item_WRaxCw": {
+          "type": "item",
+          "settings": {
+            "question": "Quesiton 1",
+            "answer_1": "Answer 1",
+            "mode1": "Dom",
+            "score_1": 1,
+            "option_1": "Gentle",
+            "option_score_1": 1,
+            "answer_2": "Answer 2",
+            "mode_2": "Dom",
+            "score_2": 1,
+            "option_2": "Gentle",
+            "option_score_2": 1,
+            "answer_3": "Answer 3",
+            "mode_3": "Dom",
+            "score_3": 1,
+            "option_3": "Gentle",
+            "option_score_3": 1,
+            "answer_4": "Answer 4",
+            "mode_4": "Dom",
+            "score_4": 1,
+            "option_4": "Gentle",
+            "option_score_4": 1,
+            "answer_5": "Answer 5",
+            "mode_5": "Dom",
+            "score_5": 1,
+            "option_5": "Gentle",
+            "option_score_5": 1
+          }
+        }
+      },
+      "block_order": [
+        "quize_result_YATcen",
+        "item_WRaxCw"
+      ],
+      "disabled": true,
+      "name": "Custom Quize",
+      "settings": {
+        "bg": "shopify://shop_images/question_bg_18153c8d-d3e0-460b-9460-97696b85f146.jpg",
+        "title": "Find Your Pleasure Style",
+        "subtitle": "Step two: answer a few quick questions to discover what turns you on."
+      }
+    },
+    "reading_text_h9Dted": {
+      "type": "reading-text",
+      "disabled": true,
+      "name": "t:sections.reading_text.name",
+      "settings": {
+        "color_scheme": "scheme-7",
+        "image": "shopify://shop_images/PC-min.jpg",
+        "subheading": "",
+        "content": "SensOn combines AI fantasy, immersive audio, and bionic stimulation into one seamless experience—so all you need to do is lie down.",
+        "button_text": "",
+        "button_link": "",
+        "heading_tag": "h3",
+        "mobile_text_position": "place-self-center",
+        "desktop_text_position": "sm:place-self-center",
+        "content_width": "full",
+        "reading_speed": "1.5",
+        "separate_button": false,
+        "text_opacity": 20,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20
+      }
+    },
+    "sticky_bar_npmUjc": {
+      "type": "sticky-bar",
+      "name": "Sticky Bar",
+      "settings": {
+        "product": "senson-s1-wellness-companion",
+        "product_handle": "senson-s1-wellness-companion",
+        "badge_text": "Limited Time Price",
+        "button_text": "Shop Now",
+        "button_url": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "how_it_work_banner_ErFRkT",
+    "how_it_work_swiper_m8wRHg",
+    "how_it_work_control_F7F6LC",
+    "how_it_work_app_4LghmF",
+    "how_it_work_control_EYzwxq",
+    "how_it_work_card_4HVPha",
+    "how_it_work_policy_NMzHPd",
+    "how_it_work_banner_P6By9c",
+    "text_with_fixed_background_4BQcA8",
+    "1769342421c8d5c13c",
+    "image_with_text_overlay_gdrnBr",
+    "img_cars_Mxtbjq",
+    "blocks_G4yn7H",
+    "17693451417d23555f",
+    "swiper_list_3BB8Hc",
+    "quize_T6yrTE",
+    "reading_text_h9Dted",
+    "sticky_bar_npmUjc"
+  ]
+}
