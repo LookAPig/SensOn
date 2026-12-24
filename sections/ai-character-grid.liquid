@@ -71,7 +71,7 @@
 {% style %}
   #CharacterGrid-{{ section.id }} {display:block;background:var(--acg-bg);color:var(--acg-text);font-family:inherit;}
   #CharacterGrid-{{ section.id }} .acg__inner {padding-block:60px;}
-  #CharacterGrid-{{ section.id }} .acg__header {margin:0 0 24px;scroll-margin-top:160px;outline:none;}
+  #CharacterGrid-{{ section.id }} .acg__header {margin:0 0 24px;scroll-margin-top:8px;outline:none;}
   #CharacterGrid-{{ section.id }} .acg__eyebrow {margin:0 0 12px;font:inherit;font-size:24px;font-weight:600;line-height:1.2;color:var(--acg-accent);}
   #CharacterGrid-{{ section.id }} .acg__heading {margin:0;font-family:inherit;font-size:42px;line-height:1.2;font-weight:500;letter-spacing:-.025em;color:inherit;}
   #CharacterGrid-{{ section.id }} .acg__description {margin:16px 0 0;font-size:16px;line-height:1.4;color:inherit;}
@@ -97,7 +97,7 @@
   @media(max-width:999px) {#CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
   @media(max-width:749px) {
     #CharacterGrid-{{ section.id }} .acg__inner {padding-block:45px;}
-    #CharacterGrid-{{ section.id }} .acg__header {margin-bottom:20px;scroll-margin-top:116px;}
+    #CharacterGrid-{{ section.id }} .acg__header {margin-bottom:20px;}
     #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:16px;margin-bottom:8px;}
     #CharacterGrid-{{ section.id }} .acg__heading {font-size:27px;line-height:1.2;}
     #CharacterGrid-{{ section.id }} .acg__description {font-size:14px;margin-top:12px;}
