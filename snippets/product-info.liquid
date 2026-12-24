@@ -501,6 +501,10 @@
                     if countdown_compare_at_price != blank and countdown_price != blank and countdown_compare_at_price > countdown_price
                       assign discount = countdown_compare_at_price | minus: countdown_price
                       assign discount_percent = discount | times: 100.0 | divided_by: countdown_compare_at_price | round
+                    elsif block.settings.fallback_discount_percent != blank
+                      assign discount_percent = block.settings.fallback_discount_percent | plus: 0
+                    else
+                      assign discount_percent = 40
                     endif
                   -%}
                   {%- if discount_percent > 0 -%}
