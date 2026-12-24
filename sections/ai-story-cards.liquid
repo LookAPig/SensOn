@@ -93,6 +93,13 @@
     align-items: center; color: var(--followers-color); display: inline-flex; flex: 0 0 auto; font-size: 14px; font-weight: 500; gap: 6px; line-height: 1;
   }
   #shopify-section-{{ section.id }} .asc .followers svg { display: block; flex: 0 0 auto; height: 17px; width: 17px; }
+  #shopify-section-{{ section.id }} .asc .followers .character-avatar {
+    display: block; flex: 0 0 32px; width: 32px; height: 32px; aspect-ratio: 1;
+    object-fit: cover; border-radius: 50%;
+  }
+  #shopify-section-{{ section.id }} .asc .followers .character-name {
+    min-width: 0; overflow-wrap: anywhere;
+  }
   #shopify-section-{{ section.id }} .asc .quote {
     color: var(--quote-color); font-size: 14px; font-weight: 400; line-height: 1.45; margin: 16px 0 0;
   }
@@ -194,8 +201,20 @@
               {% if block.settings.genre != blank %}<p class="role">{{ block.settings.genre | escape }}</p>{% elsif request.design_mode %}<p class="role">Genre · Episodes</p>{% endif %}
               <div class="meta">
                 <h3 class="name">{{ block.settings.name | default: 'Story title' | escape }}</h3>
-                {% if block.settings.character != blank %}
-                  {% if block.settings.character_link != blank %}<a class="followers" href="{{ block.settings.character_link | escape }}">{{ block.settings.character | escape }}</a>{% else %}<span class="followers">{{ block.settings.character | escape }}</span>{% endif %}
+                {% if block.settings.character != blank or block.settings.character_avatar != blank %}
+                  {%- capture character_content -%}
+                    {%- if block.settings.character_avatar != blank -%}
+                      {{ block.settings.character_avatar | image_url: width: 96 | image_tag: loading: 'lazy', widths: '32,64,96', sizes: '32px', class: 'character-avatar', alt: '' }}
+                    {%- endif -%}
+                    {%- if block.settings.character != blank -%}
+                      <span class="character-name">{{ block.settings.character | escape }}</span>
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {% if block.settings.character_link != blank %}
+                    <a class="followers" href="{{ block.settings.character_link | escape }}"{% if block.settings.character == blank %} aria-label="Related character"{% endif %}>{{ character_content }}</a>
+                  {% else %}
+                    <span class="followers"{% if block.settings.character == blank %} role="img" aria-label="Related character"{% endif %}>{{ character_content }}</span>
+                  {% endif %}
                 {% elsif request.design_mode %}<span class="followers">Character</span>{% endif %}
               </div>
               {% if block.settings.description != blank %}<p class="quote">{{ block.settings.description | escape | newline_to_br }}</p>{% elsif request.design_mode %}<p class="quote">Story introduction</p>{% endif %}
@@ -510,6 +529,12 @@ if (!customElements.get('ai-story-cards')) {
           "type": "text",
           "id": "character",
           "label": "Related character"
+        },
+        {
+          "type": "image_picker",
+          "id": "character_avatar",
+          "label": "Character avatar",
+          "info": "Upload or select the related character's portrait. A square image works best."
         },
         {
           "type": "url",
