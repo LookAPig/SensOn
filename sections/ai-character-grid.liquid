@@ -28,7 +28,7 @@
           <article class="acg__card" data-acg-card data-tags="{{ block.settings.tags | downcase | escape }}" {{ block.shopify_attributes }}>
             <div class="acg__media">
               {% if block.settings.portrait != blank %}
-                {{ block.settings.portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 25vw', class: 'acg__portrait', loading: 'lazy', alt: block.settings.name }}
+                {{ block.settings.portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 20vw', class: 'acg__portrait', loading: 'lazy', alt: block.settings.name }}
               {% else %}
                 {{ 'image' | placeholder_svg_tag: 'acg__placeholder' }}
               {% endif %}
@@ -79,7 +79,7 @@
   #CharacterGrid-{{ section.id }} .acg__filters {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
   #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap;padding:8px 16px;min-height:40px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
   #CharacterGrid-{{ section.id }} .acg__filter[aria-pressed="true"] {color:#170b17;background:var(--acg-accent);border-color:var(--acg-accent);}
-  #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+  #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;}
   #CharacterGrid-{{ section.id }} .acg__card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;background:var(--acg-card);}
   #CharacterGrid-{{ section.id }} .acg__card[hidden],#CharacterGrid-{{ section.id }} .acg__empty[hidden] {display:none;}
   #CharacterGrid-{{ section.id }} .acg__media {position:relative;aspect-ratio:4/5;overflow:hidden;background:#292432;}
