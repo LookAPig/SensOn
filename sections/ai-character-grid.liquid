@@ -7,8 +7,12 @@
 {%- endfor -%}
 {% if configured_count > 0 or request.design_mode %}
 <ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
-  <div id="explore" class="container acg__inner">
-    <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
+  <div class="container acg__inner">
+    <div id="explore" class="acg__header" tabindex="-1">
+      {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}
+      <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.description != blank %}<div class="acg__description">{{ section.settings.description }}</div>{% endif %}
+    </div>
     <div class="acg__filters" role="group" aria-label="{{ section.settings.heading | escape }}">
       <button type="button" class="acg__filter" data-acg-filter="all" aria-pressed="true">{{ section.settings.all_label | escape }}</button>
       {% for category in character_filters %}
@@ -38,12 +42,13 @@
               {% endif %}
             </div>
             <div class="acg__content">
-              <h3 class="acg__name">{{ block.settings.name | default: 'Character name' | escape }}</h3>
               {% if block.settings.tags != blank %}
-                <p class="acg__tags">{{ block.settings.tags | replace: ',', ' · ' | escape }}</p>
+                {%- assign role_tags = block.settings.tags | split: ',' -%}
+                <p class="acg__tags">{% for role_tag in role_tags %}{% unless forloop.first %} · {% endunless %}{{ role_tag | strip | escape }}{% endfor %}</p>
               {% elsif request.design_mode %}
                 <p class="acg__tags">Character tags</p>
               {% endif %}
+              <h3 class="acg__name">{{ block.settings.name | default: 'Character name' | escape }}</h3>
               {% if block.settings.quote != blank %}
                 <p class="acg__quote">{{ block.settings.quote | escape | newline_to_br }}</p>
               {% elsif request.design_mode %}
@@ -65,10 +70,14 @@
 {% endif %}
 {% style %}
   #CharacterGrid-{{ section.id }} {display:block;background:var(--acg-bg);color:var(--acg-text);font-family:inherit;}
-  #CharacterGrid-{{ section.id }} .acg__inner {padding-block:60px;scroll-margin-top:100px;}
-  #CharacterGrid-{{ section.id }} .acg__heading {margin:0 0 20px;font-family:inherit;font-size:24px;line-height:1.2;font-weight:500;color:inherit;}
+  #CharacterGrid-{{ section.id }} .acg__inner {padding-block:60px;}
+  #CharacterGrid-{{ section.id }} .acg__header {margin:0 0 24px;scroll-margin-top:160px;outline:none;}
+  #CharacterGrid-{{ section.id }} .acg__eyebrow {margin:0 0 12px;font:inherit;font-size:24px;font-weight:600;line-height:1.2;color:var(--acg-accent);}
+  #CharacterGrid-{{ section.id }} .acg__heading {margin:0;font-family:inherit;font-size:42px;line-height:1.2;font-weight:500;letter-spacing:-.025em;color:inherit;}
+  #CharacterGrid-{{ section.id }} .acg__description {margin:16px 0 0;font-size:16px;line-height:1.4;color:inherit;}
+  #CharacterGrid-{{ section.id }} .acg__description p {margin:0;}
   #CharacterGrid-{{ section.id }} .acg__filters {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
-  #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap;padding:8px 16px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap;padding:8px 16px;min-height:40px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
   #CharacterGrid-{{ section.id }} .acg__filter[aria-pressed="true"] {color:#170b17;background:var(--acg-accent);border-color:var(--acg-accent);}
   #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
   #CharacterGrid-{{ section.id }} .acg__card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;background:var(--acg-card);}
@@ -88,7 +97,10 @@
   @media(max-width:999px) {#CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
   @media(max-width:749px) {
     #CharacterGrid-{{ section.id }} .acg__inner {padding-block:45px;}
-    #CharacterGrid-{{ section.id }} .acg__heading {margin-bottom:16px;}
+    #CharacterGrid-{{ section.id }} .acg__header {margin-bottom:20px;scroll-margin-top:116px;}
+    #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:16px;margin-bottom:8px;}
+    #CharacterGrid-{{ section.id }} .acg__heading {font-size:27px;line-height:1.2;}
+    #CharacterGrid-{{ section.id }} .acg__description {font-size:14px;margin-top:12px;}
     #CharacterGrid-{{ section.id }} .acg__filters {flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:none;}
     #CharacterGrid-{{ section.id }} .acg__filters::-webkit-scrollbar {display:none;}
     #CharacterGrid-{{ section.id }} .acg__filter {flex-shrink:0;padding:8px 12px;}
@@ -144,6 +156,8 @@ if (!customElements.get('ai-character-grid')) {
   "name": "Find your character",
   "tag": "section",
   "settings": [
+    {"type":"text","id":"subtitle","label":"Subtitle / eyebrow","default":"AI Characters"},
+    {"type":"richtext","id":"description","label":"Description (optional)"},
     {
       "type": "text",
       "id": "heading",
