@@ -21,9 +21,9 @@
       {% if section.settings.mobile_description != blank %}<div class="ac-banner__description ac-banner__mobile-description">{{ section.settings.mobile_description }}</div>{% endif %}
       <div class="ac-banner__actions">
         {% if section.settings.primary_button_text != blank %}
-          {% if section.settings.primary_button_link != blank %}<a class="ac-banner__button ac-banner__primary" href="{{ section.settings.primary_button_link }}">{% else %}<span class="ac-banner__button ac-banner__primary" aria-disabled="true">{% endif %}
+          <a class="ac-banner__button ac-banner__primary" href="{{ section.settings.primary_button_link | default: '#explore' | escape }}">
             {{ section.settings.primary_button_text | escape }}
-          {% if section.settings.primary_button_link != blank %}</a>{% else %}</span>{% endif %}
+          </a>
         {% endif %}
         {% if section.settings.secondary_button_text != blank %}
           {% if section.settings.secondary_button_link != blank %}<a class="ac-banner__button ac-banner__secondary" href="{{ section.settings.secondary_button_link }}">{% else %}<span class="ac-banner__button ac-banner__secondary" aria-disabled="true">{% endif %}
