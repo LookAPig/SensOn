@@ -103,8 +103,7 @@
         "step_8pdeYT": {
           "type": "step",
           "settings": {
-            "desktop_image": "shopify://shop_images/Download_and_Connect.jpg",
-            "mobile_image": "shopify://shop_images/how_it_works1.jpg",
+            "desktop_image": "shopify://shop_images/01-discover.webp",
             "subtitle": "Discover",
             "title": "Pick a Character",
             "description": "<p>Explore different personalities, discover their stories, and preview their opening lines to find someone who sparks your curiosity.</p>"
@@ -113,7 +112,7 @@
         "step_T4m9w9": {
           "type": "step",
           "settings": {
-            "desktop_image": "shopify://shop_images/Assemble_and_Fit.jpg",
+            "desktop_image": "shopify://shop_images/02-preview.webp",
             "subtitle": "Preview",
             "title": "Try a Scene",
             "description": "<p>Step into a story with a free excerpt and experience its atmosphere, emotion, and possibilities before starting a conversation.</p>"
@@ -122,8 +121,7 @@
         "step_H9rGRe": {
           "type": "step",
           "settings": {
-            "desktop_image": "shopify://shop_images/Choose_and_Begin.jpg",
-            "mobile_image": "shopify://shop_images/how_it_works3.jpg",
+            "desktop_image": "shopify://shop_images/03-interact.webp",
             "subtitle": "Interact",
             "title": "Say Something",
             "description": "<p>Choose an opening message and continue in SensOn. Speak or type to shape the conversation and see where the story takes you.</p>"
@@ -218,6 +216,14 @@
         "faq_WEf3R9",
         "faq_8KreNB",
         "faq_we4KGp"
+      ],
+      "custom_css": [
+        ".eyebrow {font-size: clamp(14px, 1.25vw, 18px) !important;}",
+        ".section_title {font-size: clamp(24px, 3vw, 36px) !important;}",
+        ".faq_question {font-size: clamp(16px, 2vw, 20px) !important; font-weight: 500 !important; line-height: 1.4 !important;}",
+        ".faq_num {font-size: 14px !important;}",
+        ".faq_answer,.section_description {font-size: clamp(14px, 1.25vw, 16px) !important; line-height: 1.5 !important;}",
+        ".faq_answer p,.section_description p {font-size: inherit !important; line-height: inherit !important;}"
       ],
       "name": "Web introduction FAQ",
       "settings": {
