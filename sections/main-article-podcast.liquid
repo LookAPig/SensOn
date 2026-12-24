@@ -11,6 +11,45 @@
 
   assign reading_time = article.content | strip_html | split: ' ' | size | times: 1.0 | divided_by: 250 | ceil
   assign video_id = 'podcast-video-' | append: section.id
+  assign podcast_language = request.locale.iso_code | downcase | split: '-' | first
+  assign podcast_root = routes.root_url | append: '/' | replace: '//', '/'
+  assign podcast_prev_url = blog.previous_article.url
+  assign podcast_next_url = blog.next_article.url
+  assign podcast_list_url = blog.url
+  assign podcast_share_url = article.url
+  if podcast_root != '/'
+    assign prev_prefix = podcast_prev_url | slice: 0, 7
+    assign next_prefix = podcast_next_url | slice: 0, 7
+    assign list_prefix = podcast_list_url | slice: 0, 7
+    assign share_prefix = podcast_share_url | slice: 0, 7
+    if prev_prefix == '/blogs/'
+      assign podcast_prev_url = podcast_root | append: podcast_prev_url | replace: '//', '/'
+    endif
+    if next_prefix == '/blogs/'
+      assign podcast_next_url = podcast_root | append: podcast_next_url | replace: '//', '/'
+    endif
+    if list_prefix == '/blogs/'
+      assign podcast_list_url = podcast_root | append: podcast_list_url | replace: '//', '/'
+    endif
+    if share_prefix == '/blogs/'
+      assign podcast_share_url = podcast_root | append: podcast_share_url | replace: '//', '/'
+    endif
+  endif
+  assign podcast_navigation_label = section.settings.navigation_aria_label
+  if podcast_navigation_label == '文章导航'
+    assign podcast_navigation_label = 'Episode navigation'
+  endif
+  assign podcast_summary_label = section.settings.summary_label | default: 'Summary'
+  if podcast_summary_label == 'Summary'
+    case podcast_language
+      when 'ja'
+        assign podcast_summary_label = 'エピソードの要約'
+      when 'ko'
+        assign podcast_summary_label = '에피소드 요약'
+      when 'es'
+        assign podcast_summary_label = 'Resumen del episodio'
+    endcase
+  endif
 -%}
 
 <style>
@@ -387,10 +426,10 @@
   <div class="article_podcast_section">
     <div class="article_podcast_layout">
       {%- if section.settings.show_navigation -%}
-        <nav class="article_podcast_nav" aria-label="{{ section.settings.navigation_aria_label }}">
+        <nav class="article_podcast_nav" aria-label="{{ podcast_navigation_label | escape }}">
           <div class="article_podcast_nav__prev">
             {%- if blog.previous_article -%}
-              <a href="{{ blog.previous_article.url }}" class="article_podcast_nav__link">
+              <a href="{{ podcast_prev_url | escape }}" class="article_podcast_nav__link">
                 <span class="article_podcast_nav__icon" aria-hidden="true">
                   {%- render 'icon' with 'arrow-left' -%}
                 </span>
@@ -407,7 +446,7 @@
           </div>
 
           <div class="article_podcast_nav__center">
-            <a href="{{ blog.url }}" class="article_podcast_nav__pill">
+            <a href="{{ podcast_list_url | escape }}" class="article_podcast_nav__pill">
               <span class="article_podcast_nav__icon" aria-hidden="true">
                 {%- render 'icon' with 'arrow-left' -%}
               </span>
@@ -417,7 +456,7 @@
 
           <div class="article_podcast_nav__next">
             {%- if blog.next_article -%}
-              <a href="{{ blog.next_article.url }}" class="article_podcast_nav__link">
+              <a href="{{ podcast_next_url | escape }}" class="article_podcast_nav__link">
                 <span class="article_podcast_nav__label">{{ section.settings.next_label }}</span>
                 <span class="article_podcast_nav__icon" aria-hidden="true">
                   {%- render 'icon' with 'arrow-right' -%}
@@ -479,6 +518,12 @@
                 if category_text == blank and article.tags.size > 0
                   assign category_text = article.tags.first
                 endif
+                assign category_handle = category_text | handleize
+                case category_handle
+                  when 'community-confessions', 'modern-love-ai-tech', 'sensory-voice-healing'
+                    assign category_key = 'blog.tags.' | append: category_handle
+                    assign category_text = category_key | t
+                endcase
               -%}
 
               {%- if category_text != blank -%}
@@ -513,7 +558,7 @@
             <accordion-disclosure class="accordion article_podcast_summary">
               <details class="accordion__disclosure">
                 <summary class="accordion__summary">
-                  <span>{{ section.settings.summary_label }}</span>
+                  <span>{{ podcast_summary_label | escape }}</span>
                   {%- render 'icon' with 'accordion-small-arrow' -%}
                 </summary>
                 <div class="accordion__content prose">
@@ -526,7 +571,7 @@
           {%- if section.settings.show_social_share -%}
             {%- assign excerpt = article.excerpt | strip_html -%}
             {%- capture podcast_share_buttons -%}
-              {%- render 'share-buttons', url: article.url, title: article.title, description: excerpt -%}
+              {%- render 'share-buttons', url: podcast_share_url, title: article.title, description: excerpt -%}
             {%- endcapture -%}
 
             {%- if podcast_share_buttons != blank -%}

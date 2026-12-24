@@ -1,0 +1,35 @@
+{%- comment -%}
+  Ordinary article body only. Keep the source article in English.
+  Preserve the selected storefront locale for same-site content links.
+  External destinations and links already localized are left unchanged.
+{%- endcomment -%}
+{%- liquid
+  assign body_html = content
+  assign current_language = request.locale.iso_code | downcase | split: '-' | first
+  assign locale_root = routes.root_url | append: '/' | replace: '//', '/'
+
+  if locale_root != '/' and current_language != 'en'
+    assign route_families = 'blogs/,products/,pages/,collections/' | split: ','
+    assign link_origins = 'relative|https://senson.ai|http://senson.ai|//senson.ai' | split: '|'
+    for family in route_families
+      assign unlocalized_path = '/' | append: family
+      assign localized_path = locale_root | append: family
+      for origin in link_origins
+        if origin == 'relative'
+          assign original_url = unlocalized_path
+          assign translated_url = localized_path
+        else
+          assign original_url = origin | append: unlocalized_path
+          assign translated_url = origin | append: localized_path
+        endif
+
+        assign double_old = ' href="' | append: original_url
+        assign double_new = ' href="' | append: translated_url
+        assign single_old = " href='" | append: original_url
+        assign single_new = " href='" | append: translated_url
+        assign body_html = body_html | replace: double_old, double_new | replace: single_old, single_new
+      endfor
+    endfor
+  endif
+  echo body_html
+-%}

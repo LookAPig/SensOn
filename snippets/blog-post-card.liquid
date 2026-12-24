@@ -30,6 +30,15 @@ Supported parameters
     assign podcast_mode_enabled = true
   endif
 
+  assign card_url = article.url
+  if podcast_mode_enabled and article
+    assign podcast_root = routes.root_url | append: '/' | replace: '//', '/'
+    assign link_prefix = card_url | slice: 0, 7
+    if podcast_root != '/' and link_prefix == '/blogs/'
+      assign card_url = podcast_root | append: card_url | replace: '//', '/'
+    endif
+  endif
+
   assign audio_image = article.metafields.custom.audio_image.value
   assign audio_title = article.metafields.custom.audio_title.value | strip
   assign blog_introduction = article.metafields.custom.blog_introduction | metafield_text | strip
@@ -127,18 +136,7 @@ Supported parameters
       {%- endif -%}
 
       {%- if article -%}
-        {%- liquid
-          assign card_title = article.title
-          if podcast_mode_enabled and audio_title != blank and request.locale.iso_code != 'en'
-            assign ep_key = audio_title | handleize
-            assign ep_t_key = 'blog.podcast.episode_titles.' | append: ep_key
-            assign ep_translated = ep_t_key | t: default: ''
-            if ep_translated != blank
-              assign card_title = ep_translated
-            endif
-          endif
-        -%}
-        <span class="{{ heading_size | default: 'h5' }} blog-post-card__title">{{ card_title }}</span>
+        <span class="{{ heading_size | default: 'h5' }} blog-post-card__title">{{ article.title }}</span>
       {%- else -%}
         <span class="{{ heading_size | default: 'h5' }} blog-post-card__title">{{- 'general.on_boarding.blog_post_title' | t -}}</span>
       {%- endif -%}
@@ -158,17 +156,17 @@ Supported parameters
 
 {%- if podcast_mode_enabled and has_blog_introduction -%}
   <div class="{{ podcast_card_classes }}" {% if settings.stagger_blog_posts and reveal != false %}reveal-on-scroll="true"{% endif %} {{ block.shopify_attributes }}>
-    <a href="{{ article.url }}" class="blog-post-card__primary-link">
+    <a href="{{ card_url | escape }}" class="blog-post-card__primary-link">
       {{- blog_post_card_image -}}
       {{- blog_post_card_content -}}
     </a>
 
-    <a href="{{ article.url }}" class="blog-post-card__introduction prose prose--compact">
+    <a href="{{ card_url | escape }}" class="blog-post-card__introduction prose prose--compact">
       {{ article.metafields.custom.blog_introduction | metafield_tag }}
     </a>
   </div>
 {%- else -%}
-  <a href="{{ article.url }}" class="{{ podcast_card_classes }}" {% if settings.stagger_blog_posts and reveal != false %}reveal-on-scroll="true"{% endif %} {{ block.shopify_attributes }}>
+  <a href="{{ card_url | escape }}" class="{{ podcast_card_classes }}" {% if settings.stagger_blog_posts and reveal != false %}reveal-on-scroll="true"{% endif %} {{ block.shopify_attributes }}>
     {{- blog_post_card_image -}}
     {{- blog_post_card_content -}}
   </a>

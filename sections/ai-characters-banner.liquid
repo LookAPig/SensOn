@@ -68,14 +68,14 @@
   #AICharacters-{{ section.id }} .ac-banner__background { position:absolute; inset:0; z-index:0; pointer-events:none; }
   #AICharacters-{{ section.id }} .ac-banner__background picture, #AICharacters-{{ section.id }} .ac-banner__background img { display:block; width:100%; height:100%; object-fit:cover; }
   #AICharacters-{{ section.id }} .ac-banner__background::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,var(--ac-overlay)); }
-  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); grid-template-areas:"copy visual" "actions actions"; grid-template-rows:minmax(min-content,1fr) auto; column-gap:clamp(24px,4vw,70px); row-gap:24px; align-items:center; align-content:stretch; min-height:100vh; min-height:100svh; padding-block:12vh 10vh; padding-block:12svh 10svh; box-sizing:border-box; }
+  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); grid-template-areas:"copy visual" "actions visual"; grid-template-rows:auto minmax(min-content,1fr); column-gap:clamp(24px,4vw,70px); row-gap:24px; align-items:center; align-content:stretch; min-height:100vh; min-height:100svh; padding-block:12vh 10vh; padding-block:12svh 10svh; box-sizing:border-box; }
   #AICharacters-{{ section.id }} .ac-banner__copy { grid-area:copy; min-width:0; align-self:start; }
   #AICharacters-{{ section.id }} .ac-banner__tag { margin:0 0 14px; font-size:24px; line-height:1.2; color:var(--ac-accent); font-weight:600; }
   #AICharacters-{{ section.id }} .ac-banner__title { margin:0; font-size:clamp(36px,3.8vw,54px); font-weight:500; line-height:1.12; letter-spacing:-.025em; color:#fff; overflow-wrap:break-word; }
   #AICharacters-{{ section.id }} .ac-banner__description { font-size:16px; line-height:1.45; color:rgba(255,255,255,.76); max-width:520px; margin-top:16px; }
   #AICharacters-{{ section.id }} .ac-banner__description p { margin:0; }
   #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:none; }
-  #AICharacters-{{ section.id }} .ac-banner__actions { grid-area:actions; display:flex; align-items:center; justify-content:center; justify-self:center; flex-wrap:wrap; gap:24px; width:100%; }
+  #AICharacters-{{ section.id }} .ac-banner__actions { grid-area:actions; display:flex; align-items:center; justify-content:flex-start; justify-self:start; align-self:start; flex-wrap:wrap; gap:24px; width:100%; }
   #AICharacters-{{ section.id }} .ac-banner__button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:220px; max-width:100%; padding:12px 28px; border:1px solid transparent; border-radius:999px; font-size:18px; font-weight:500; line-height:1.2; text-decoration:none; text-align:center; transition:opacity .2s; }
   #AICharacters-{{ section.id }} a.ac-banner__button:hover { opacity:.85; }
   #AICharacters-{{ section.id }} .ac-banner__primary { background:var(--ac-accent); color:#170b17; }
@@ -97,11 +97,13 @@
   @media(max-width:749px) {
     #AICharacters-{{ section.id }} .ac-banner__inner { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "visual" "actions"; grid-template-rows:auto minmax(min-content,1fr) auto; padding-block:10vh 8vh; padding-block:10svh 8svh; gap:18px; }
     #AICharacters-{{ section.id }} .ac-banner__tag { font-size:14px; margin-bottom:12px; }
+    #AICharacters-{{ section.id }} .ac-banner__copy {text-align:center;}
+    #AICharacters-{{ section.id }} .ac-banner__description {margin-inline:auto;max-width:310px;}
     #AICharacters-{{ section.id }} .ac-banner__title { font-size:clamp(28px,8vw,38px); margin-bottom:0; }
     #AICharacters-{{ section.id }} .ac-banner__description { font-size:14px; line-height:1.35; margin-top:14px; }
     #AICharacters-{{ section.id }} .ac-banner__desktop-description { display:none; }
     #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:block; }
-    #AICharacters-{{ section.id }} .ac-banner__actions { flex-direction:column; gap:15px; width:min(100%,240px); }
+    #AICharacters-{{ section.id }} .ac-banner__actions { flex-direction:column; justify-content:center; justify-self:center; align-self:end; gap:15px; width:min(100%,240px); }
     #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; padding:10px 20px; width:100%; font-size:14px; }
     #AICharacters-{{ section.id }} .ac-banner__stage { aspect-ratio:1.35; }
     #AICharacters-{{ section.id }} .story-character { border-radius:10px; width:42%; }
