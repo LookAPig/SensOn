@@ -54,20 +54,24 @@
           "type": "character",
           "settings": {
             "image": "shopify://shop_images/Cal.webp",
-            "name": "Cal"
+            "name": "Cal",
+            "character_link": ""
           }
         },
         "character_HJjdqA": {
           "type": "character",
           "settings": {
             "image": "shopify://shop_images/Carmen.webp",
-            "name": "Carmen"
+            "name": "Carmen",
+            "character_link": ""
           }
         },
         "character_AyqVtQ": {
           "type": "character",
           "settings": {
-            "name": "Florian"
+            "image": "shopify://shop_images/Marco.webp",
+            "name": "Marco",
+            "character_link": ""
           }
         }
       },
