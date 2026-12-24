@@ -46,6 +46,57 @@
         "secondary_button_scroll_custom": ""
       }
     },
+    "ai_characters_banner_ghHTqe": {
+      "type": "ai-characters-banner",
+      "blocks": {
+        "character_fRTqE6": {
+          "type": "character",
+          "settings": {
+            "name": "Carmen"
+          }
+        },
+        "character_HJjdqA": {
+          "type": "character",
+          "settings": {
+            "name": "Cal"
+          }
+        },
+        "character_AyqVtQ": {
+          "type": "character",
+          "settings": {
+            "name": "Florian"
+          }
+        }
+      },
+      "block_order": [
+        "character_fRTqE6",
+        "character_HJjdqA",
+        "character_AyqVtQ"
+      ],
+      "name": "AI Characters banner",
+      "settings": {
+        "tag": "AI Characters",
+        "tag_html_tag": "p",
+        "title": "Who would you like to meet?",
+        "title_html_tag": "h1",
+        "description": "<p>A familiar face, a winter prince, or a stranger on the last train. Whose story will you step into?</p>",
+        "mobile_description": "",
+        "primary_button_text": "Explore characters",
+        "primary_button_link": "",
+        "secondary_button_text": "Browse stories",
+        "secondary_button_link": "",
+        "accent_color": "#F287EC",
+        "background_color": "#0D0913",
+        "glow_color": "#2C1944",
+        "autoplay": true,
+        "interval": 3.2,
+        "carousel_label": "AI characters",
+        "previous_label": "Previous character",
+        "next_label": "Next character",
+        "pause_label": "Pause rotation",
+        "play_label": "Resume rotation"
+      }
+    },
     "how_it_work_swiper_m8wRHg": {
       "type": "how-it-work-swiper",
       "blocks": {
@@ -108,13 +159,6 @@
             "answer": "<p>SensOn is a private AI companion experience built around interactive fantasy, voice and choice. Browse characters, guide the conversation and return to companions that remember your preferences.</p>"
           }
         },
-        "faq_VYwHda": {
-          "type": "faq",
-          "settings": {
-            "question": "Do I need the SensOn S1 device?",
-            "answer": "<p>No. You can explore SensOn Web on its own, or connect SensOn S1 when you want the experience to move with you.</p>"
-          }
-        },
         "faq_MxQYyz": {
           "type": "faq",
           "settings": {
@@ -128,21 +172,12 @@
             "question": "Is my experience private?",
             "answer": "<p>Your sessions are designed to stay private. You stay in control of what you share, save and return to.</p>"
           }
-        },
-        "faq_D4nJaP": {
-          "type": "faq",
-          "settings": {
-            "question": "Who is SensOn designed for?",
-            "answer": "<p>SensOn is built for adults who want intimate, female-POV and LGBTQ+ inclusive companion experiences.</p>"
-          }
         }
       },
       "block_order": [
         "faq_dCWCj7",
-        "faq_VYwHda",
         "faq_MxQYyz",
-        "faq_we4KGp",
-        "faq_D4nJaP"
+        "faq_we4KGp"
       ],
       "name": "Web introduction FAQ",
       "settings": {
@@ -203,6 +238,7 @@
   "order": [
     "main",
     "how_it_work_banner_ErFRkT",
+    "ai_characters_banner_ghHTqe",
     "how_it_work_swiper_m8wRHg",
     "web_introduction_faq_pMwYCA",
     "how_it_work_banner_P6By9c",
