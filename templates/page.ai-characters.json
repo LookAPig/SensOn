@@ -95,13 +95,10 @@
         "accent_color": "#f287ec",
         "background_color": "#0d0913",
         "glow_color": "#2c1944",
+        "background_overlay": 25,
         "autoplay": true,
         "interval": 3.2,
-        "carousel_label": "AI characters",
-        "previous_label": "Previous character",
-        "next_label": "Next character",
-        "pause_label": "Pause rotation",
-        "play_label": "Resume rotation"
+        "carousel_label": "AI characters"
       }
     },
     "how_it_work_swiper_m8wRHg": {
@@ -286,12 +283,122 @@
         "button_text": "Shop Now",
         "button_url": ""
       }
+    },
+    "ai_character_grid_jDL4W9": {
+      "type": "ai-character-grid",
+      "blocks": {
+        "character_L7AxjW": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_JVJi7t": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_mqEcqx": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_cxWewb": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_Eg3kRB": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_CxWJPk": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_RaWV6W": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_gdDHNq": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "character_L7AxjW",
+        "character_JVJi7t",
+        "character_mqEcqx",
+        "character_cxWewb",
+        "character_Eg3kRB",
+        "character_CxWJPk",
+        "character_RaWV6W",
+        "character_gdDHNq"
+      ],
+      "name": "Find your character",
+      "settings": {
+        "heading": "Find your character",
+        "categories": "Romance, Mysterious, Protective, Playful, Fantasy, Sci-fi",
+        "all_label": "All",
+        "preview_label": "Preview",
+        "pause_label": "Pause",
+        "chat_label": "Chat free",
+        "empty_label": "No characters match this category yet.",
+        "background": "#0D0913",
+        "card_background": "#1B1622",
+        "text_color": "#FFFFFF",
+        "accent": "#F287EC"
+      }
     }
   },
   "order": [
     "main",
     "how_it_work_banner_ErFRkT",
     "ai_characters_banner_ghHTqe",
+    "ai_character_grid_jDL4W9",
     "how_it_work_swiper_m8wRHg",
     "web_introduction_faq_pMwYCA",
     "how_it_work_banner_P6By9c",
