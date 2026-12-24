@@ -225,6 +225,7 @@
             "genre": "Sci-fi · 3 episodes",
             "name": "Dinner with Cal",
             "character": "Cal",
+            "character_avatar": "shopify://shop_images/01-Cal-avatar.webp",
             "character_link": "",
             "description": "A photo under your plate proves you met three years before Cal was built.",
             "audio": ""
@@ -237,6 +238,7 @@
             "genre": "Slow burn · Free excerpt",
             "name": "The Last Train",
             "character": "Alex",
+            "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
             "character_link": "",
             "description": "Your ex takes the seat beside you on the midnight train.",
             "audio": ""
@@ -249,6 +251,7 @@
             "genre": "Romance · Free excerpt",
             "name": "Until September",
             "character": "Kai",
+            "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
             "character_link": "",
             "description": "One sunset left before Kai goes home. You still have his spare key.",
             "audio": ""
