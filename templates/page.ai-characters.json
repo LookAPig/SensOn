@@ -218,12 +218,12 @@
         "faq_we4KGp"
       ],
       "custom_css": [
-        ".eyebrow {font-size: clamp(14px, 1.25vw, 18px) !important;}",
-        ".section_title {font-size: clamp(24px, 3vw, 36px) !important;}",
-        ".faq_question {font-size: clamp(16px, 2vw, 20px) !important; font-weight: 500 !important; line-height: 1.4 !important;}",
-        ".faq_num {font-size: 14px !important;}",
-        ".faq_answer,.section_description {font-size: clamp(14px, 1.25vw, 16px) !important; line-height: 1.5 !important;}",
-        ".faq_answer p,.section_description p {font-size: inherit !important; line-height: inherit !important;}"
+        ".eyebrow{font-size:clamp(14px,1.5vw,18px)!important}",
+        ".section_title{font-size:clamp(24px,3vw,36px)!important}",
+        ".faq_question{font-size:clamp(16px,2vw,20px)!important;font-weight:500!important;line-height:1.4!important}",
+        ".faq_num{font-size:14px!important}",
+        ".faq_answer,.section_description{font-size:clamp(14px,1.6vw,16px)!important;line-height:1.5!important}",
+        ".faq_answer p,.section_description p{font-size:inherit!important;line-height:inherit!important}"
       ],
       "name": "Web introduction FAQ",
       "settings": {
