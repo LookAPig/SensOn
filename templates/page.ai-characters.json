@@ -101,6 +101,118 @@
         "carousel_label": "AI characters"
       }
     },
+    "ai_character_grid_jDL4W9": {
+      "type": "ai-character-grid",
+      "blocks": {
+        "character_L7AxjW": {
+          "type": "character",
+          "settings": {
+            "portrait": "shopify://shop_images/Cal.webp",
+            "name": "Cal",
+            "tags": "帅哥（tag去参考竞品）",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_JVJi7t": {
+          "type": "character",
+          "settings": {
+            "portrait": "shopify://shop_images/Carmen.webp",
+            "name": "",
+            "tags": "美女（tag去参考竞品）",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_mqEcqx": {
+          "type": "character",
+          "settings": {
+            "portrait": "shopify://shop_images/Marco.webp",
+            "name": "Marco",
+            "tags": "糙汉（tag去参考竞品）",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_cxWewb": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_Eg3kRB": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_CxWJPk": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_RaWV6W": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_gdDHNq": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "character_L7AxjW",
+        "character_JVJi7t",
+        "character_mqEcqx",
+        "character_cxWewb",
+        "character_Eg3kRB",
+        "character_CxWJPk",
+        "character_RaWV6W",
+        "character_gdDHNq"
+      ],
+      "name": "Find your character",
+      "settings": {
+        "heading": "Find your character",
+        "categories": "Romance, Mysterious, Protective, Playful, Fantasy, Sci-fi",
+        "all_label": "All",
+        "preview_label": "Preview",
+        "pause_label": "Pause",
+        "chat_label": "Chat free",
+        "empty_label": "No characters match this category yet.",
+        "background": "#0d0913",
+        "card_background": "#1b1622",
+        "text_color": "#ffffff",
+        "accent": "#f287ec"
+      }
+    },
     "how_it_work_swiper_m8wRHg": {
       "type": "how-it-work-swiper",
       "blocks": {
@@ -282,115 +394,6 @@
         "badge_text": "Limited Time Price",
         "button_text": "Shop Now",
         "button_url": ""
-      }
-    },
-    "ai_character_grid_jDL4W9": {
-      "type": "ai-character-grid",
-      "blocks": {
-        "character_L7AxjW": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_JVJi7t": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_mqEcqx": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_cxWewb": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_Eg3kRB": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_CxWJPk": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_RaWV6W": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        },
-        "character_gdDHNq": {
-          "type": "character",
-          "settings": {
-            "name": "",
-            "tags": "",
-            "quote": "",
-            "audio": "",
-            "chat_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "character_L7AxjW",
-        "character_JVJi7t",
-        "character_mqEcqx",
-        "character_cxWewb",
-        "character_Eg3kRB",
-        "character_CxWJPk",
-        "character_RaWV6W",
-        "character_gdDHNq"
-      ],
-      "name": "Find your character",
-      "settings": {
-        "heading": "Find your character",
-        "categories": "Romance, Mysterious, Protective, Playful, Fantasy, Sci-fi",
-        "all_label": "All",
-        "preview_label": "Preview",
-        "pause_label": "Pause",
-        "chat_label": "Chat free",
-        "empty_label": "No characters match this category yet.",
-        "background": "#0D0913",
-        "card_background": "#1B1622",
-        "text_color": "#FFFFFF",
-        "accent": "#F287EC"
       }
     }
   },
