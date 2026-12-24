@@ -60,6 +60,7 @@
         "character_HJjdqA": {
           "type": "character",
           "settings": {
+            "image": "shopify://shop_images/Carmen.webp",
             "name": "Carmen"
           }
         },
