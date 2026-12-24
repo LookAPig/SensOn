@@ -54,16 +54,16 @@
           "settings": {
             "desktop_image": "shopify://shop_images/Download_and_Connect.jpg",
             "mobile_image": "shopify://shop_images/how_it_works1.jpg",
-            "subtitle": "Step 01",
-            "title": "Download and Connect",
-            "description": "<p>Download the SensOn App, turn on Bluetooth, and choose the control mode you prefer.</p>"
+            "subtitle": "Discover",
+            "title": "Find Your Story",
+            "description": "<p>Choose an episode and step into Cal’s world.</p>"
           }
         },
         "step_T4m9w9": {
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/Assemble_and_Fit.jpg",
-            "subtitle": "Step 02",
+            "subtitle": "Preview",
             "title": "Assemble and Fit",
             "description": "<p>Connect the magnetic components and adjust the setup for a secure, comfortable fit.</p>"
           }
@@ -96,232 +96,6 @@
         "mobile_padding_bottom": 48,
         "details_title": "Need more setup details?",
         "details_content": "<p><strong>1. Download and prepare</strong>Download the SensOn App and turn on Bluetooth.Open the charging case and remove the components.</p><p><strong>2. Choose your setup</strong>The parts connect magnetically and separate with a gentle twist. Assemble the configuration that feels right for you.</p><p><strong>3. Insert and adjust</strong>Gently insert the vaginal stimulator and let the Core rest naturally between your thighs. Adjust the clitoral stimulator head until it sits comfortably in place.</p><p><strong>4. Wear and fit</strong>Place the nipple stimulators on the nipples. Use the clasp to adjust tension for a secure, comfortable fit.</p><p><strong>5. Power on</strong>Press and hold the Core power button to turn on SensOn S1. The device will enter standby mode.</p><p><strong>6. Connect and play</strong>Follow the on-screen steps to connect through Bluetooth. Choose your audio story and begin. During the experience, you can interact with AI characters anytime by voice or text.</p>"
-      }
-    },
-    "how_it_work_control_F7F6LC": {
-      "type": "how-it-work-control",
-      "blocks": {
-        "control_pJ996X": {
-          "type": "control",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
-            "mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
-            "title": "AI Mode",
-            "description": "<p>Select AI Mode in the SensOn App and optionally set minimum and maximum intensity limits. SensOn S1 then responds automatically to interactive AI voice and character interactions.</p>"
-          }
-        },
-        "control_pDDqit": {
-          "type": "control",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
-            "mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
-            "title": "Manual Mode",
-            "description": "<p>Select Manual Mode in the app to adjust each component's intensity in real time, giving you direct control over rhythm, strength, and pacing.</p>"
-          }
-        },
-        "control_4LfLrp": {
-          "type": "control",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
-            "mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
-            "title": "Physical Buttons",
-            "description": "<p>Use the on-device buttons to switch between 5 intensity levels, even without <strong>the</strong> app connection.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "control_pJ996X",
-        "control_pDDqit",
-        "control_4LfLrp"
-      ],
-      "name": "How it works control",
-      "settings": {
-        "subtitle": "Control Modes",
-        "title": "Choose How You Control SensOn S1",
-        "description": "<p>SensOn S1 gives you flexible ways to control the experience, whether you want AI-powered response, direct app control, or simple on-device buttons.</p>",
-        "subtitle_color": "#f287ec",
-        "title_color": "#ffffff",
-        "description_color": "#ffffff",
-        "item_title_color": "#ffffff",
-        "item_description_color": "#ffffff",
-        "accent_color": "#f287ec",
-        "image_mode": "single",
-        "fixed_desktop_image": "shopify://shop_images/Choose_How_You_Control.gif",
-        "fixed_mobile_image": "shopify://shop_images/Choose_How_You_Control.gif",
-        "desktop_layout": "image_left",
-        "desktop_padding_top": 72,
-        "desktop_padding_bottom": 80,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 48
-      }
-    },
-    "how_it_work_app_4LghmF": {
-      "type": "how-it-work-app",
-      "blocks": {
-        "app_feature_j4y7Ci": {
-          "type": "app_feature",
-          "settings": {
-            "video": "shopify://files/videos/02.mp4",
-            "mobile_video": "shopify://files/videos/02.mp4",
-            "title": "Choose Interactive Audio",
-            "description": "<p>Explore interactive audio stories created with women in mind.</p>"
-          }
-        },
-        "app_feature_xf4bjy": {
-          "type": "app_feature",
-          "settings": {
-            "video": "shopify://files/videos/001.mp4",
-            "mobile_video": "shopify://files/videos/001.mp4",
-            "title": "Explore AI Fantasy",
-            "description": "<p>Interact with an AI voice companion or text-based character anytime.</p>"
-          }
-        },
-        "app_feature_JBbnir": {
-          "type": "app_feature",
-          "settings": {
-            "video": "shopify://files/videos/003.mp4",
-            "mobile_video": "shopify://files/videos/003.mp4",
-            "title": "Control Your Device",
-            "description": "<p>Let content, voice interaction, and SensOn device response move together.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "app_feature_j4y7Ci",
-        "app_feature_xf4bjy",
-        "app_feature_JBbnir"
-      ],
-      "name": "How it works app",
-      "settings": {
-        "subtitle": "SensOn App",
-        "title": "What You Can Do in the SensOn App",
-        "description": "<p>The SensOn App is an AI intimacy app where AI fantasy, interactive audio, and device control come together.</p>",
-        "accent_color": "#f287ec",
-        "desktop_padding_top": 72,
-        "desktop_padding_bottom": 80,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 48
-      }
-    },
-    "how_it_work_control_EYzwxq": {
-      "type": "how-it-work-control",
-      "blocks": {
-        "control_am6mT4": {
-          "type": "control",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Design_Around.jpg",
-            "mobile_image": "shopify://shop_images/works1.jpg",
-            "title": "Smart Intimacy Design",
-            "description": "<p>More than a basic smart vibrator, SensOn S1 is built around content-led interaction and synchronized control.<br/><br/></p>"
-          }
-        },
-        "control_mxtmH4": {
-          "type": "control",
-          "settings": {
-            "title": "AI Mode",
-            "description": "<p>Select AI Mode in the SensOn App and set minimum and maximum intensity limits. SensOn S1 then responds automatically to interactive audio, AI voice, and character interaction.</p>"
-          }
-        },
-        "control_JkYpKM": {
-          "type": "control",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Design_Around.jpg",
-            "mobile_image": "shopify://shop_images/works1.jpg",
-            "title": "AI-Powered Interaction",
-            "description": "<p>For users comparing it with an AI vibrator, SensOn S1 adds AI companion response, story, and app-guided pacing.</p>"
-          }
-        },
-        "control_NXhiL8": {
-          "type": "control",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Design_Around.jpg",
-            "mobile_image": "shopify://shop_images/works1.jpg",
-            "title": "Bluetooth, But Deeper",
-            "description": "<p>Unlike many connected sex toys or a basic Bluetooth vibrator, SensOn S1 connects erotic audio stories, app control, and AI interaction.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "control_am6mT4",
-        "control_mxtmH4",
-        "control_JkYpKM",
-        "control_NXhiL8"
-      ],
-      "name": "How it works control",
-      "settings": {
-        "subtitle": "Why It Feels Different",
-        "title": "Designed Around Content, Control, and Response",
-        "description": "<p>Compared with many connected sex toys or a basic Bluetooth vibrator, it is built around content-led interaction, AI companion response, and synchronized control.</p>",
-        "subtitle_color": "#f287ec",
-        "title_color": "#ffffff",
-        "description_color": "#ffffff",
-        "item_title_color": "#ffffff",
-        "item_description_color": "#ffffff",
-        "accent_color": "#f287ec",
-        "image_mode": "multiple",
-        "fixed_desktop_image": "shopify://shop_images/Design_Around.jpg",
-        "fixed_mobile_image": "shopify://shop_images/works1.jpg",
-        "desktop_layout": "text_left",
-        "desktop_padding_top": 72,
-        "desktop_padding_bottom": 80,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 48
-      }
-    },
-    "how_it_work_card_4HVPha": {
-      "type": "how-it-work-card",
-      "blocks": {
-        "card_Qx8YUw": {
-          "type": "card",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Soft_Romantic.jpg",
-            "mobile_image": "shopify://shop_images/cards1.jpg",
-            "title": "Soft & Romantic"
-          }
-        },
-        "card_AybRDj": {
-          "type": "card",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Voice-Led_Fantasy.jpg",
-            "mobile_image": "shopify://shop_images/cards2.jpg",
-            "title": "Voice-Led Fantasy"
-          }
-        },
-        "card_JXJz6A": {
-          "type": "card",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Character_Interaction.jpg",
-            "mobile_image": "shopify://shop_images/cards3.jpg",
-            "title": "Character Interaction"
-          }
-        },
-        "card_HtTK9P": {
-          "type": "card",
-          "settings": {
-            "desktop_image": "shopify://shop_images/Immersive_Audio.jpg",
-            "mobile_image": "shopify://shop_images/cards4.jpg",
-            "title": "Immersive Audio"
-          }
-        }
-      },
-      "block_order": [
-        "card_Qx8YUw",
-        "card_AybRDj",
-        "card_JXJz6A",
-        "card_HtTK9P"
-      ],
-      "name": "How it works cards",
-      "settings": {
-        "subtitle": "Turn On Your Fantasy",
-        "title": "Interactive Stories Created with Women in Mind",
-        "description": "<p>SensOn offers a curated library of interactive audio stories and erotic audio stories covering different moods, fantasies, and desires. Choose a story, connect SensOn S1, and let immersive audio, AI interaction, and synchronized response work together.</p>",
-        "background_color": "#ffffff",
-        "text_color": "#000000",
-        "accent_color": "#f287ec",
-        "desktop_padding_top": 72,
-        "desktop_padding_bottom": 80,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 48
       }
     },
     "how_it_work_policy_NMzHPd": {
@@ -978,10 +752,6 @@
     "main",
     "how_it_work_banner_ErFRkT",
     "how_it_work_swiper_m8wRHg",
-    "how_it_work_control_F7F6LC",
-    "how_it_work_app_4LghmF",
-    "how_it_work_control_EYzwxq",
-    "how_it_work_card_4HVPha",
     "how_it_work_policy_NMzHPd",
     "how_it_work_banner_P6By9c",
     "text_with_fixed_background_4BQcA8",
