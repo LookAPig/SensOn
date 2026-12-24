@@ -85,9 +85,9 @@
         "primary_button_link": "",
         "secondary_button_text": "Browse stories",
         "secondary_button_link": "",
-        "accent_color": "#F287EC",
-        "background_color": "#0D0913",
-        "glow_color": "#2C1944",
+        "accent_color": "#f287ec",
+        "background_color": "#0d0913",
+        "glow_color": "#2c1944",
         "autoplay": true,
         "interval": 3.2,
         "carousel_label": "AI characters",
@@ -153,7 +153,7 @@
         "faq_dCWCj7": {
           "type": "faq",
           "settings": {
-            "question": "What is SensOn App?",
+            "question": "What Is SensOn App?",
             "answer": "<p>SensOn is a private AI companion experience built around interactive fantasy, voice and choice. Browse characters, guide the conversation and return to companions that remember your preferences.</p>"
           }
         },
@@ -167,7 +167,7 @@
         "faq_MxQYyz": {
           "type": "faq",
           "settings": {
-            "question": "Is there a free trial?",
+            "question": "Is There a Free Trial?",
             "answer": "<p>Yes. You can start exploring characters and conversations before choosing a plan that fits how you want to play.</p>"
           }
         },
@@ -202,7 +202,7 @@
         "faq_we4KGp": {
           "type": "faq",
           "settings": {
-            "question": "Is my experience private?",
+            "question": "Is My Experience Private?",
             "answer": "<p>Your sessions are designed to stay private. You stay in control of what you share, save and return to.</p>"
           }
         }
@@ -218,12 +218,12 @@
         "faq_we4KGp"
       ],
       "custom_css": [
-        ".eyebrow{font-size:clamp(14px,1.5vw,18px)!important}",
-        ".section_title{font-size:clamp(24px,3vw,36px)!important}",
-        ".faq_question{font-size:clamp(16px,2vw,20px)!important;font-weight:500!important;line-height:1.4!important}",
-        ".faq_num{font-size:14px!important}",
-        ".faq_answer,.section_description{font-size:clamp(14px,1.6vw,16px)!important;line-height:1.5!important}",
-        ".faq_answer p,.section_description p{font-size:inherit!important;line-height:inherit!important}"
+        ".eyebrow {font-size: clamp(14px, 1.5vw, 18px) !important;}",
+        ".section_title {font-size: clamp(24px, 3vw, 36px) !important;}",
+        ".faq_question {font-size: clamp(16px, 2vw, 20px) !important; font-weight: 500 !important; line-height: 1.4 !important;}",
+        ".faq_num {font-size: 14px !important;}",
+        ".faq_answer,.section_description {font-size: clamp(14px, 1.6vw, 16px) !important; line-height: 1.5 !important;}",
+        ".faq_answer p,.section_description p {font-size: inherit !important; line-height: inherit !important;}"
       ],
       "name": "Web introduction FAQ",
       "settings": {
@@ -233,9 +233,9 @@
         "background_color": "#000000",
         "accent_color": "#f287ec",
         "title_color": "#ffffff",
-        "description_color": "#CACACA",
+        "description_color": "#cacaca",
         "question_color": "#ffffff",
-        "answer_color": "#CACACA",
+        "answer_color": "#cacaca",
         "divider_color": "#333333",
         "padding_desktop": 80,
         "padding_mobile": 40
