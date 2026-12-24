@@ -1,0 +1,495 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-7",
+        "show_title": true,
+        "content_width": "md"
+      }
+    },
+    "how_it_work_banner_ErFRkT": {
+      "type": "how-it-work-banner",
+      "disabled": true,
+      "name": "How it works banner",
+      "settings": {
+        "allow_transparent_header": true,
+        "disable_overlay": false,
+        "desktop_image": "shopify://shop_images/works_8db92d1d-71ee-4bb4-b981-ea7bcd7d2310.jpg",
+        "mobile_image": "shopify://shop_images/works.jpg",
+        "desktop_height": "100svh",
+        "mobile_height": "710px",
+        "tag": "How It Works",
+        "title": "How SensOn S1 Works",
+        "heading_tag": "h1",
+        "description": "<p>An app-connected intimacy device that brings the SensOn App, AI companions, interactive audio, and synchronized response together.</p>",
+        "button_width_desktop": 220,
+        "button_width_mobile": 200,
+        "primary_button_text": "Start in 3 Steps",
+        "primary_button_action": "scroll",
+        "primary_button_link": "",
+        "primary_button_scroll_target": "swiper",
+        "primary_button_scroll_custom": "",
+        "secondary_button_text": "Choose Your Mode",
+        "secondary_button_action": "scroll",
+        "secondary_button_link": "shopify://products/senson-s1-wellness-companion",
+        "secondary_button_scroll_target": "control-1",
+        "secondary_button_scroll_custom": ""
+      }
+    },
+    "ai_characters_banner_ghHTqe": {
+      "type": "ai-characters-banner",
+      "blocks": {
+        "character_fRTqE6": {
+          "type": "character",
+          "settings": {
+            "image": "shopify://shop_images/Cal.webp",
+            "name": "Cal",
+            "character_link": ""
+          }
+        },
+        "character_HJjdqA": {
+          "type": "character",
+          "settings": {
+            "image": "shopify://shop_images/Carmen.webp",
+            "name": "Carmen",
+            "character_link": ""
+          }
+        },
+        "character_AyqVtQ": {
+          "type": "character",
+          "settings": {
+            "image": "shopify://shop_images/Marco.webp",
+            "name": "Marco",
+            "character_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "character_fRTqE6",
+        "character_HJjdqA",
+        "character_AyqVtQ"
+      ],
+      "name": "AI Characters banner",
+      "settings": {
+        "tag": "AI Characters",
+        "tag_html_tag": "p",
+        "title": "Who Would You Like To Meet?",
+        "title_html_tag": "h1",
+        "description": "<p>A familiar face, a winter prince, or a stranger on the last train. Whose story will you step into?</p>",
+        "mobile_description": "",
+        "primary_button_text": "Explore characters",
+        "primary_button_link": "",
+        "secondary_button_text": "Browse stories",
+        "secondary_button_link": "",
+        "accent_color": "#f287ec",
+        "background_color": "#0d0913",
+        "glow_color": "#2c1944",
+        "background_overlay": 25,
+        "autoplay": true,
+        "interval": 3.2,
+        "carousel_label": "AI characters"
+      }
+    },
+    "ai_character_grid_jDL4W9": {
+      "type": "ai-character-grid",
+      "blocks": {
+        "character_L7AxjW": {
+          "type": "character",
+          "settings": {
+            "portrait": "shopify://shop_images/Cal.webp",
+            "name": "Cal",
+            "tags": "帅哥（tag去参考竞品）",
+            "quote": "“Do you remember the first night we met?”",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_JVJi7t": {
+          "type": "character",
+          "settings": {
+            "portrait": "shopify://shop_images/Carmen.webp",
+            "name": "Carmen",
+            "tags": "美女（tag去参考竞品）",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_mqEcqx": {
+          "type": "character",
+          "settings": {
+            "portrait": "shopify://shop_images/Marco.webp",
+            "name": "Marco",
+            "tags": "糙汉（tag去参考竞品）",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_cxWewb": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_Eg3kRB": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_CxWJPk": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_RaWV6W": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        },
+        "character_gdDHNq": {
+          "type": "character",
+          "settings": {
+            "name": "",
+            "tags": "",
+            "quote": "",
+            "audio": "",
+            "chat_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "character_L7AxjW",
+        "character_JVJi7t",
+        "character_mqEcqx",
+        "character_cxWewb",
+        "character_Eg3kRB",
+        "character_CxWJPk",
+        "character_RaWV6W",
+        "character_gdDHNq"
+      ],
+      "name": "Find your character",
+      "settings": {
+        "subtitle": "AI Characters",
+        "description": "",
+        "heading": "Find Your Character",
+        "categories": "Romance, Mysterious, Protective, Playful, Fantasy, Sci-fi",
+        "all_label": "All",
+        "preview_label": "Preview",
+        "pause_label": "Pause",
+        "chat_label": "Chat free",
+        "empty_label": "No characters match this category yet.",
+        "background": "#0d0913",
+        "card_background": "#1b1622",
+        "text_color": "#ffffff",
+        "accent": "#f287ec"
+      }
+    },
+    "ai_story_cards_zy4CrA": {
+      "type": "ai-story-cards",
+      "blocks": {
+        "story_VzeQgD": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/01-Dinner-with-Cal.webp",
+            "genre": "Sci-fi · 3 episodes",
+            "name": "Dinner with Cal",
+            "character": "Cal",
+            "character_avatar": "shopify://shop_images/01-Cal-avatar.webp",
+            "character_link": "",
+            "description": "A photo under your plate proves you met three years before Cal was built.",
+            "audio": ""
+          }
+        },
+        "story_DmWwan": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/02-The-Last-Train.webp",
+            "genre": "Slow burn · Free excerpt",
+            "name": "The Last Train",
+            "character": "Alex",
+            "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
+            "character_link": "",
+            "description": "Your ex takes the seat beside you on the midnight train.",
+            "audio": ""
+          }
+        },
+        "story_jK9Vi6": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/03-Until-September.webp",
+            "genre": "Romance · Free excerpt",
+            "name": "Until September",
+            "character": "Kai",
+            "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
+            "character_link": "",
+            "description": "One sunset left before Kai goes home. You still have his spare key.",
+            "audio": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_VzeQgD",
+        "story_DmWwan",
+        "story_jK9Vi6"
+      ],
+      "name": "AI Story Cards",
+      "settings": {
+        "color_background": "#ffffff",
+        "subtitle": "Interactive Stories",
+        "subtitle_font_size": 24,
+        "subtitle_font_size_mobile": 16,
+        "subtitle_color": "#f287ec",
+        "heading": "Start With A Story",
+        "heading_mobile": "",
+        "heading_font_size": 42,
+        "heading_font_size_mobile": 28,
+        "heading_color": "#000000",
+        "heading_tag": "h2",
+        "description": "<p>Preview a scene and discover the characters behind the story.</p>",
+        "description_font_size": 16,
+        "description_font_size_mobile": 14,
+        "description_color": "#000000",
+        "all_stories_label": "All stories",
+        "all_stories_link": "",
+        "all_stories_background": "#F287EC",
+        "all_stories_text_color": "#ffffff",
+        "play_label": "Play preview",
+        "pause_label": "Pause preview",
+        "show_card_background": true,
+        "card_bg": "#f7e9f8",
+        "role_color": "#000000",
+        "name_color": "#000000",
+        "followers_color": "#000000",
+        "quote_color": "#000000",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60,
+        "mobile_padding_top": 45,
+        "mobile_padding_bottom": 45
+      }
+    },
+    "how_it_work_swiper_m8wRHg": {
+      "type": "how-it-work-swiper",
+      "blocks": {
+        "step_8pdeYT": {
+          "type": "step",
+          "settings": {
+            "desktop_image": "shopify://shop_images/01-discover.webp",
+            "subtitle": "Discover",
+            "title": "Pick a Character",
+            "description": "<p>Explore different personalities, discover their stories, and preview their opening lines to find someone who sparks your curiosity.</p>"
+          }
+        },
+        "step_T4m9w9": {
+          "type": "step",
+          "settings": {
+            "desktop_image": "shopify://shop_images/02-preview.webp",
+            "subtitle": "Preview",
+            "title": "Try a Scene",
+            "description": "<p>Step into a story with a free excerpt and experience its atmosphere, emotion, and possibilities before starting a conversation.</p>"
+          }
+        },
+        "step_H9rGRe": {
+          "type": "step",
+          "settings": {
+            "desktop_image": "shopify://shop_images/03-interact.webp",
+            "subtitle": "Interact",
+            "title": "Say Something",
+            "description": "<p>Choose an opening message and continue in SensOn. Speak or type to shape the conversation and see where the story takes you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_8pdeYT",
+        "step_T4m9w9",
+        "step_H9rGRe"
+      ],
+      "name": "How it works swiper",
+      "settings": {
+        "subtitle": "The SensOn Experience",
+        "title": "How It Works",
+        "description": "<p>From discovering a character to starting your first conversation, explore a world of interactive stories at your own pace.</p>",
+        "accent_color": "#f287ec",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 42,
+        "mobile_padding_bottom": 48,
+        "details_title": "",
+        "details_content": ""
+      }
+    },
+    "web_introduction_faq_pMwYCA": {
+      "type": "web-introduction-faq",
+      "blocks": {
+        "faq_dCWCj7": {
+          "type": "faq",
+          "settings": {
+            "question": "What Is SensOn App?",
+            "answer": "<p>SensOn is a private AI companion experience built around interactive fantasy, voice and choice. Browse characters, guide the conversation and return to companions that remember your preferences.</p>"
+          }
+        },
+        "faq_YgUHyH": {
+          "type": "faq",
+          "settings": {
+            "question": "What Kind of Stories Can I Explore With AI Characters?",
+            "answer": "<p>Discover a range of experiences, from slow-burn romance and everyday encounters to fantasy and mystery. Each character brings their own personality, backstory, and way of connecting with you.</p>"
+          }
+        },
+        "faq_MxQYyz": {
+          "type": "faq",
+          "settings": {
+            "question": "Is There a Free Trial?",
+            "answer": "<p>Yes. You can start exploring characters and conversations before choosing a plan that fits how you want to play.</p>"
+          }
+        },
+        "faq_jxtDFf": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I Choose How the Story Unfolds?",
+            "answer": "<p>Yes. Each story begins with a setting and an opening scenario, but your words, choices, and responses influence how the interaction develops. You can guide the conversation in the direction that feels right for you.</p>"
+          }
+        },
+        "faq_RETcww": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I Chat With AI Characters by Text or Voice?",
+            "answer": "<p>Yes. SensOn supports both text and voice interactions, allowing you to choose how you connect with your AI companions based on your mood and preferences.</p>"
+          }
+        },
+        "faq_WEf3R9": {
+          "type": "faq",
+          "settings": {
+            "question": "Will AI Characters Remember Our Conversations?",
+            "answer": "<p>With SensOn Premium, AI companions can retain important details and preferences across conversations, helping your interactions feel more personal and familiar over time.</p>"
+          }
+        },
+        "faq_8KreNB": {
+          "type": "faq",
+          "settings": {
+            "question": "How Do I Start Chatting With an AI Character?",
+            "answer": "<p>Choose a character that interests you, explore their profile or story, and continue in SensOn. Sign in or create an account to begin your conversation. No device is required.</p>"
+          }
+        },
+        "faq_we4KGp": {
+          "type": "faq",
+          "settings": {
+            "question": "Is My Experience Private?",
+            "answer": "<p>Your sessions are designed to stay private. You stay in control of what you share, save and return to.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_dCWCj7",
+        "faq_YgUHyH",
+        "faq_MxQYyz",
+        "faq_jxtDFf",
+        "faq_RETcww",
+        "faq_WEf3R9",
+        "faq_8KreNB",
+        "faq_we4KGp"
+      ],
+      "custom_css": [
+        ".eyebrow {font-size: clamp(14px, 1.5vw, 18px) !important;}",
+        ".section_title {font-size: clamp(24px, 3vw, 36px) !important;}",
+        ".faq_question {font-size: clamp(16px, 2vw, 20px) !important; font-weight: 500 !important; line-height: 1.4 !important;}",
+        ".faq_num {font-size: 14px !important;}",
+        ".faq_answer,.section_description {font-size: clamp(14px, 1.6vw, 16px) !important; line-height: 1.5 !important;}",
+        ".faq_answer p,.section_description p {font-size: inherit !important; line-height: inherit !important;}"
+      ],
+      "name": "Web introduction FAQ",
+      "settings": {
+        "eyebrow": "Question,Answered",
+        "title": "Before you begin.",
+        "description": "<p>Everything you need to know before stepping into SensOn Web.</p>",
+        "background_color": "#000000",
+        "accent_color": "#f287ec",
+        "title_color": "#ffffff",
+        "description_color": "#cacaca",
+        "question_color": "#ffffff",
+        "answer_color": "#cacaca",
+        "divider_color": "#333333",
+        "padding_desktop": 80,
+        "padding_mobile": 40
+      }
+    },
+    "how_it_work_banner_P6By9c": {
+      "type": "how-it-work-banner",
+      "name": "How it works banner",
+      "settings": {
+        "allow_transparent_header": true,
+        "disable_overlay": true,
+        "desktop_image": "shopify://shop_images/hollyshaw._Close-up_of_a_human_hand_clenching_soft_silk_fabric__cc65b6ea-4342-4575-81cf-b933ce033905.png",
+        "desktop_height": "600px",
+        "mobile_height": "480px",
+        "tag": "Your Next Connection",
+        "title": "Every Story Begins with a Hello.",
+        "heading_tag": "h2",
+        "description": "<p>Meet a character who sparks your curiosity. Step into their world, make your choices, and discover where the conversation takes you.<br/></p>",
+        "button_width_desktop": 280,
+        "button_width_mobile": 240,
+        "primary_button_text": "Start a Conversation",
+        "primary_button_action": "link",
+        "primary_button_link": "https://app.senson.ai",
+        "primary_button_scroll_target": "swiper",
+        "primary_button_scroll_custom": "",
+        "secondary_button_text": "Explore the App",
+        "secondary_button_action": "link",
+        "secondary_button_link": "https://apps.apple.com/us/app/senson/id6755462239",
+        "secondary_button_scroll_target": "control-1",
+        "secondary_button_scroll_custom": ""
+      }
+    },
+    "sticky_bar_npmUjc": {
+      "type": "sticky-bar",
+      "name": "Sticky Bar",
+      "settings": {
+        "product": "senson-s1-wellness-companion",
+        "product_handle": "senson-s1-wellness-companion",
+        "badge_text": "Limited Time Price",
+        "button_text": "Shop Now",
+        "button_url": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "how_it_work_banner_ErFRkT",
+    "ai_characters_banner_ghHTqe",
+    "ai_character_grid_jDL4W9",
+    "ai_story_cards_zy4CrA",
+    "how_it_work_swiper_m8wRHg",
+    "web_introduction_faq_pMwYCA",
+    "how_it_work_banner_P6By9c",
+    "sticky_bar_npmUjc"
+  ]
+}

@@ -1,0 +1,192 @@
+{%- liquid
+  assign title_tag = section.settings.title_html_tag
+  assign tag_tag = section.settings.tag_html_tag
+  assign bg_desktop = section.settings.desktop_background | default: section.settings.mobile_background
+  assign bg_mobile = section.settings.mobile_background | default: bg_desktop
+-%}
+<ai-character-banner id="AICharacters-{{ section.id }}" class="ac-banner" style="--ac-accent:{{ section.settings.accent_color }};--ac-bg:{{ section.settings.background_color }};--ac-glow:{{ section.settings.glow_color }}" data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval }}">
+  {% if bg_desktop != blank %}
+    <div class="ac-banner__background" aria-hidden="true" style="--ac-overlay:{{ section.settings.background_overlay | divided_by: 100.0 }}">
+      <picture>
+        <source media="(max-width: 749px)" srcset="{{ bg_mobile | image_url: width: 480 }} 480w, {{ bg_mobile | image_url: width: 800 }} 800w, {{ bg_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+        {{ bg_desktop | image_url: width: 2400 | image_tag: widths: '750,1200,1600,2000,2400', sizes: '100vw', loading: 'eager', alt: '' }}
+      </picture>
+    </div>
+  {% endif %}
+  <div class="container ac-banner__inner">
+    <div class="ac-banner__copy">
+      {% if section.settings.tag != blank %}<{{ tag_tag }} class="ac-banner__tag">{{ section.settings.tag | escape }}</{{ tag_tag }}>{% endif %}
+      {% if section.settings.title != blank %}<{{ title_tag }} class="ac-banner__title">{{ section.settings.title | escape | newline_to_br }}</{{ title_tag }}>{% endif %}
+      {% if section.settings.description != blank %}<div class="ac-banner__description{% if section.settings.mobile_description != blank %} ac-banner__desktop-description{% endif %}">{{ section.settings.description }}</div>{% endif %}
+      {% if section.settings.mobile_description != blank %}<div class="ac-banner__description ac-banner__mobile-description">{{ section.settings.mobile_description }}</div>{% endif %}
+    </div>
+    {% if section.blocks.size > 0 %}
+    <div class="ac-banner__visual" data-story-carousel role="region" aria-label="{{ section.settings.carousel_label | escape }}">
+      <div class="ac-banner__stage">
+        {% for block in section.blocks %}
+          {%- liquid
+            assign initial_role = 'hidden'
+            if section.blocks.size == 1 or forloop.index0 == 1
+              assign initial_role = '0'
+            elsif forloop.index0 == 0
+              assign initial_role = '-1'
+            elsif forloop.index0 == 2
+              assign initial_role = '1'
+            endif
+          -%}
+          <article class="story-character" data-story-role="{{ initial_role }}" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 900 | image_tag: widths: '240,360,480,720,900', sizes: '(max-width: 749px) 55vw, 30vw', loading: 'lazy', class: 'ac-banner__portrait', alt: block.settings.name }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'ac-banner__placeholder' }}
+            {% endif %}
+            <div class="ac-banner__name">{{ block.settings.name | escape }}</div>
+            {% if block.settings.character_link != blank %}
+              <a class="ac-banner__card-link" href="{{ block.settings.character_link | escape }}" aria-label="{{ block.settings.name | escape }}"></a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+      <div class="ac-banner__actions">
+        {% if section.settings.primary_button_text != blank %}
+          <a class="ac-banner__button ac-banner__primary" href="{{ section.settings.primary_button_link | default: '#explore' | escape }}">
+            {{ section.settings.primary_button_text | escape }}
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_button_text != blank %}
+          {% if section.settings.secondary_button_link != blank %}<a class="ac-banner__button ac-banner__secondary" href="{{ section.settings.secondary_button_link }}">{% else %}<span class="ac-banner__button ac-banner__secondary" aria-disabled="true">{% endif %}
+            {{ section.settings.secondary_button_text | escape }}
+          {% if section.settings.secondary_button_link != blank %}</a>{% else %}</span>{% endif %}
+        {% endif %}
+      </div>
+  </div>
+</ai-character-banner>
+{% style %}
+  #AICharacters-{{ section.id }} { display:block; position:relative; isolation:isolate; color:#fff; background:radial-gradient(ellipse at 74% 43%,var(--ac-glow) 0%,transparent 72%),var(--ac-bg); overflow:hidden; min-height:100vh; min-height:100svh; }
+  #AICharacters-{{ section.id }} .ac-banner__background { position:absolute; inset:0; z-index:0; pointer-events:none; }
+  #AICharacters-{{ section.id }} .ac-banner__background picture, #AICharacters-{{ section.id }} .ac-banner__background img { display:block; width:100%; height:100%; object-fit:cover; }
+  #AICharacters-{{ section.id }} .ac-banner__background::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,var(--ac-overlay)); }
+  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); grid-template-areas:"copy visual" "actions actions"; grid-template-rows:minmax(min-content,1fr) auto; column-gap:clamp(24px,4vw,70px); row-gap:24px; align-items:center; align-content:stretch; min-height:100vh; min-height:100svh; padding-block:12vh 10vh; padding-block:12svh 10svh; box-sizing:border-box; }
+  #AICharacters-{{ section.id }} .ac-banner__copy { grid-area:copy; min-width:0; align-self:start; }
+  #AICharacters-{{ section.id }} .ac-banner__tag { margin:0 0 14px; font-size:24px; line-height:1.2; color:var(--ac-accent); font-weight:600; }
+  #AICharacters-{{ section.id }} .ac-banner__title { margin:0; font-size:clamp(36px,3.8vw,54px); font-weight:500; line-height:1.12; letter-spacing:-.025em; color:#fff; overflow-wrap:break-word; }
+  #AICharacters-{{ section.id }} .ac-banner__description { font-size:16px; line-height:1.45; color:rgba(255,255,255,.76); max-width:520px; margin-top:16px; }
+  #AICharacters-{{ section.id }} .ac-banner__description p { margin:0; }
+  #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:none; }
+  #AICharacters-{{ section.id }} .ac-banner__actions { grid-area:actions; display:flex; align-items:center; justify-content:center; justify-self:center; flex-wrap:wrap; gap:24px; width:100%; }
+  #AICharacters-{{ section.id }} .ac-banner__button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:220px; max-width:100%; padding:12px 28px; border:1px solid transparent; border-radius:999px; font-size:18px; font-weight:500; line-height:1.2; text-decoration:none; text-align:center; transition:opacity .2s; }
+  #AICharacters-{{ section.id }} a.ac-banner__button:hover { opacity:.85; }
+  #AICharacters-{{ section.id }} .ac-banner__primary { background:var(--ac-accent); color:#170b17; }
+  #AICharacters-{{ section.id }} .ac-banner__secondary { color:#fff; border-color:rgba(255,255,255,.85); }
+  #AICharacters-{{ section.id }} .ac-banner__visual { grid-area:visual; min-width:0; align-self:center; }
+  #AICharacters-{{ section.id }} .ac-banner__stage { position:relative; width:100%; aspect-ratio:1.62; }
+  #AICharacters-{{ section.id }} .story-character { position:absolute; left:50%; top:50%; width:39%; height:91%; margin:0; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); background:#272033; transform:translate(-50%,-50%) scale(.8); opacity:0; visibility:hidden; transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .4s,visibility .4s; }
+  #AICharacters-{{ section.id }} .story-character[data-story-role="0"] { z-index:3; opacity:1; visibility:visible; transform:translate(-50%,-50%) scale(1); }
+  #AICharacters-{{ section.id }} .story-character[data-story-role="-1"] { z-index:2; opacity:.9; visibility:visible; transform:translate(-120%,-46%) rotate(-8deg) scale(.86); }
+  #AICharacters-{{ section.id }} .story-character[data-story-role="1"] { z-index:1; opacity:.9; visibility:visible; transform:translate(20%,-46%) rotate(8deg) scale(.86); }
+  #AICharacters-{{ section.id }} .ac-banner__portrait, #AICharacters-{{ section.id }} .ac-banner__placeholder { width:100%; height:100%; display:block; object-fit:cover; }
+  #AICharacters-{{ section.id }} .ac-banner__placeholder { background:linear-gradient(145deg,#48304e,#171522); fill:rgba(255,255,255,.12); }
+  #AICharacters-{{ section.id }} .story-character::after { content:''; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.76)); pointer-events:none; }
+  #AICharacters-{{ section.id }} .ac-banner__name { position:absolute; z-index:1; bottom:7%; left:8px; right:8px; color:white; text-align:center; font-size:clamp(20px,2.1vw,34px); font-weight:600; line-height:1.2; overflow-wrap:anywhere; }
+  #AICharacters-{{ section.id }} .ac-banner__card-link { position:absolute; inset:0; z-index:2; display:block; cursor:pointer; text-decoration:none; border-radius:inherit; }
+  #AICharacters-{{ section.id }} .ac-banner__card-link:focus-visible { outline:2px solid var(--ac-accent); outline-offset:-4px; }
+  #AICharacters-{{ section.id }} .story-character:has(.ac-banner__card-link:hover) { border-color:var(--ac-accent); }
+  #AICharacters-{{ section.id }} a:focus-visible, #AICharacters-{{ section.id }} button:focus-visible { outline:2px solid var(--ac-accent); outline-offset:4px; }
+  @media(max-width:749px) {
+    #AICharacters-{{ section.id }} .ac-banner__inner { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "visual" "actions"; grid-template-rows:auto minmax(min-content,1fr) auto; padding-block:10vh 8vh; padding-block:10svh 8svh; gap:18px; }
+    #AICharacters-{{ section.id }} .ac-banner__tag { font-size:14px; margin-bottom:12px; }
+    #AICharacters-{{ section.id }} .ac-banner__title { font-size:clamp(28px,8vw,38px); margin-bottom:0; }
+    #AICharacters-{{ section.id }} .ac-banner__description { font-size:14px; line-height:1.35; margin-top:14px; }
+    #AICharacters-{{ section.id }} .ac-banner__desktop-description { display:none; }
+    #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:block; }
+    #AICharacters-{{ section.id }} .ac-banner__actions { flex-direction:column; gap:15px; width:min(100%,240px); }
+    #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; padding:10px 20px; width:100%; font-size:14px; }
+    #AICharacters-{{ section.id }} .ac-banner__stage { aspect-ratio:1.35; }
+    #AICharacters-{{ section.id }} .story-character { border-radius:10px; width:42%; }
+    #AICharacters-{{ section.id }} .ac-banner__name { font-size:20px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #AICharacters-{{ section.id }} .story-character, #AICharacters-{{ section.id }} .ac-banner__button { transition:none; }
+  }
+{% endstyle %}
+<script>
+  if (!customElements.get('ai-character-banner')) {
+    customElements.define('ai-character-banner', class extends HTMLElement {
+      connectedCallback() {
+        requestAnimationFrame(() => { if (this.isConnected) this.initialize(); });
+      }
+      initialize() {
+        if (this.cleanup) return;
+        const rail = this.querySelector('[data-story-carousel]');
+        if (!rail) return;
+        const cards = [...rail.querySelectorAll('.story-character')];
+        if (!cards.length) return;
+        let current = cards.length > 1 ? 1 : 0, visible = false, hover = false, focus = false, paused = this.dataset.autoplay !== 'true';
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const controller = new AbortController();
+        const options = { signal: controller.signal };
+        const update = (index) => {
+          current = (index + cards.length) % cards.length;
+          cards.forEach((card, i) => {
+            const delta = (i - current + cards.length) % cards.length;
+            const role = delta === 0 ? '0' : delta === 1 ? '1' : delta === cards.length - 1 ? '-1' : 'hidden';
+            card.dataset.storyRole = role;
+            card.setAttribute('aria-hidden', role === 'hidden' ? 'true' : 'false');
+            card.inert = role === 'hidden';
+          });
+        };
+        update(current);
+        rail.addEventListener('pointerenter', () => { hover = true; }, options);
+        rail.addEventListener('pointerleave', () => { hover = false; }, options);
+        rail.addEventListener('focusin', () => { focus = true; }, options);
+        rail.addEventListener('focusout', e => { if (!rail.contains(e.relatedTarget)) focus = false; }, options);
+        let observer;
+        if ('IntersectionObserver' in window) {
+          observer = new IntersectionObserver(entries => { visible = entries.some(e => e.isIntersecting); }, { threshold: .15 });
+          observer.observe(rail);
+        } else visible = true;
+        const timer = setInterval(() => {
+          if (cards.length > 1 && visible && !hover && !focus && !paused && !document.hidden && !reduced.matches) update(current + 1);
+        }, Number(this.dataset.interval) * 1000 || 3200);
+        this.addEventListener('shopify:block:select', e => {
+          const index = cards.findIndex(c => c === e.target || c.contains(e.target));
+          if (index >= 0) { paused = true; update(index); }
+        }, options);
+        this.cleanup = () => { clearInterval(timer); observer?.disconnect(); controller.abort(); };
+      }
+      disconnectedCallback() { this.cleanup?.(); this.cleanup = null; }
+    });
+  }
+</script>
+{% schema %}
+{
+  "name":"AI Characters banner",
+  "tag":"section",
+  "settings":[
+    {"type":"text","id":"tag","label":"Subtitle","default":"AI Characters"},
+    {"type":"select","id":"tag_html_tag","label":"Subtitle HTML tag","options":[{"value":"p","label":"Paragraph"},{"value":"h2","label":"H2"},{"value":"h3","label":"H3"}],"default":"p"},
+    {"type":"textarea","id":"title","label":"Title","default":"Who would you like to meet?"},
+    {"type":"select","id":"title_html_tag","label":"Title HTML tag","options":[{"value":"h1","label":"H1"},{"value":"h2","label":"H2"},{"value":"h3","label":"H3"}],"default":"h1"},
+    {"type":"richtext","id":"description","label":"Description","default":"<p>A familiar face, a winter prince, or a stranger on the last train. Whose story will you step into?</p>"},
+    {"type":"richtext","id":"mobile_description","label":"Mobile description (optional)"},
+    {"type":"text","id":"primary_button_text","label":"Primary CTA","default":"Explore characters"},
+    {"type":"url","id":"primary_button_link","label":"Primary CTA link"},
+    {"type":"text","id":"secondary_button_text","label":"Secondary CTA","default":"Browse stories"},
+    {"type":"url","id":"secondary_button_link","label":"Secondary CTA link"},
+    {"type":"color","id":"accent_color","label":"Accent color","default":"#F287EC"},
+    {"type":"color","id":"background_color","label":"Background color","default":"#0D0913"},
+    {"type":"color","id":"glow_color","label":"Gradient glow","default":"#2C1944"},
+    {"type":"image_picker","id":"desktop_background","label":"Desktop background"},
+    {"type":"image_picker","id":"mobile_background","label":"Mobile background (optional)"},
+    {"type":"range","id":"background_overlay","label":"Background overlay","min":0,"max":90,"step":5,"unit":"%","default":25},
+    {"type":"checkbox","id":"autoplay","label":"Autoplay","default":true},
+    {"type":"range","id":"interval","label":"Autoplay interval","min":2,"max":8,"step":0.2,"unit":"s","default":3.2},
+    {"type":"text","id":"carousel_label","label":"Carousel accessible label","default":"AI characters"}
+  ],
+  "max_blocks":3,
+  "blocks":[{"type":"character","name":"Character","settings":[{"type":"image_picker","id":"image","label":"Portrait"},{"type":"text","id":"name","label":"Character name","default":"Character"},{"type":"url","id":"character_link","label":"Character link"}]}],
+  "presets":[{"name":"AI Characters banner","blocks":[{"type":"character","settings":{"name":"Carmen"}},{"type":"character","settings":{"name":"Cal"}},{"type":"character","settings":{"name":"Florian"}}]}]
+}
+{% endschema %}
