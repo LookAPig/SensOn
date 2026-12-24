@@ -19,18 +19,6 @@
       {% if section.settings.title != blank %}<{{ title_tag }} class="ac-banner__title">{{ section.settings.title | escape | newline_to_br }}</{{ title_tag }}>{% endif %}
       {% if section.settings.description != blank %}<div class="ac-banner__description{% if section.settings.mobile_description != blank %} ac-banner__desktop-description{% endif %}">{{ section.settings.description }}</div>{% endif %}
       {% if section.settings.mobile_description != blank %}<div class="ac-banner__description ac-banner__mobile-description">{{ section.settings.mobile_description }}</div>{% endif %}
-      <div class="ac-banner__actions">
-        {% if section.settings.primary_button_text != blank %}
-          <a class="ac-banner__button ac-banner__primary" href="{{ section.settings.primary_button_link | default: '#explore' | escape }}">
-            {{ section.settings.primary_button_text | escape }}
-          </a>
-        {% endif %}
-        {% if section.settings.secondary_button_text != blank %}
-          {% if section.settings.secondary_button_link != blank %}<a class="ac-banner__button ac-banner__secondary" href="{{ section.settings.secondary_button_link }}">{% else %}<span class="ac-banner__button ac-banner__secondary" aria-disabled="true">{% endif %}
-            {{ section.settings.secondary_button_text | escape }}
-          {% if section.settings.secondary_button_link != blank %}</a>{% else %}</span>{% endif %}
-        {% endif %}
-      </div>
     </div>
     {% if section.blocks.size > 0 %}
     <div class="ac-banner__visual" data-story-carousel role="region" aria-label="{{ section.settings.carousel_label | escape }}">
@@ -61,26 +49,38 @@
       </div>
     </div>
     {% endif %}
+      <div class="ac-banner__actions">
+        {% if section.settings.primary_button_text != blank %}
+          <a class="ac-banner__button ac-banner__primary" href="{{ section.settings.primary_button_link | default: '#explore' | escape }}">
+            {{ section.settings.primary_button_text | escape }}
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_button_text != blank %}
+          {% if section.settings.secondary_button_link != blank %}<a class="ac-banner__button ac-banner__secondary" href="{{ section.settings.secondary_button_link }}">{% else %}<span class="ac-banner__button ac-banner__secondary" aria-disabled="true">{% endif %}
+            {{ section.settings.secondary_button_text | escape }}
+          {% if section.settings.secondary_button_link != blank %}</a>{% else %}</span>{% endif %}
+        {% endif %}
+      </div>
   </div>
 </ai-character-banner>
 {% style %}
-  #AICharacters-{{ section.id }} { display:block; position:relative; isolation:isolate; color:#fff; background:radial-gradient(ellipse at 74% 43%,var(--ac-glow) 0%,transparent 72%),var(--ac-bg); overflow:hidden; }
+  #AICharacters-{{ section.id }} { display:block; position:relative; isolation:isolate; color:#fff; background:radial-gradient(ellipse at 74% 43%,var(--ac-glow) 0%,transparent 72%),var(--ac-bg); overflow:hidden; min-height:100vh; min-height:100svh; }
   #AICharacters-{{ section.id }} .ac-banner__background { position:absolute; inset:0; z-index:0; pointer-events:none; }
   #AICharacters-{{ section.id }} .ac-banner__background picture, #AICharacters-{{ section.id }} .ac-banner__background img { display:block; width:100%; height:100%; object-fit:cover; }
   #AICharacters-{{ section.id }} .ac-banner__background::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,var(--ac-overlay)); }
-  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); gap:clamp(24px,4vw,70px); align-items:center; padding-block:clamp(48px,6vw,88px); }
-  #AICharacters-{{ section.id }} .ac-banner__copy { min-width:0; }
+  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); grid-template-areas:"copy visual" "actions actions"; grid-template-rows:minmax(min-content,1fr) auto; column-gap:clamp(24px,4vw,70px); row-gap:24px; align-items:center; align-content:stretch; min-height:100vh; min-height:100svh; padding-block:12vh 10vh; padding-block:12svh 10svh; box-sizing:border-box; }
+  #AICharacters-{{ section.id }} .ac-banner__copy { grid-area:copy; min-width:0; align-self:start; }
   #AICharacters-{{ section.id }} .ac-banner__tag { margin:0 0 14px; font-size:24px; line-height:1.2; color:var(--ac-accent); font-weight:600; }
-  #AICharacters-{{ section.id }} .ac-banner__title { margin:0 0 20px; font-size:clamp(36px,3.8vw,54px); font-weight:500; line-height:1.12; letter-spacing:-.025em; color:#fff; overflow-wrap:break-word; }
-  #AICharacters-{{ section.id }} .ac-banner__description { font-size:16px; line-height:1.5; color:rgba(255,255,255,.76); max-width:520px; }
+  #AICharacters-{{ section.id }} .ac-banner__title { margin:0; font-size:clamp(36px,3.8vw,54px); font-weight:500; line-height:1.12; letter-spacing:-.025em; color:#fff; overflow-wrap:break-word; }
+  #AICharacters-{{ section.id }} .ac-banner__description { font-size:16px; line-height:1.45; color:rgba(255,255,255,.76); max-width:520px; margin-top:16px; }
   #AICharacters-{{ section.id }} .ac-banner__description p { margin:0; }
   #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:none; }
-  #AICharacters-{{ section.id }} .ac-banner__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-  #AICharacters-{{ section.id }} .ac-banner__button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 28px; border:1px solid transparent; border-radius:999px; font-size:18px; font-weight:500; line-height:1.2; text-decoration:none; text-align:center; transition:opacity .2s; }
+  #AICharacters-{{ section.id }} .ac-banner__actions { grid-area:actions; display:flex; align-items:center; justify-content:center; justify-self:center; flex-wrap:wrap; gap:24px; width:100%; }
+  #AICharacters-{{ section.id }} .ac-banner__button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:220px; max-width:100%; padding:12px 28px; border:1px solid transparent; border-radius:999px; font-size:18px; font-weight:500; line-height:1.2; text-decoration:none; text-align:center; transition:opacity .2s; }
   #AICharacters-{{ section.id }} a.ac-banner__button:hover { opacity:.85; }
   #AICharacters-{{ section.id }} .ac-banner__primary { background:var(--ac-accent); color:#170b17; }
   #AICharacters-{{ section.id }} .ac-banner__secondary { color:#fff; border-color:rgba(255,255,255,.85); }
-  #AICharacters-{{ section.id }} .ac-banner__visual { min-width:0; }
+  #AICharacters-{{ section.id }} .ac-banner__visual { grid-area:visual; min-width:0; align-self:center; }
   #AICharacters-{{ section.id }} .ac-banner__stage { position:relative; width:100%; aspect-ratio:1.62; }
   #AICharacters-{{ section.id }} .story-character { position:absolute; left:50%; top:50%; width:39%; height:91%; margin:0; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); background:#272033; transform:translate(-50%,-50%) scale(.8); opacity:0; visibility:hidden; transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .4s,visibility .4s; }
   #AICharacters-{{ section.id }} .story-character[data-story-role="0"] { z-index:3; opacity:1; visibility:visible; transform:translate(-50%,-50%) scale(1); }
@@ -95,14 +95,14 @@
   #AICharacters-{{ section.id }} .story-character:has(.ac-banner__card-link:hover) { border-color:var(--ac-accent); }
   #AICharacters-{{ section.id }} a:focus-visible, #AICharacters-{{ section.id }} button:focus-visible { outline:2px solid var(--ac-accent); outline-offset:4px; }
   @media(max-width:749px) {
-    #AICharacters-{{ section.id }} .ac-banner__inner { grid-template-columns:1fr; padding-block:40px 26px; gap:22px; }
-    #AICharacters-{{ section.id }} .ac-banner__tag { font-size:14px; margin-bottom:10px; }
-    #AICharacters-{{ section.id }} .ac-banner__title { font-size:clamp(28px,8vw,38px); margin-bottom:14px; }
-    #AICharacters-{{ section.id }} .ac-banner__description { font-size:14px; }
+    #AICharacters-{{ section.id }} .ac-banner__inner { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "visual" "actions"; grid-template-rows:auto minmax(min-content,1fr) auto; padding-block:10vh 8vh; padding-block:10svh 8svh; gap:18px; }
+    #AICharacters-{{ section.id }} .ac-banner__tag { font-size:14px; margin-bottom:12px; }
+    #AICharacters-{{ section.id }} .ac-banner__title { font-size:clamp(28px,8vw,38px); margin-bottom:0; }
+    #AICharacters-{{ section.id }} .ac-banner__description { font-size:14px; line-height:1.35; margin-top:14px; }
     #AICharacters-{{ section.id }} .ac-banner__desktop-description { display:none; }
     #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:block; }
-    #AICharacters-{{ section.id }} .ac-banner__actions { gap:10px; margin-top:21px; }
-    #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; padding:10px 16px; font-size:14px; }
+    #AICharacters-{{ section.id }} .ac-banner__actions { flex-direction:column; gap:15px; width:min(100%,240px); }
+    #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; padding:10px 20px; width:100%; font-size:14px; }
     #AICharacters-{{ section.id }} .ac-banner__stage { aspect-ratio:1.35; }
     #AICharacters-{{ section.id }} .story-character { border-radius:10px; width:42%; }
     #AICharacters-{{ section.id }} .ac-banner__name { font-size:20px; }
