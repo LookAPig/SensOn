@@ -376,6 +376,13 @@
       width: calc(100vw - 32px);
     }
   }
+  {% if template.suffix == 'ai-characters' %}
+    @media(max-width:749px) {
+      #shopify-section-{{ section.id }} .how_it_work_swiper .eyebrow {font-size:16px;margin-bottom:10px;}
+      #shopify-section-{{ section.id }} .how_it_work_swiper .section_title {font-size:24px;line-height:1.15;}
+      #shopify-section-{{ section.id }} .how_it_work_swiper .section_description {font-size:14px;line-height:1.4;margin-top:14px;}
+    }
+  {% endif %}
 </style>
 
 <section class="how_it_work_swiper" id="how-it-work-swiper-{{ section.id }}">
