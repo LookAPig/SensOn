@@ -286,7 +286,7 @@
         "all_stories_text_color": "#ffffff",
         "play_label": "Play preview",
         "pause_label": "Pause preview",
-        "show_card_background": false,
+        "show_card_background": true,
         "card_bg": "#f7e9f8",
         "role_color": "#000000",
         "name_color": "#000000",

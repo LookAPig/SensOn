@@ -88,8 +88,8 @@
   #CharacterGrid-{{ section.id }} .acg__description {margin:16px 0 0;font-size:16px;line-height:1.4;color:inherit;}
   #CharacterGrid-{{ section.id }} .acg__description p {margin:0;}
   #CharacterGrid-{{ section.id }} .acg__filters {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
-  #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap;padding:8px 16px;min-height:40px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
-  #CharacterGrid-{{ section.id }} .acg__filter[aria-pressed="true"] {color:#170b17;background:var(--acg-accent);border-color:var(--acg-accent);}
+  #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;padding:4px 12px;min-height:28px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__filter[aria-pressed="true"] {color:#170b17;background:#F7E9F8;border-color:var(--acg-accent);}
   #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;}
   #CharacterGrid-{{ section.id }} .acg__card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;background:var(--acg-card);}
   #CharacterGrid-{{ section.id }} .acg__card[hidden],#CharacterGrid-{{ section.id }} .acg__empty[hidden] {display:none;}
@@ -111,9 +111,9 @@
   #CharacterGrid-{{ section.id }} .acg__pagination {display:flex;justify-content:center;align-items:center;gap:8px;margin-top:24px;}
   #CharacterGrid-{{ section.id }} .acg__pagination[hidden] {display:none;}
   #CharacterGrid-{{ section.id }} .acg__page-numbers {display:flex;gap:8px;align-items:center;}
-  #CharacterGrid-{{ section.id }} .acg__page-button {display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.65);color:inherit;background:transparent;font:inherit;font-size:14px;line-height:1;cursor:pointer;}
-  #CharacterGrid-{{ section.id }} .acg__page-arrow {font-size:22px;}
-  #CharacterGrid-{{ section.id }} .acg__page-button[aria-current="page"] {background:var(--acg-accent);border-color:var(--acg-accent);color:#170b17;}
+  #CharacterGrid-{{ section.id }} .acg__page-button {display:grid;place-items:center;min-width:28px;height:32px;padding:4px 6px;border:0;border-radius:0;color:inherit;background:transparent;font:inherit;font-size:14px;line-height:1;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__page-arrow {font-size:19px;}
+  #CharacterGrid-{{ section.id }} .acg__page-button[aria-current="page"] {color:var(--acg-accent);font-weight:600;text-decoration:underline;text-underline-offset:5px;}
   #CharacterGrid-{{ section.id }} .acg__page-button:disabled {opacity:.35;cursor:default;}
   #CharacterGrid-{{ section.id }} button:focus-visible,#CharacterGrid-{{ section.id }} a:focus-visible {outline:2px solid var(--acg-accent);outline-offset:3px;}
   @media(max-width:999px) {#CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
@@ -129,7 +129,7 @@
       scrollbar-width:none;margin-bottom:16px;padding:5px 5px;
     }
     #CharacterGrid-{{ section.id }} .acg__filters::-webkit-scrollbar {display:none;}
-    #CharacterGrid-{{ section.id }} .acg__filter {flex:0 0 auto;padding:8px 12px;}
+    #CharacterGrid-{{ section.id }} .acg__filter {flex:0 0 auto;padding:4px 10px;min-height:26px;font-size:12px;}
     #CharacterGrid-{{ section.id }} .acg__filter:first-child {margin-inline-start:auto;}
     #CharacterGrid-{{ section.id }} .acg__filter:last-child {margin-inline-end:auto;}
     #CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
@@ -148,7 +148,7 @@
       #CharacterGrid-{{ section.id }} .acg__description {font-size:16px;line-height:1.27;margin-top:17px;}
       #CharacterGrid-{{ section.id }} .acg__pagination {gap:6px;}
       #CharacterGrid-{{ section.id }} .acg__page-numbers {gap:6px;}
-      #CharacterGrid-{{ section.id }} .acg__page-button {min-width:36px;height:36px;padding:0 8px;}
+      #CharacterGrid-{{ section.id }} .acg__page-button {min-width:26px;height:30px;padding:3px 5px;}
     }
   {% endif %}
 {% endstyle %}
