@@ -86,9 +86,9 @@
       ],
       "name": "How it works swiper",
       "settings": {
-        "subtitle": "Start Simple",
-        "title": "The SensOn S1 Experience in 3 Simple Steps",
-        "description": "<p>A clearer flow helps you understand the full experience quickly, while detailed setup guidance remains available when you need it.</p>",
+        "subtitle": "The SensOn Experience",
+        "title": "How It Works",
+        "description": "<p>From discovering a character to starting your first conversation, explore a world of interactive stories at your own pace.</p>",
         "accent_color": "#f287ec",
         "desktop_padding_top": 72,
         "desktop_padding_bottom": 80,
@@ -96,51 +96,6 @@
         "mobile_padding_bottom": 48,
         "details_title": "",
         "details_content": ""
-      }
-    },
-    "how_it_work_policy_NMzHPd": {
-      "type": "how-it-work-policy",
-      "blocks": {
-        "policy_FkTRaY": {
-          "type": "policy",
-          "settings": {
-            "icon": "privacy",
-            "title": "Private by design",
-            "description": "<p>Built for private self-care moments with simple app and button control.</p>"
-          }
-        },
-        "policy_hqBGxU": {
-          "type": "policy",
-          "settings": {
-            "icon": "comfort",
-            "title": "Comfort-focused setup",
-            "description": "<p>Magnetic components and adjustable fit help SensOn S1 feel easier to prepare and use.</p>"
-          }
-        },
-        "policy_iNyD66": {
-          "type": "policy",
-          "settings": {
-            "icon": "support",
-            "title": "Support when needed",
-            "description": "<p>Use the FAQ for details about privacy, safety, cleaning, connectivity, and support.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "policy_FkTRaY",
-        "policy_hqBGxU",
-        "policy_iNyD66"
-      ],
-      "name": "How it works policy",
-      "settings": {
-        "background_color": "#000000",
-        "text_color": "#ffffff",
-        "description_color": "#b3b3b3",
-        "accent_color": "#f287ec",
-        "desktop_padding_top": 72,
-        "desktop_padding_bottom": 80,
-        "mobile_padding_top": 42,
-        "mobile_padding_bottom": 48
       }
     },
     "how_it_work_banner_P6By9c": {
@@ -752,7 +707,6 @@
     "main",
     "how_it_work_banner_ErFRkT",
     "how_it_work_swiper_m8wRHg",
-    "how_it_work_policy_NMzHPd",
     "how_it_work_banner_P6By9c",
     "text_with_fixed_background_4BQcA8",
     "1769342421c8d5c13c",
