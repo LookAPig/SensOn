@@ -159,11 +159,46 @@
             "answer": "<p>SensOn is a private AI companion experience built around interactive fantasy, voice and choice. Browse characters, guide the conversation and return to companions that remember your preferences.</p>"
           }
         },
+        "faq_YgUHyH": {
+          "type": "faq",
+          "settings": {
+            "question": "What Kind of Stories Can I Explore With AI Characters?",
+            "answer": "<p>Discover a range of experiences, from slow-burn romance and everyday encounters to fantasy and mystery. Each character brings their own personality, backstory, and way of connecting with you.</p>"
+          }
+        },
         "faq_MxQYyz": {
           "type": "faq",
           "settings": {
             "question": "Is there a free trial?",
             "answer": "<p>Yes. You can start exploring characters and conversations before choosing a plan that fits how you want to play.</p>"
+          }
+        },
+        "faq_jxtDFf": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I Choose How the Story Unfolds?",
+            "answer": "<p>Yes. Each story begins with a setting and an opening scenario, but your words, choices, and responses influence how the interaction develops. You can guide the conversation in the direction that feels right for you.</p>"
+          }
+        },
+        "faq_RETcww": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I Chat With AI Characters by Text or Voice?",
+            "answer": "<p>Yes. SensOn supports both text and voice interactions, allowing you to choose how you connect with your AI companions based on your mood and preferences.</p>"
+          }
+        },
+        "faq_WEf3R9": {
+          "type": "faq",
+          "settings": {
+            "question": "Will AI Characters Remember Our Conversations?",
+            "answer": "<p>With SensOn Premium, AI companions can retain important details and preferences across conversations, helping your interactions feel more personal and familiar over time.</p>"
+          }
+        },
+        "faq_8KreNB": {
+          "type": "faq",
+          "settings": {
+            "question": "How Do I Start Chatting With an AI Character?",
+            "answer": "<p>Choose a character that interests you, explore their profile or story, and continue in SensOn. Sign in or create an account to begin your conversation. No device is required.</p>"
           }
         },
         "faq_we4KGp": {
@@ -176,7 +211,12 @@
       },
       "block_order": [
         "faq_dCWCj7",
+        "faq_YgUHyH",
         "faq_MxQYyz",
+        "faq_jxtDFf",
+        "faq_RETcww",
+        "faq_WEf3R9",
+        "faq_8KreNB",
         "faq_we4KGp"
       ],
       "name": "Web introduction FAQ",
@@ -187,9 +227,9 @@
         "background_color": "#000000",
         "accent_color": "#f287ec",
         "title_color": "#ffffff",
-        "description_color": "#b8a4cc",
+        "description_color": "#CACACA",
         "question_color": "#ffffff",
-        "answer_color": "#b8a4cc",
+        "answer_color": "#CACACA",
         "divider_color": "#333333",
         "padding_desktop": 80,
         "padding_mobile": 40
