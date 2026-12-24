@@ -222,11 +222,11 @@
           "type": "story",
           "settings": {
             "image": "shopify://shop_images/01-Dinner-with-Cal.webp",
-            "genre": "",
-            "name": "",
-            "character": "",
+            "genre": "Sci-fi · 3 episodes",
+            "name": "Dinner with Cal",
+            "character": "Cal",
             "character_link": "",
-            "description": "",
+            "description": "A photo under your plate proves you met three years before Cal was built.",
             "audio": ""
           }
         },
@@ -234,11 +234,11 @@
           "type": "story",
           "settings": {
             "image": "shopify://shop_images/02-The-Last-Train.webp",
-            "genre": "",
-            "name": "",
-            "character": "",
+            "genre": "Slow burn · Free excerpt",
+            "name": "The Last Train",
+            "character": "Alex",
             "character_link": "",
-            "description": "",
+            "description": "Your ex takes the seat beside you on the midnight train.",
             "audio": ""
           }
         },
@@ -246,11 +246,11 @@
           "type": "story",
           "settings": {
             "image": "shopify://shop_images/03-Until-September.webp",
-            "genre": "",
-            "name": "",
-            "character": "",
+            "genre": "Romance · Free excerpt",
+            "name": "Until September",
+            "character": "Kai",
             "character_link": "",
-            "description": "",
+            "description": "One sunset left before Kai goes home. You still have his spare key.",
             "audio": ""
           }
         }
