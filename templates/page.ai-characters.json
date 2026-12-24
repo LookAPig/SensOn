@@ -221,6 +221,7 @@
         "story_VzeQgD": {
           "type": "story",
           "settings": {
+            "image": "shopify://shop_images/01-Dinner-with-Cal.webp",
             "genre": "",
             "name": "",
             "character": "",
@@ -232,6 +233,7 @@
         "story_DmWwan": {
           "type": "story",
           "settings": {
+            "image": "shopify://shop_images/02-The-Last-Train.webp",
             "genre": "",
             "name": "",
             "character": "",
@@ -243,6 +245,7 @@
         "story_jK9Vi6": {
           "type": "story",
           "settings": {
+            "image": "shopify://shop_images/03-Until-September.webp",
             "genre": "",
             "name": "",
             "character": "",
