@@ -38,7 +38,7 @@
                 <div class="acg__tag-stack">
                   {%- for role_tag in role_tags -%}
                     {%- assign tag_label = role_tag | strip -%}
-                    {%- if tag_label != blank -%}<span class="acg__tag">{{ tag_label | escape }}</span>{%- endif -%}
+                    {%- if tag_label != blank -%}<span class="acg__tag" title="{{ tag_label | escape }}">{{ tag_label | escape }}</span>{%- endif -%}
                   {%- endfor -%}
                   {%- if normalized_tags == blank and request.design_mode -%}<span class="acg__tag">Character tags</span>{%- endif -%}
                 </div>
@@ -99,9 +99,10 @@
   #CharacterGrid-{{ section.id }} .acg__preview {position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(12,9,16,.8);color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer;}
   #CharacterGrid-{{ section.id }} .acg__content {display:flex;flex-direction:column;flex:1;padding:16px;gap:8px;}
   #CharacterGrid-{{ section.id }} .acg__name {font-family:inherit;font-size:18px;line-height:1.2;font-weight:500;color:inherit;margin:0;overflow-wrap:anywhere;}
-  #CharacterGrid-{{ section.id }} .acg__tag-stack {position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;pointer-events:none;z-index:1;}
-  #CharacterGrid-{{ section.id }} .acg__tag {display:inline-block;max-width:100%;padding:5px 9px;border-radius:999px;background:rgba(16,11,21,.78);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:14px;font-weight:500;line-height:1.2;overflow-wrap:anywhere;}
-  @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__tag-stack {top:8px;left:8px;right:8px;gap:4px;}#CharacterGrid-{{ section.id }} .acg__tag {font-size:13px;padding:4px 7px;}}
+  #CharacterGrid-{{ section.id }} .acg__tag-stack {position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;pointer-events:none;z-index:1;}
+  #CharacterGrid-{{ section.id }} .acg__tag {display:block;max-width:100%;padding:3px 7px;border-radius:5px;background:rgba(15,10,18,.66);color:#fff;font-size:12px;font-weight:400;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #CharacterGrid-{{ section.id }} .acg__media:has(.acg__preview) .acg__tag-stack {bottom:52px;}
+  @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__tag-stack {left:7px;right:7px;bottom:7px;gap:3px;}#CharacterGrid-{{ section.id }} .acg__tag {font-size:11px;padding:2px 5px;border-radius:4px;}#CharacterGrid-{{ section.id }} .acg__media:has(.acg__preview) .acg__tag-stack {bottom:43px;}}
   #CharacterGrid-{{ section.id }} .acg__quote {font-size:14px;font-weight:400;line-height:1.4;margin:0;opacity:.82;overflow-wrap:anywhere;flex:1;}
   #CharacterGrid-{{ section.id }} .acg__chat {display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;margin-top:auto;border-radius:999px;background:var(--acg-accent);color:#170b17;text-decoration:none;text-align:center;font-size:14px;line-height:1.2;font-weight:500;}
   #CharacterGrid-{{ section.id }} .acg__preview--disabled,#CharacterGrid-{{ section.id }} .acg__chat--disabled {opacity:.6;cursor:default;}

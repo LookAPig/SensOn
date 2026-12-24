@@ -239,7 +239,6 @@
       {% endfor %}
     </div>
     {% if section.settings.all_stories_label != blank %}
-      {% if section.settings.all_stories_link != blank or request.design_mode %}
         <div class="story-cta">
           {% if section.settings.all_stories_link != blank %}
             {%- render 'button', content: section.settings.all_stories_label, href: section.settings.all_stories_link, style: 'solid', background: section.settings.all_stories_background, text_color: section.settings.all_stories_text_color -%}
@@ -247,7 +246,6 @@
             {%- render 'button', content: section.settings.all_stories_label, style: 'solid', background: section.settings.all_stories_background, text_color: section.settings.all_stories_text_color, disabled: true -%}
           {% endif %}
         </div>
-      {% endif %}
     {% endif %}
   </div>
 </ai-story-cards>
