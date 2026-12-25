@@ -212,6 +212,23 @@
     #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:13px}
     #shopify-section-{{ section.id }} .scp-more .story-cta{margin-top:24px}
   }
+
+  #shopify-section-{{ section.id }} .scp-more .card{display:grid;grid-template-columns:minmax(0,27%) minmax(0,1fr) 32px;align-items:center;gap:16px;padding:16px;min-height:0;border-radius:16px}
+  #shopify-section-{{ section.id }} .scp-more .card:not(:has(.mini-media)){grid-template-columns:minmax(0,1fr) 32px}
+  #shopify-section-{{ section.id }} .scp-more .mini-media{width:100%;height:auto;aspect-ratio:1;min-height:0;max-height:none;border-radius:10px;align-self:center}
+  #shopify-section-{{ section.id }} .scp-more .mini-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+  #shopify-section-{{ section.id }} .scp-more .card .body{padding:0;align-self:center;height:auto;min-width:0}
+  #shopify-section-{{ section.id }} .scp-more .card .role{color:var(--role-color);font-size:13px}
+  #shopify-section-{{ section.id }} .scp-more .card .name{font-size:20px}
+  #shopify-section-{{ section.id }} .scp-more .more-row-play{display:grid;place-items:center;width:32px;height:40px;border:0;background:transparent;color:var(--name-color);padding:0;cursor:pointer}
+  #shopify-section-{{ section.id }} .scp-more .more-row-play svg{display:block;margin:0}
+  @media(max-width:749px){
+    #shopify-section-{{ section.id }} .scp-more .card{grid-template-columns:minmax(0,27%) minmax(0,1fr) 26px;gap:10px;padding:12px;border-radius:12px}
+    #shopify-section-{{ section.id }} .scp-more .card:not(:has(.mini-media)){grid-template-columns:minmax(0,1fr) 26px}
+    #shopify-section-{{ section.id }} .scp-more .card .name{font-size:16px}
+    #shopify-section-{{ section.id }} .scp-more .card .role{font-size:11px}
+    #shopify-section-{{ section.id }} .scp-more .more-row-play{width:26px;height:36px}
+  }
 </style>
 {% assign c = metaobject %}
 {% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
@@ -237,7 +254,7 @@
             {% if c.more_story_link.value != blank %}<a href="{{ c.more_story_link.value | escape }}" class="media-link" aria-label="{{ c.more_story_title.value | escape }}">{% endif %}
             {{ related_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
             {% if c.more_story_link.value != blank %}</a>{% endif %}
-            {% if more_excerpt != blank or c.more_story_audio.value != blank %}<button class="play" type="button" data-is-preview="more-story" aria-label="Play story preview">▶</button>{% endif %}
+            
           </div>
         {% endif %}
         <div class="body">
@@ -246,6 +263,7 @@
           <p class="quote" data-is-summary>{{ c.more_story_description.value | escape | newline_to_br }}</p>
           {% if c.more_story_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.story_button_label,href:c.more_story_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
         </div>
+        <button class="more-row-play" type="button" data-is-preview="more-story" aria-label="Play story preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       </article>
       {% endif %}
       {% if c.quote.value != blank %}
@@ -253,7 +271,7 @@
         {% if opening_image != blank %}
           <div class="media mini-media">
             {{ opening_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
-            <button class="play" type="button" data-is-preview="opening-line" aria-label="Play opening line">▶</button>
+            
           </div>
         {% endif %}
         <div class="body">
@@ -263,6 +281,7 @@
           {% if c.audio.value != blank and opening_image == blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview" style="margin-top:12px;width:100%"></audio>{% endif %}
           {% if c.chat_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.chat_button_label,href:c.chat_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
         </div>
+        <button class="more-row-play" type="button" data-is-preview="opening-line" aria-label="Play opening line"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M3 10v4m4-8v12m5-14v16m5-13v10m4-7v4"/></svg></button>
       </article>
       {% endif %}
     </div>
@@ -450,5 +469,6 @@
   ]
 }
 {% endschema %}
+
 
 

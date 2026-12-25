@@ -1,10 +1,10 @@
 <style>
-interactive-story-library .is-dialog{position:fixed;inset:0;margin:auto;border:1px solid #3a2c42;background:#161019;color:white;border-radius:20px;padding:0;max-width:min(92vw,590px);width:100%;max-height:90dvh;overflow:auto;box-shadow:0 26px 100px rgba(0,0,0,.5);z-index:9999}
+interactive-story-library .is-dialog{position:fixed;inset:0;margin:auto;border:1px solid #3a2c42;background:#161019;color:white;border-radius:20px;padding:0;max-width:min(92vw,680px);width:100%;max-height:90dvh;overflow:auto;box-shadow:0 26px 100px rgba(0,0,0,.5);z-index:9999}
 interactive-story-library .is-dialog::backdrop{background:rgba(0,0,0,.72)}
 interactive-story-library .is-dialog [hidden]{display:none!important}
-interactive-story-library .is-dialog .is-close{position:sticky;top:10px;float:right;z-index:2;margin:10px;background:#241d2e;color:white;border:1px solid #67546e;border-radius:50%;height:36px;width:36px;display:grid;place-items:center;font-size:24px;cursor:pointer}
-interactive-story-library .is-dialog .is-dialog-cover{height:210px;width:100%;object-fit:cover;display:block}
-interactive-story-library .is-dialog .is-dialog-body{padding:24px 28px 28px;clear:both}
+interactive-story-library .is-dialog .is-close{position:absolute;top:16px;right:16px;z-index:2;margin:0;background:#241d2e;color:white;border:1px solid #67546e;border-radius:50%;height:36px;width:36px;display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer}
+interactive-story-library .is-dialog .is-dialog-cover{height:196px;width:100%;object-fit:cover;object-position:center 22%;display:block}
+interactive-story-library .is-dialog .is-dialog-body{padding:24px 32px 28px}
 interactive-story-library .is-dialog h2{font-size:30px;font-weight:500;line-height:1.13;color:white;margin:0 0 14px;letter-spacing:-.025em}
 interactive-story-library .is-dialog .is-dialog-meta{font-size:13px;color:#f287ec;margin:0 0 8px}
 interactive-story-library .is-dialog .is-reader{padding:20px;background:#251d2b;border-radius:12px;min-height:92px;font-size:17px;line-height:1.5;margin:18px 0}
@@ -22,6 +22,25 @@ interactive-story-library .is-dialog .is-list-row{display:flex;gap:10px;align-it
 interactive-story-library .is-dialog .is-list-row button{color:#f287ec;background:transparent;border:0;cursor:pointer;text-align:left}
 interactive-story-library .is-dialog .is-list-row button:first-child{flex:1;color:white}
 @media(max-width:749px){interactive-story-library .is-dialog{max-width:calc(100% - 28px);border-radius:16px}interactive-story-library .is-dialog .is-dialog-cover{height:160px}interactive-story-library .is-dialog .is-dialog-body{padding:18px}interactive-story-library .is-dialog h2{font-size:24px}interactive-story-library .is-dialog .is-reader{font-size:16px;padding:16px}}
+
+interactive-story-library .is-dialog .is-dialog-meta,interactive-story-library .is-dialog h2,interactive-story-library .is-dialog [data-is-status]{text-align:center}
+interactive-story-library .is-dialog .is-dialog-meta{margin:0 0 8px}
+interactive-story-library .is-dialog .is-dialog-cover[hidden]+.is-dialog-body{padding-top:52px}
+interactive-story-library .is-dialog .is-reader{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px}
+interactive-story-library .is-dialog .is-playline{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px}
+interactive-story-library .is-dialog .is-play{width:48px;height:48px;padding:0;place-items:center;line-height:1}
+interactive-story-library .is-dialog .is-play svg{margin:0;display:block}
+interactive-story-library .is-dialog input[type=range]{appearance:none;height:4px;min-width:0;margin:0;border:0;border-radius:999px;background:linear-gradient(90deg,#f287ec var(--is-progress,0%),#52465a var(--is-progress,0%));cursor:pointer}
+interactive-story-library .is-dialog input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#F287EC;border:0;border-radius:50%}
+interactive-story-library .is-dialog input[type=range]::-moz-range-thumb{width:12px;height:12px;background:#F287EC;border:0;border-radius:50%}
+interactive-story-library .is-dialog .is-time{line-height:1;font-size:12px}
+interactive-story-library .is-dialog .is-related{margin-inline:auto}
+interactive-story-library .is-dialog .is-excerpt{border-block:1px solid #352b3b;padding:12px 0}
+interactive-story-library .is-dialog .is-excerpt summary{display:flex;justify-content:space-between;align-items:center;list-style:none;color:#fff}
+interactive-story-library .is-dialog .is-excerpt summary::-webkit-details-marker{display:none}
+interactive-story-library .is-dialog .is-excerpt summary:after{content:'+';font-size:20px;color:#F287EC;line-height:1}
+interactive-story-library .is-dialog .is-excerpt[open] summary:after{content:'−'}
+@media(max-width:749px){interactive-story-library .is-dialog .is-close{right:12px;top:12px;width:32px;height:32px}interactive-story-library .is-dialog .is-playline{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}interactive-story-library .is-dialog .is-play{width:44px;height:44px}interactive-story-library .is-dialog .is-reader{min-height:72px}interactive-story-library .is-dialog .is-dialog-body{padding:18px 20px 20px}}
 </style>
 <dialog class="is-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
 <button class="is-close" type="button" data-is-close aria-label="Close">×</button>
@@ -30,7 +49,7 @@ interactive-story-library .is-dialog .is-list-row button:first-child{flex:1;colo
 <p class="is-dialog-meta" data-is-meta></p><h2 id="is-dialog-title-{{ section.id }}" data-is-title></h2>
 <div data-is-preview-panel>
 <p data-is-status></p><div class="is-reader" data-is-line></div>
-<div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="Play">▶</button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="Preview progress"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
+<div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="Play" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-play-icon><path d="M8 5v14l11-7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="Preview progress"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
 <details class="is-excerpt" data-is-details><summary>Read full excerpt</summary><p data-is-transcript style="white-space:pre-line"></p></details>
 <button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
 <a class="is-continue" data-is-continue href="https://app.senson.ai/">Open SensOn</a>
@@ -39,3 +58,4 @@ interactive-story-library .is-dialog .is-list-row button:first-child{flex:1;colo
 <div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">Open SensOn</a></div>
 </div><audio data-is-player preload="metadata"></audio>
 </dialog>
+

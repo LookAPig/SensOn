@@ -204,5 +204,383 @@
 </interactive-story-library>
 <script src="{{ 'senson-interactive-stories.js' | asset_url }}" defer></script>
 {% schema %}
-{"name":"Interactive story library","tag":"section","settings":[{"type":"color","id":"color_background","label":"背景色","default":"#FFFFFF"},{"type":"header","content":"文案"},{"type":"text","id":"subtitle","label":"副标题","default":"Interactive Stories"},{"type":"range","id":"subtitle_font_size","label":"副标题字号（电脑）","min":12,"max":48,"step":1,"unit":"px","default":24},{"type":"range","id":"subtitle_font_size_mobile","label":"副标题字号（移动）","min":12,"max":36,"step":1,"unit":"px","default":16},{"type":"color","id":"subtitle_color","label":"副标题颜色","default":"#F287EC"},{"type":"textarea","id":"heading","label":"标题（电脑）","default":"Start with a story","info":"在需要断行的位置按回车。标题宽度保持 100%，换行不依赖宽度。"},{"type":"textarea","id":"heading_mobile","label":"标题（移动）","info":"在需要断行的位置按回车。留空则使用电脑端标题。"},{"type":"range","id":"heading_font_size","label":"标题字号（电脑）","min":20,"max":80,"step":1,"unit":"px","default":42},{"type":"range","id":"heading_font_size_mobile","label":"标题字号（移动）","min":16,"max":48,"step":1,"unit":"px","default":28},{"type":"color","id":"heading_color","label":"标题颜色","default":"#000000"},{"type":"select","id":"heading_tag","label":"标题标签","options":[{"value":"h1","label":"H1"},{"value":"h2","label":"H2"},{"value":"h3","label":"H3"}],"default":"h2"},{"type":"richtext","id":"description","label":"描述","default":"<p>Preview a scene and discover the characters behind the story.</p>"},{"type":"range","id":"description_font_size","label":"描述字号（电脑）","min":12,"max":32,"step":1,"unit":"px","default":16},{"type":"range","id":"description_font_size_mobile","label":"描述字号（移动）","min":12,"max":24,"step":1,"unit":"px","default":14},{"type":"color","id":"description_color","label":"描述颜色","default":"#000000"},{"type":"text","id":"play_label","label":"Play preview label","default":"Play preview"},{"type":"text","id":"pause_label","label":"Pause preview label","default":"Pause preview"},{"type":"header","content":"卡片样式"},{"type":"checkbox","id":"show_card_background","label":"Show card background","default":false},{"type":"color","id":"card_bg","label":"卡片底色","default":"#F7E9F8"},{"type":"color","id":"role_color","label":"故事标签颜色","default":"#000000"},{"type":"color","id":"name_color","label":"故事标题颜色","default":"#000000"},{"type":"color","id":"followers_color","label":"关联角色颜色","default":"#000000"},{"type":"color","id":"quote_color","label":"故事简介颜色","default":"#000000"},{"type":"header","content":"模块间距"},{"type":"range","id":"desktop_padding_top","label":"电脑端顶部间距","min":0,"max":200,"step":5,"unit":"px","default":60},{"type":"range","id":"desktop_padding_bottom","label":"电脑端底部间距","min":0,"max":200,"step":5,"unit":"px","default":60},{"type":"range","id":"mobile_padding_top","label":"移动端顶部间距","min":0,"max":120,"step":5,"unit":"px","default":45},{"type":"range","id":"mobile_padding_bottom","label":"移动端底部间距","min":0,"max":120,"step":5,"unit":"px","default":45},{"type":"checkbox","id":"auto_fill","label":"Use active story metaobjects first","default":true},{"type":"text","id":"preview_label","label":"Preview CTA","default":"Play preview"},{"type":"text","id":"categories","label":"Mood filters","default":"Romance, Slow burn, Mystery, Sci-fi, Fantasy"},{"type":"text","id":"all_label","label":"All filter","default":"All"},{"type":"text","id":"empty_label","label":"Empty state","default":"No stories match this mood yet."},{"type":"range","id":"page_size","label":"Stories per page","min":3,"max":24,"step":3,"default":12},{"type":"checkbox","id":"show_sample_without_cover","label":"Show draft cards without cover","default":false}],"blocks":[{"type":"story","name":"Story","settings":[{"type":"image_picker","id":"image","label":"Story cover"},{"type":"text","id":"genre","label":"Genre · Episode count"},{"type":"text","id":"name","label":"Story title"},{"type":"text","id":"character","label":"Related character"},{"type":"image_picker","id":"character_avatar","label":"Character avatar","info":"Upload or select the related character's portrait. A square image works best."},{"type":"url","id":"character_link","label":"Related character link (optional)"},{"type":"textarea","id":"description","label":"Story introduction"},{"type":"url","id":"audio","label":"Audio preview URL","info":"Upload a 30–60 second excerpt to Shopify Files and paste its direct audio URL."},{"type":"text","id":"mood","label":"Mood"},{"type":"textarea","id":"excerpt","label":"Text excerpt (one line per paragraph)"},{"type":"range","id":"duration","label":"Preview duration","min":15,"max":60,"step":5,"unit":"s","default":30},{"type":"url","id":"continue_link","label":"Official continue URL"},{"type":"url","id":"story_link","label":"Story detail URL"},{"type":"checkbox","id":"featured","label":"Featured","default":false}]}],"max_blocks":24,"presets":[{"name":"Interactive story library"}]}
+{
+  "name": "Interactive story library",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "背景色",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "文案"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "Interactive Stories"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "label": "副标题字号（电脑）",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_mobile",
+      "label": "副标题字号（移动）",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "副标题颜色",
+      "default": "#F287EC"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "标题（电脑）",
+      "default": "Start with a story",
+      "info": "在需要断行的位置按回车。标题宽度保持 100%，换行不依赖宽度。"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_mobile",
+      "label": "标题（移动）",
+      "info": "在需要断行的位置按回车。留空则使用电脑端标题。"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "标题字号（电脑）",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "标题字号（移动）",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "标题颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "标题标签",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "描述",
+      "default": "<p>Preview a scene and discover the characters behind the story.</p>"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "描述字号（电脑）",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "描述字号（移动）",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "描述颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "play_label",
+      "label": "Play preview label",
+      "default": "Play preview"
+    },
+    {
+      "type": "text",
+      "id": "pause_label",
+      "label": "Pause preview label",
+      "default": "Pause preview"
+    },
+    {
+      "type": "header",
+      "content": "卡片样式"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_background",
+      "label": "Show card background",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "卡片底色",
+      "default": "#F7E9F8"
+    },
+    {
+      "type": "color",
+      "id": "role_color",
+      "label": "故事标签颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "故事标题颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "followers_color",
+      "label": "关联角色颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "故事简介颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "模块间距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "电脑端顶部间距",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "电脑端底部间距",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "移动端顶部间距",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 45
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "移动端底部间距",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 45
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_fill",
+      "label": "Use active story metaobjects first",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "preview_label",
+      "label": "Preview CTA",
+      "default": "Play preview"
+    },
+    {
+      "type": "text",
+      "id": "categories",
+      "label": "Mood filters",
+      "default": "Romance, Slow burn, Mystery, Sci-fi, Fantasy"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "All filter",
+      "default": "All"
+    },
+    {
+      "type": "text",
+      "id": "empty_label",
+      "label": "Empty state",
+      "default": "No stories match this mood yet."
+    },
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "Stories per page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sample_without_cover",
+      "label": "Show draft cards without cover",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "PC story cover"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "H5 / Mobile story cover",
+          "info": "Optional. Uses PC cover if left blank."
+        },
+        {
+          "type": "text",
+          "id": "genre",
+          "label": "Genre · Episode count"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Story title"
+        },
+        {
+          "type": "text",
+          "id": "character",
+          "label": "Related character"
+        },
+        {
+          "type": "image_picker",
+          "id": "character_avatar",
+          "label": "Character avatar",
+          "info": "Upload or select the related character's portrait. A square image works best."
+        },
+        {
+          "type": "url",
+          "id": "character_link",
+          "label": "Related character link (optional)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Story introduction"
+        },
+        {
+          "type": "url",
+          "id": "audio",
+          "label": "Audio preview URL",
+          "info": "Upload a 30–60 second excerpt to Shopify Files and paste its direct audio URL."
+        },
+        {
+          "type": "text",
+          "id": "mood",
+          "label": "Mood"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Text excerpt (one line per paragraph)"
+        },
+        {
+          "type": "range",
+          "id": "duration",
+          "label": "Preview duration",
+          "min": 15,
+          "max": 60,
+          "step": 5,
+          "unit": "s",
+          "default": 30
+        },
+        {
+          "type": "url",
+          "id": "continue_link",
+          "label": "Official continue URL"
+        },
+        {
+          "type": "url",
+          "id": "story_link",
+          "label": "Story detail URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Interactive story library"
+    }
+  ]
+}
 {% endschema %}
+

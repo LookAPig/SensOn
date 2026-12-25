@@ -5,7 +5,7 @@
   assign quote = block.settings.quote
   assign audio = block.settings.audio
   assign chat_link = block.settings.chat_link
-  assign profile_url = profile.system.url
+  assign profile_url = profile.system.url | default: block.settings.profile_link
   if profile != blank
     assign tags = profile.tags.value | join: ', '
     assign quote = profile.quote.value

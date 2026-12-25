@@ -4,7 +4,7 @@
 #shopify-section-{{ section.id }} .is-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
 #shopify-section-{{ section.id }} .is-breadcrumb{font-size:13px;color:#ddd;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #shopify-section-{{ section.id }} .is-breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-#shopify-section-{{ section.id }} .is-heading{font-size:42px;line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:0 0 24px;color:inherit}
+#shopify-section-{{ section.id }} .is-heading{font-size:42px;line-height:1.1;font-weight:500;letter-spacing:-.035em;margin:0;color:inherit}
 #shopify-section-{{ section.id }} .is-hero{position:relative;min-height:450px;border-radius:16px;overflow:hidden;background:#201629;isolation:isolate;display:flex;align-items:flex-end}
 #shopify-section-{{ section.id }} .is-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 #shopify-section-{{ section.id }} .is-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,4,10,.88),rgba(7,4,10,.35) 65%,transparent);z-index:-1}
@@ -19,17 +19,203 @@
 #shopify-section-{{ section.id }} .is-dot{border:0;background:transparent;width:28px;height:24px;display:grid;place-items:center;cursor:pointer}
 #shopify-section-{{ section.id }} .is-dot:before{content:'';width:8px;height:8px;border-radius:99px;background:#888}#shopify-section-{{ section.id }} .is-dot[aria-pressed=true]:before{background:#f287ec;width:20px}
 #shopify-section-{{ section.id }} :focus-visible{outline:2px solid #f287ec;outline-offset:3px}
-@media(max-width:749px){#shopify-section-{{ section.id }} .is-feature{padding:18px 0 40px}#shopify-section-{{ section.id }} .is-top{margin-bottom:20px}#shopify-section-{{ section.id }} .is-heading{font-size:28px;margin-bottom:18px}#shopify-section-{{ section.id }} .is-hero{min-height:430px;text-align:center}#shopify-section-{{ section.id }} .is-hero:after{background:linear-gradient(0deg,rgba(7,4,10,.95),rgba(7,4,10,.62) 47%,transparent 85%)}#shopify-section-{{ section.id }} .is-copy{padding:24px 18px;width:100%;max-width:none}#shopify-section-{{ section.id }} .is-copy h2{font-size:28px;margin:8px 0 12px}#shopify-section-{{ section.id }} .is-caption{font-size:14px;margin:0 auto 18px}#shopify-section-{{ section.id }} .is-kicker{font-size:14px}#shopify-section-{{ section.id }} .is-actions{justify-content:center}#shopify-section-{{ section.id }} .is-primary{min-height:44px;font-size:14px;padding:8px 16px}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .is-feature{padding:18px 0 40px}#shopify-section-{{ section.id }} .is-top{margin-bottom:20px}#shopify-section-{{ section.id }} .is-heading{font-size:28px;margin:0}#shopify-section-{{ section.id }} .is-hero{min-height:430px;text-align:center}#shopify-section-{{ section.id }} .is-hero:after{background:linear-gradient(0deg,rgba(7,4,10,.95),rgba(7,4,10,.62) 47%,transparent 85%)}#shopify-section-{{ section.id }} .is-copy{padding:24px 18px;width:100%;max-width:none}#shopify-section-{{ section.id }} .is-copy h2{font-size:28px;margin:8px 0 12px}#shopify-section-{{ section.id }} .is-caption{font-size:14px;margin:0 auto 18px}#shopify-section-{{ section.id }} .is-kicker{font-size:14px}#shopify-section-{{ section.id }} .is-actions{justify-content:center}#shopify-section-{{ section.id }} .is-primary{min-height:44px;font-size:14px;padding:8px 16px}}
+#shopify-section-{{ section.id }} .is-hero{touch-action:pan-y}
+#shopify-section-{{ section.id }} .is-hero-picture{position:absolute;inset:0;z-index:-2;display:block}
+#shopify-section-{{ section.id }} .is-hero-picture .is-hero-image{z-index:auto;object-position:center 40%}
+#shopify-section-{{ section.id }} .is-switch{display:grid;place-items:center;border:1px solid #ffffff55;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;color:white;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+#shopify-section-{{ section.id }} .is-browse-wrap{margin-top:24px;text-align:center}
+#shopify-section-{{ section.id }} .is-browse{display:inline-flex;align-items:center;justify-content:center;border:1px solid #f287ec;border-radius:999px;min-height:48px;padding:8px 26px;text-decoration:none;color:#f287ec;font-size:16px;font-weight:500}
+@media(max-width:749px){#shopify-section-{{ section.id }} .is-browse{min-height:44px;font-size:14px}#shopify-section-{{ section.id }} .is-list{flex:none}#shopify-section-{{ section.id }} .is-hero-picture .is-hero-image{object-position:center 36%}}
 </style>
-<div class="is-feature" data-is-feature><div class="container">
-<div class="is-top"><nav class="is-breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url | append: '/pages/senson-app' | replace: '//', '/' }}">SensOn App</a><span aria-hidden="true">›</span><span>{{ section.settings.title | escape }}</span></nav><button class="is-list" type="button" data-is-list>{{ section.settings.list_label | escape }}</button></div>
-<h1 class="is-heading">{{ section.settings.title | escape }}</h1>
+<senson-story-feature-carousel class="is-feature" data-is-feature data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.rotation_seconds | times: 1000 }}"><div class="container">
+<div class="is-top"><h1 class="is-heading">{{ section.settings.title | escape }}</h1><button class="is-list" type="button" data-is-list>{{ section.settings.list_label | escape }}</button></div>
 {% if section.settings.auto_fill %}{% for story in shop.metaobjects.senson_interactive_story.values %}
 {% if story.featured.value and story.cover.value != blank %}{% render 'senson-interactive-story-feature',story:story,section:section,index:shown %}{% assign slug=story.title.value | handleize | prepend:'|' | append:'|' %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% endif %}
 {% endfor %}{% endif %}
 {% for block in section.blocks %}{% assign slug=block.settings.name | handleize | prepend:'|' | append:'|' %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% unless seen contains slug %}{% if block.settings.name != blank and block.settings.image != blank %}{% render 'senson-interactive-story-feature',block:block,section:section,index:shown %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% endif %}{% endunless %}{% endfor %}
-{% if shown > 1 %}<div class="is-dots" aria-label="Featured stories">{% assign last=shown | minus:1 %}{% for i in (0..last) %}<button class="is-dot" type="button" data-is-feature-index="{{ i }}" aria-label="Featured story {{ forloop.index }}" aria-pressed="{% if i == 0 %}true{% else %}false{% endif %}"></button>{% endfor %}</div>{% endif %}
-<div style="margin-top:24px;text-align:center"><a href="#explore-stories" style="color:inherit;text-decoration:underline;text-underline-offset:4px">{{ section.settings.browse_label | escape }}</a></div></div></div>
+{% if shown > 1 %}<div class="is-dots" aria-label="Featured stories"><button class="is-switch" type="button" data-carousel-prev aria-label="Previous featured story">‹</button>{% assign last=shown | minus:1 %}{% for i in (0..last) %}<button class="is-dot" type="button" data-is-feature-index="{{ i }}" aria-label="Featured story {{ forloop.index }}" aria-pressed="{% if i == 0 %}true{% else %}false{% endif %}"></button>{% endfor %}<button class="is-switch" type="button" data-carousel-next aria-label="Next featured story">›</button>{% if section.settings.autoplay %}<button class="is-switch" type="button" data-carousel-pause aria-label="Pause carousel">Ⅱ</button>{% endif %}</div>{% endif %}<div class="is-browse-wrap"><a href="#explore-stories" class="is-browse">{{ section.settings.browse_label | escape }}</a></div></div></senson-story-feature-carousel>
+<script>
+if(!customElements.get('senson-story-feature-carousel')){
+ customElements.define('senson-story-feature-carousel',class extends HTMLElement{
+ connectedCallback(){if(this.abort)return;this.abort=new AbortController();let o={signal:this.abort.signal};this.slides=[...this.querySelectorAll('[data-is-feature-slide]')];this.dots=[...this.querySelectorAll('[data-is-feature-index]')];this.index=0;this.paused=this.dataset.autoplay!=='true'||matchMedia('(prefers-reduced-motion: reduce)').matches;this.focusPaused=false;this.hoverPaused=false;this.timer=0;const next=dir=>{this.show(this.index+dir);this.restart()};this.querySelector('[data-carousel-prev]')?.addEventListener('click',()=>next(-1),o);this.querySelector('[data-carousel-next]')?.addEventListener('click',()=>next(1),o);this.dots.forEach((b,i)=>b.addEventListener('click',()=>{this.show(i);this.restart()},o));const pause=this.querySelector('[data-carousel-pause]');const update=()=>{if(pause){pause.textContent=this.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',this.paused?'Play carousel':'Pause carousel')}};pause?.addEventListener('click',()=>{this.paused=!this.paused;update();this.restart()},o);this.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){this.hoverPaused=true;this.restart()}},o);this.addEventListener('pointerleave',()=>{this.hoverPaused=false;this.restart()},o);this.addEventListener('focusin',()=>{this.focusPaused=true;this.restart()},o);this.addEventListener('focusout',e=>{if(!this.contains(e.relatedTarget)){this.focusPaused=false;this.restart()}},o);let sx=0,sy=0;this.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true,...o});this.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)next(dx<0?1:-1)},{passive:true,...o});document.addEventListener('visibilitychange',()=>this.restart(),o);update();this.restart()}
+ show(n){if(!this.slides.length)return;this.index=(n+this.slides.length)%this.slides.length;this.slides.forEach((s,i)=>s.hidden=i!==this.index);this.dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===this.index)))}
+ restart(){clearInterval(this.timer);if(this.slides.length>1&&!this.paused&&!this.hoverPaused&&!this.focusPaused&&document.visibilityState==='visible'){this.timer=setInterval(()=>{if(!document.querySelector('.is-dialog[open]'))this.show(this.index+1)},Number(this.dataset.interval)||5000)}}
+ disconnectedCallback(){clearInterval(this.timer);this.abort?.abort();this.abort=null}
+ })
+}
+</script>
 {% schema %}
-{"name":"Featured story picks","tag":"section","settings":[{"type":"checkbox","id":"auto_fill","label":"Use active story metaobjects first","default":true},{"type":"text","id":"preview_label","label":"Preview CTA","default":"Play preview"},{"type":"text","id":"title","label":"Page title","default":"Interactive Stories"},{"type":"text","id":"eyebrow","label":"Featured label","default":"Editor’s pick"},{"type":"text","id":"save_label","label":"Save button","default":"Save"},{"type":"text","id":"list_label","label":"Saved list","default":"My list"},{"type":"text","id":"browse_label","label":"Browse CTA","default":"Browse all stories"},{"type":"range","id":"feature_count","label":"Featured stories","min":1,"max":6,"step":1,"default":3}],"blocks":[{"type":"story","name":"Story","settings":[{"type":"image_picker","id":"image","label":"Story cover"},{"type":"text","id":"genre","label":"Genre · Episode count"},{"type":"text","id":"name","label":"Story title"},{"type":"text","id":"character","label":"Related character"},{"type":"image_picker","id":"character_avatar","label":"Character avatar","info":"Upload or select the related character's portrait. A square image works best."},{"type":"url","id":"character_link","label":"Related character link (optional)"},{"type":"textarea","id":"description","label":"Story introduction"},{"type":"url","id":"audio","label":"Audio preview URL","info":"Upload a 30–60 second excerpt to Shopify Files and paste its direct audio URL."},{"type":"text","id":"mood","label":"Mood"},{"type":"textarea","id":"excerpt","label":"Text excerpt (one line per paragraph)"},{"type":"range","id":"duration","label":"Preview duration","min":15,"max":60,"step":5,"unit":"s","default":30},{"type":"url","id":"continue_link","label":"Official continue URL"},{"type":"url","id":"story_link","label":"Story detail URL"},{"type":"checkbox","id":"featured","label":"Featured","default":false}]}],"max_blocks":24,"presets":[{"name":"Featured story picks"}]}
+{
+  "name": "Featured story picks",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_fill",
+      "label": "Use active story metaobjects first",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "preview_label",
+      "label": "Preview CTA",
+      "default": "Play preview"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Page title",
+      "default": "Interactive Stories"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Featured label",
+      "default": "Editor’s pick"
+    },
+    {
+      "type": "text",
+      "id": "save_label",
+      "label": "Save button",
+      "default": "Save"
+    },
+    {
+      "type": "text",
+      "id": "list_label",
+      "label": "Saved list",
+      "default": "My list"
+    },
+    {
+      "type": "text",
+      "id": "browse_label",
+      "label": "Browse CTA",
+      "default": "Browse all stories"
+    },
+    {
+      "type": "range",
+      "id": "feature_count",
+      "label": "Featured stories",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay featured stories",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "rotation_seconds",
+      "label": "Autoplay interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "PC story cover"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "H5 / Mobile story cover",
+          "info": "Optional. Uses PC cover if left blank."
+        },
+        {
+          "type": "text",
+          "id": "genre",
+          "label": "Genre · Episode count"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Story title"
+        },
+        {
+          "type": "text",
+          "id": "character",
+          "label": "Related character"
+        },
+        {
+          "type": "image_picker",
+          "id": "character_avatar",
+          "label": "Character avatar",
+          "info": "Upload or select the related character's portrait. A square image works best."
+        },
+        {
+          "type": "url",
+          "id": "character_link",
+          "label": "Related character link (optional)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Story introduction"
+        },
+        {
+          "type": "url",
+          "id": "audio",
+          "label": "Audio preview URL",
+          "info": "Upload a 30–60 second excerpt to Shopify Files and paste its direct audio URL."
+        },
+        {
+          "type": "text",
+          "id": "mood",
+          "label": "Mood"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Text excerpt (one line per paragraph)"
+        },
+        {
+          "type": "range",
+          "id": "duration",
+          "label": "Preview duration",
+          "min": 15,
+          "max": 60,
+          "step": 5,
+          "unit": "s",
+          "default": 30
+        },
+        {
+          "type": "url",
+          "id": "continue_link",
+          "label": "Official continue URL"
+        },
+        {
+          "type": "url",
+          "id": "story_link",
+          "label": "Story detail URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Featured story picks"
+    }
+  ]
+}
 {% endschema %}
+

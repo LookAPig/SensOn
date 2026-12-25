@@ -208,8 +208,17 @@ if (!customElements.get('ai-character-grid')) {
   "name": "Find your character",
   "tag": "section",
   "settings": [
-    {"type":"text","id":"subtitle","label":"Subtitle / eyebrow","default":"AI Characters"},
-    {"type":"richtext","id":"description","label":"Description (optional)"},
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle / eyebrow",
+      "default": "AI Characters"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description (optional)"
+    },
     {
       "type": "text",
       "id": "heading",
@@ -315,6 +324,11 @@ if (!customElements.get('ai-character-grid')) {
           "id": "chat_link",
           "label": "Chat free link",
           "info": "Link to the matching SensOn character."
+        },
+        {
+          "type": "url",
+          "id": "profile_link",
+          "label": "Character detail page"
         }
       ]
     }
@@ -352,3 +366,4 @@ if (!customElements.get('ai-character-grid')) {
   ]
 }
 {% endschema %}
+

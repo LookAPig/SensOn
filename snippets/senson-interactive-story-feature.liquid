@@ -2,6 +2,7 @@
   if story != blank
     assign name=story.title.value
     assign cover=story.cover.value
+    assign mobile_cover=story.cover_mobile.value | default:cover
     assign mood=story.genre.value
     assign description=story.summary.value
     assign profile=story.character.value
@@ -9,6 +10,7 @@
   else
     assign name=block.settings.name
     assign cover=block.settings.image
+    assign mobile_cover=block.settings.image_mobile | default:cover
     assign mood=block.settings.mood
     assign description=block.settings.description
     assign character=block.settings.character
@@ -16,6 +18,7 @@
   assign key=name | handleize
 %}
 <div class="is-hero" data-is-feature-slide{% if index != 0 %} hidden{% endif %} {{ block.shopify_attributes }}>
-{{ cover | image_url:width:2000 | image_tag:loading:'eager',widths:'480,750,1000,1500,2000',sizes:'100vw',class:'is-hero-image',alt:name }}
+<picture class="is-hero-picture">{% if mobile_cover != blank %}<source media="(max-width:749px)" srcset="{{ mobile_cover | image_url:width:480 }} 480w, {{ mobile_cover | image_url:width:750 }} 750w, {{ mobile_cover | image_url:width:1000 }} 1000w" sizes="100vw">{% endif %}{{ cover | image_url:width:2000 | image_tag:loading:'eager',widths:'480,750,1000,1500,2000',sizes:'100vw',class:'is-hero-image',alt:name }}</picture>
 <div class="is-copy"><p class="is-kicker">{{ section.settings.eyebrow | escape }}</p><p class="is-meta">{{ mood | escape }} · {{ character | escape }}</p><h2>{{ name | escape }}</h2><p class="is-caption">{{ description | escape }}</p><div class="is-actions"><button class="is-primary" type="button" data-is-preview="{{ key }}">▶ {{ section.settings.preview_label | escape }}</button><button class="is-save" type="button" data-is-save="{{ key }}" aria-label="Save {{ name | escape }}" aria-pressed="false">♡ {{ section.settings.save_label | escape }}</button></div></div>
 </div>
+

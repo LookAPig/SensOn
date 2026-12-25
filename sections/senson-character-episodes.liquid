@@ -225,7 +225,7 @@
   #shopify-section-{{ section.id }} .scp_episodes .ep-badge{font-size:12px;white-space:nowrap;border:1px solid var(--accent);border-radius:999px;padding:4px 10px;color:var(--accent)}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#16101b;color:white;padding:12px max(var(--container-gutter,20px),env(safe-area-inset-left));display:flex;align-items:center;gap:12px;box-shadow:0 -2px 16px #0003}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode .sticky-copy{flex:1;min-width:0;line-height:1.2;color:white;text-align:left;cursor:pointer}
-  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode button.toggle{width:40px;height:40px;border-radius:50%;background:#f287ec;color:#18131d;flex:none}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode button.toggle{display:grid;place-items:center;padding:0;line-height:1;width:40px;height:40px;border-radius:50%;background:#f287ec;color:#18131d;flex:none}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode a{background:#f287ec;color:#18131d;padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode small{display:block;font-size:12px;opacity:.75;margin-top:4px}
   #shopify-section-{{ section.id }} .scp_episodes [hidden]{display:none!important}
@@ -270,7 +270,7 @@
 
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(680px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);height:max-content;padding:0;margin:auto;border:1px solid #403445;border-radius:16px;overflow:auto;background:#141018;color:#fff;box-shadow:0 20px 90px rgba(0,0,0,.65);overscroll-behavior:contain}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog::backdrop{background:rgba(0,0,0,.74)}
-  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;padding:52px 32px 24px;background:#100b16;overflow:hidden}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;min-height:196px;padding:52px 32px 24px;background:#100b16;overflow:hidden}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-cover{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 40%}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#140f19 0%,rgba(20,15,25,.82) 26%,rgba(20,15,25,.08) 100%)}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .close{position:absolute;right:16px;top:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;color:#fff;background:#0d0913bb;cursor:pointer;z-index:1}
@@ -281,15 +281,15 @@
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:13px;line-height:1.3;color:#bdb3c3}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-mode]{display:inline-flex;align-items:center;gap:7px;color:#f5d8f3;font-size:13px;margin:0;font-weight:400}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-mode]::before{content:"";width:6px;height:6px;border:1px solid #F287EC;border-radius:50%;flex:none}
-  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-line{display:flex;align-items:center;min-height:84px;padding:20px 22px;border-radius:12px;background:#211a27;border:1px solid #3a2d41;color:#fff;font-size:20px;line-height:1.45;font-weight:400;margin:0 0 16px;overflow-wrap:anywhere}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-line{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:20px 22px;border-radius:12px;background:#211a27;border:1px solid #3a2d41;color:#fff;font-size:20px;line-height:1.45;font-weight:400;margin:0 0 16px;overflow-wrap:anywhere}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 20px}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls [data-play]{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;color:#100b16;background:#F287EC;cursor:pointer}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls [data-play] svg{width:20px;height:20px;display:block}
-  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress{display:flex;flex-direction:column;gap:8px;min-width:0}
-  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input{appearance:none;width:100%;height:4px;border:0;border-radius:999px;background:linear-gradient(90deg,#F287EC var(--ep-progress,0%),#52465a var(--ep-progress,0%));cursor:pointer;margin:6px 0 0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input{appearance:none;width:100%;height:4px;border:0;border-radius:999px;background:linear-gradient(90deg,#F287EC var(--ep-progress,0%),#52465a var(--ep-progress,0%));cursor:pointer;margin:0}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#F287EC}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#F287EC}
-  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-time{align-self:flex-end;font-size:12px;color:#bab0c0;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-time{align-self:center;font-size:12px;color:#bab0c0;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript]{border-top:1px solid #352b3b;border-bottom:1px solid #352b3b;padding:12px 0}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript] summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:14px;color:#fff;line-height:1.4}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript] summary::-webkit-details-marker{display:none}
