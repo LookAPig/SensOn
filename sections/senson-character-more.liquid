@@ -233,6 +233,20 @@
 {% assign c = metaobject %}
 {% assign linked_more_stories = c.stories.value %}
 {% assign linked_more_count = 0 %}{% for linked_story in linked_more_stories %}{% if linked_story.title.value != blank %}{% assign linked_more_count = linked_more_count | plus: 1 %}{% endif %}{% endfor %}
+{%- liquid
+  assign auto_story_count = 0
+  assign owner_key = c.system.handle | handleize
+  if linked_more_count == 0
+    for candidate in shop.metaobjects.senson_interactive_story.values
+      assign candidate_owner = candidate.character.value.system.handle | default: candidate.character_name.value | handleize
+      if owner_key != blank and candidate_owner == owner_key and candidate.title.value != blank
+        unless candidate.featured.value
+          assign auto_story_count = auto_story_count | plus: 1
+        endunless
+      endif
+    endfor
+  endif
+-%}
 {% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
 {% assign opening_image = c.opening_line_image.value | default: c.avatar.value | default: c.portrait.value %}
 {% assign opening_title = c.opening_line_title.value | default: section.settings.opening_title %}
@@ -241,7 +255,7 @@
   {% assign more_excerpt = more_excerpt | default: section.settings.preview_fallback_excerpt %}
   {% assign opening_title = c.opening_line_title.value | default: section.settings.preview_fallback_opening | default: opening_title %}
 {% endif %}
-{% if linked_more_count > 0 or c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
+{% if linked_more_count > 0 or auto_story_count > 0 or c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
 <interactive-story-library class="scp-more" data-page-size="12">
   <div class="container inner">
     <div class="header">
@@ -254,6 +268,16 @@
           {% if linked_story.title.value != blank %}
             {% assign linked_card_image = linked_story.cover.value | default: c.background.value | default: c.portrait.value %}
             {% render 'senson-character-story-row', character:c, section:section, card_key:linked_story.system.handle, card_title:linked_story.title.value, card_image:linked_card_image, card_summary:linked_story.summary.value, card_excerpt:linked_story.excerpt.value, card_audio:linked_story.audio.value, card_duration:linked_story.duration.value, card_link:linked_story.continue_link.value %}
+          {% endif %}
+        {% endfor %}
+      {% elsif auto_story_count > 0 %}
+        {% for linked_story in shop.metaobjects.senson_interactive_story.values %}
+          {% assign candidate_owner = linked_story.character.value.system.handle | default: linked_story.character_name.value | handleize %}
+          {% if candidate_owner == owner_key and linked_story.title.value != blank %}
+            {% unless linked_story.featured.value %}
+              {% assign linked_card_image = linked_story.cover.value | default: c.background.value | default: c.portrait.value %}
+              {% render 'senson-character-story-row', character:c, section:section, card_key:linked_story.system.handle, card_title:linked_story.title.value, card_image:linked_card_image, card_summary:linked_story.summary.value, card_excerpt:linked_story.excerpt.value, card_audio:linked_story.audio.value, card_duration:linked_story.duration.value, card_link:linked_story.continue_link.value %}
+            {% endunless %}
           {% endif %}
         {% endfor %}
       {% elsif c.more_story_title.value != blank %}

@@ -294,7 +294,20 @@
       {% if manual_count == 0 and request.design_mode %}<p>Add Episode blocks and assign the character handle.</p>{% endif %}
     </div>
   </div>
-  {% assign modal_cover = metaobject.main_story.value.cover.value | default: metaobject.story_image.value | default: metaobject.background.value %}
+{%- liquid
+  assign main_story = metaobject.main_story.value
+  if main_story == blank
+    assign owner_key = metaobject.system.handle | handleize
+    for candidate in shop.metaobjects.senson_interactive_story.values
+      assign candidate_owner = candidate.character.value.system.handle | default: candidate.character_name.value | handleize
+      if owner_key != blank and candidate_owner == owner_key and candidate.featured.value and candidate.title.value != blank
+        assign main_story = candidate
+        break
+      endif
+    endfor
+  endif
+-%}
+  {% assign modal_cover = main_story.cover.value | default: metaobject.story_image.value | default: metaobject.background.value %}
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
   <dialog class="senson-episode-dialog senson-player-dialog" aria-labelledby="episode-title-{{ section.id }}">
     <div class="player-header">
@@ -375,7 +388,7 @@ if (!customElements.get('senson-episode-player')) {
           lines = [...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').split('\n').map(t=>t.trim()).filter(Boolean);
           hasAudio=!locked&&!!ep.dataset.audio;
           dialog.querySelector('[data-title]').textContent=ep.dataset.title; $('[data-sticky-title]').textContent=ep.dataset.title;
-          $('[data-episode-kicker]').textContent={{ metaobject.main_story.value.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
+          $('[data-episode-kicker]').textContent={{ main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
           $('[data-preview]').hidden=locked; $('[data-locked-panel]').hidden=!locked;
           $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
           $('[data-unlock]').textContent=ep.dataset.link?{{ section.settings.unlock_label | json }}:{{ section.settings.app_label | json }};

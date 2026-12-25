@@ -1,5 +1,22 @@
 {% assign c = metaobject %}
-{% assign primary_story = c.main_story.value %}{% assign primary_title = primary_story.title.value | default: c.story_title.value %}{% assign primary_label = primary_story.label.value | default: primary_story.genre.value | default: c.story_genre.value %}{% assign primary_summary = primary_story.summary.value | default: c.story_description.value %}{% assign primary_link = primary_story.continue_link.value | default: c.story_link.value %}
+{%- liquid
+  assign main_story = metaobject.main_story.value
+  if main_story == blank
+    assign owner_key = metaobject.system.handle | handleize
+    for candidate in shop.metaobjects.senson_interactive_story.values
+      assign candidate_owner = candidate.character.value.system.handle | default: candidate.character_name.value | handleize
+      if owner_key != blank and candidate_owner == owner_key and candidate.featured.value and candidate.title.value != blank
+        assign main_story = candidate
+        break
+      endif
+    endfor
+  endif
+  assign primary_story = main_story
+  assign primary_title = primary_story.title.value | default: c.story_title.value
+  assign primary_label = primary_story.label.value | default: primary_story.genre.value | default: c.story_genre.value
+  assign primary_summary = primary_story.summary.value | default: c.story_description.value
+  assign primary_link = primary_story.continue_link.value | default: c.story_link.value
+-%}
 {% assign hero = c.portrait.value %}
 {% assign backdrop = c.background.value %}
 {% assign story = primary_story.cover.value | default: c.story_image.value %}
