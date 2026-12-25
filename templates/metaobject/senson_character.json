@@ -12,40 +12,49 @@
     "hero": {
       "type": "senson-character-banner",
       "settings": {
+        "directory_link": "",
         "allow_transparent_header": false,
+        "overlay_opacity": 35,
+        "desktop_height": "600px",
+        "mobile_height": "640px",
+        "show_phone_desktop": false,
+        "phone_max_width_desktop": 320,
+        "phone_max_width_mobile": 280,
+        "mobile_phone_offset_top": 42,
+        "accent_color": "#f287ec",
         "tag": "AI Character",
         "tag_html_tag": "div",
         "title": "",
+        "title_html_tag": "h1",
         "description": "",
         "mobile_description": "",
-        "title_html_tag": "h1",
-        "desktop_height": "600px",
-        "mobile_height": "640px",
         "desktop_text_offset_top": 30,
         "mobile_text_offset_top": 22,
         "desktop_buttons_offset_bottom": 20,
         "mobile_buttons_offset_bottom": 8,
-        "overlay_opacity": 35,
+        "desktop_buttons_layout": "row",
+        "mobile_buttons_layout": "column",
+        "button_width_desktop": 220,
+        "button_width_mobile": 240,
         "primary_button_text": "Play episode 1",
         "primary_button_action": "link",
+        "primary_button_link": "",
+        "primary_external_video_url": "",
+        "primary_button_scroll_target": "custom",
+        "primary_button_scroll_custom": "",
         "secondary_button_text": "Chat free",
         "secondary_button_action": "link",
         "secondary_button_link": "https://app.senson.ai/",
-        "directory_link": "/pages/ai-character-chat"
+        "external_video_url": "",
+        "secondary_button_scroll_target": "custom",
+        "secondary_button_scroll_custom": ""
       }
     },
     "episodes": {
       "type": "senson-character-episodes",
       "settings": {
-        "title": "Episodes",
         "eyebrow": "Interactive Stories",
-        "description": "<p>Explore the story through free text previews. Continue in the SensOn app when available.</p>",
-        "background_color": "#000000",
-        "title_color": "#FFFFFF",
-        "description_color": "#CACACA",
-        "question_color": "#FFFFFF",
-        "answer_color": "#D9D9D9",
-        "divider_color": "#333333",
+        "title": "Episodes",
         "free_label": "Free preview",
         "locked_label": "Continue in app",
         "locked_description": "Continue this episode in SensOn.",
@@ -56,120 +65,85 @@
         "text_label": "Timed text preview",
         "audio_label": "Audio preview",
         "unavailable_label": "Preview coming soon.",
-        "transcript_label": "Read full excerpt"
-      },
-      "blocks": {
-        "cal_episode_01": {
-          "type": "episode",
-          "settings": {
-            "character_handle": "cal",
-            "title": "The Photograph",
-            "summary": "Why did he pretend you’d never met?",
-            "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
-            "duration": 20,
-            "requires_account": false,
-            "audio": "",
-            "continue_link": ""
-          }
-        },
-        "cal_episode_02": {
-          "type": "episode",
-          "settings": {
-            "character_handle": "cal",
-            "title": "Three Years Ago",
-            "summary": "A date that changes everything.",
-            "excerpt": "That’s us. Same table, same terrible wine.\nLook at the date. Three years ago.\nYou bought me six months ago. So tell me…\nWho’s the man wearing my face?",
-            "duration": 20,
-            "requires_account": false,
-            "audio": "",
-            "continue_link": ""
-          }
-        },
-        "cal_episode_03": {
-          "type": "episode",
-          "settings": {
-            "character_handle": "cal",
-            "title": "In His Handwriting",
-            "summary": "Only one line belongs to Cal.",
-            "excerpt": "",
-            "duration": 20,
-            "requires_account": true,
-            "audio": "",
-            "continue_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "cal_episode_01",
-        "cal_episode_02",
-        "cal_episode_03"
-      ]
+        "transcript_label": "Read full excerpt",
+        "description": "<p>Explore the story through free text previews. Continue in the SensOn app when available.</p>",
+        "app_link": "",
+        "accent_color": "#f287ec",
+        "title_color": "#ffffff",
+        "description_color": "#cacaca",
+        "question_color": "#ffffff",
+        "answer_color": "#d9d9d9",
+        "divider_color": "#333333",
+        "background_color": "#000000",
+        "padding_desktop": 60,
+        "padding_mobile": 45
+      }
     },
     "meet": {
       "type": "senson-character-meet",
       "settings": {
-        "subtitle": "AI Characters",
-        "heading_prefix": "Meet",
+        "color_background": "#000000",
+        "card_bg": "#f7e9f8",
+        "subtitle_color": "#f287ec",
+        "heading_color": "#ffffff",
+        "description_color": "#000000",
+        "name_color": "#000000",
+        "role_color": "#000000",
+        "quote_color": "#4d404c",
+        "followers_color": "#000000",
         "desktop_padding_top": 60,
         "desktop_padding_bottom": 60,
-        "cta_background": "#F287EC",
-        "cta_text_color": "#000000",
-        "cta_outline_color": "#B83BA7",
-        "color_background": "#000000",
-        "heading_color": "#FFFFFF",
-        "subtitle_color": "#F287EC",
-        "card_bg": "#F7E9F8",
-        "quote_color": "#4D404C",
+        "mobile_padding_top": 45,
+        "mobile_padding_bottom": 45,
+        "subtitle": "AI Characters",
+        "heading_prefix": "Meet",
         "chat_label": "Chat with",
-        "open_label": "Open SensOn"
+        "open_label": "Open SensOn",
+        "app_link": "",
+        "cta_background": "#f287ec",
+        "cta_text_color": "#000000",
+        "cta_outline_color": "#b83ba7"
       }
     },
     "more": {
       "type": "senson-character-more",
       "settings": {
-        "subtitle": "Interactive Stories",
-        "heading_prefix": "Explore More With",
-        "opening_title": "Opening line",
+        "color_background": "#000000",
+        "card_bg": "#f7e9f8",
+        "subtitle_color": "#f287ec",
+        "heading_color": "#ffffff",
+        "description_color": "#000000",
+        "name_color": "#000000",
+        "role_color": "#000000",
+        "quote_color": "#000000",
+        "followers_color": "#000000",
         "desktop_padding_top": 60,
         "desktop_padding_bottom": 60,
-        "stories_label": "Browse Stories",
-        "stories_link": "/pages/interactive-stories",
-        "preview_fallback_character": "Cal",
-        "preview_fallback_excerpt": "A new entry appears in his memory log.\nIt’s dated tomorrow.\n“I wanted to remember what it might feel like if you stayed.”",
-        "preview_fallback_opening": "Before Dinner",
-        "color_background": "#000000",
-        "heading_color": "#FFFFFF",
-        "subtitle_color": "#F287EC",
-        "card_bg": "#1B1325",
-        "name_color": "#FFFFFF",
-        "role_color": "#C5BCCA",
-        "quote_color": "#FFFFFF",
-        "followers_color": "#FFFFFF",
-        "outline_text_color": "#F287EC",
+        "mobile_padding_top": 45,
+        "mobile_padding_bottom": 45,
+        "subtitle": "Interactive Stories",
+        "heading_prefix": "Explore More With",
         "related_label": "Separate story",
         "opening_label": "Opening line",
+        "opening_title": "Opening line",
+        "stories_label": "Browse Stories",
+        "stories_link": "/pages/interactive-stories",
         "story_button_label": "Explore Story",
-        "chat_button_label": "Start Chatting"
+        "chat_button_label": "Start Chatting",
+        "outline_text_color": "#F287EC",
+        "preview_fallback_character": "Cal",
+        "preview_fallback_excerpt": "A new entry appears in his memory log.\nIt’s dated tomorrow.\n“I wanted to remember what it might feel like if you stayed.”",
+        "preview_fallback_opening": "Before Dinner"
       }
     },
     "related": {
       "type": "senson-character-related",
-      "settings": {
-        "heading": "You Might Also Like",
-        "subtitle": "AI Characters",
-        "display_count": 4,
-        "auto_fill": true,
-        "fallback_app_link": "https://app.senson.ai/",
-        "fallback_app_label": "Open SensOn",
-        "directory_link": "/pages/ai-character-chat",
-        "directory_label": "All Characters"
-      },
       "blocks": {
         "asher": {
           "type": "manual_character",
           "settings": {
-            "name": "Asher",
             "portrait": "shopify://shop_images/Asher.jpg",
+            "name": "Asher",
             "tags": "Mysterious; Playful",
             "quote": "“Before you ask, you left this in the back seat.”",
             "audio": "",
@@ -180,8 +154,8 @@
         "carmen": {
           "type": "manual_character",
           "settings": {
-            "name": "Carmen",
             "portrait": "shopify://shop_images/Carmen.webp",
+            "name": "Carmen",
             "tags": "Mysterious; Romance",
             "quote": "“There’s one song I don’t sing for strangers.”",
             "audio": "",
@@ -192,8 +166,8 @@
         "jasper": {
           "type": "manual_character",
           "settings": {
-            "name": "Jasper",
             "portrait": "shopify://shop_images/jasper-M1.jpg",
+            "name": "Jasper",
             "tags": "Gentle; Romance",
             "quote": "“Would you rather see a masterpiece or a secret?”",
             "audio": "",
@@ -204,8 +178,8 @@
         "kai": {
           "type": "manual_character",
           "settings": {
-            "name": "Kai",
             "portrait": "shopify://shop_images/KAI_-_M6.jpg",
+            "name": "Kai",
             "tags": "Playful; Romance",
             "quote": "“I bet I can still make you laugh before sunset.”",
             "audio": "",
@@ -219,24 +193,27 @@
         "carmen",
         "jasper",
         "kai"
-      ]
+      ],
+      "settings": {
+        "subtitle": "AI Characters",
+        "heading": "You Might Also Like",
+        "display_count": 4,
+        "auto_fill": true,
+        "preview_label": "Preview",
+        "pause_label": "Pause",
+        "chat_label": "Chat free",
+        "directory_label": "All characters",
+        "directory_link": "",
+        "background": "#0d0913",
+        "card_background": "#1b1622",
+        "text_color": "#ffffff",
+        "accent": "#f287ec",
+        "fallback_app_link": "https://app.senson.ai/",
+        "fallback_app_label": "Open SensOn"
+      }
     },
     "faq": {
       "type": "web-introduction-faq",
-      "settings": {
-        "eyebrow": "Questions, Answered",
-        "title": "Before You Meet Your Character",
-        "description": "<p>Find answers to common questions about story previews, continuing episodes, and starting a conversation.</p>",
-        "background_color": "#000000",
-        "title_color": "#FFFFFF",
-        "description_color": "#FFFFFF",
-        "question_color": "#FFFFFF",
-        "answer_color": "#999999",
-        "divider_color": "#333333",
-        "accent_color": "#F287EC",
-        "padding_desktop": 80,
-        "padding_mobile": 40
-      },
       "blocks": {
         "q1": {
           "type": "faq",
@@ -264,29 +241,20 @@
         "q1",
         "q2",
         "q3"
-      ]
-    },
-    "content_footer": {
-      "type": "web-introduction-footer",
-      "name": "Web introduction footer",
+      ],
       "settings": {
-        "desktop_image": "shopify://shop_images/Ready_to_meet_the_fantasy_that_meets_you_back_a34a3023-d400-4412-88b8-5cea273ed02e.jpg",
-        "mobile_image": "shopify://shop_images/Ready_to_meet_the_fantasy_that_meets_you_back.jpg",
-        "overlay_opacity": 0,
+        "eyebrow": "Questions, Answered",
+        "title": "Before You Meet Your Character",
+        "description": "<p>Find answers to common questions about story previews, continuing episodes, and starting a conversation.</p>",
+        "background_color": "#000000",
         "accent_color": "#f287ec",
-        "tag": "Your Mood. Your Fantasy. Your Rhythm.",
-        "title": "Ready To Meet The Fantasy That Meets You Back?",
-        "description": "<p>Start exploring personalized AI companions and interactive voice stories today.</p>",
-        "button_text": "Start Free Trial",
-        "button_link": "https://app.senson.ai/?utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction",
-        "button_border_color": "#f287ec",
-        "product_max_width_desktop": 360,
-        "product_max_width_mobile": 260,
-        "footnote": "No device required · Cancel anytime",
-        "desktop_height": "720px",
-        "mobile_height": "710px",
-        "padding_desktop": 96,
-        "padding_mobile": 64
+        "title_color": "#ffffff",
+        "description_color": "#ffffff",
+        "question_color": "#ffffff",
+        "answer_color": "#999999",
+        "divider_color": "#333333",
+        "padding_desktop": 80,
+        "padding_mobile": 40
       }
     }
   },
@@ -296,7 +264,6 @@
     "meet",
     "more",
     "related",
-    "faq",
-    "content_footer"
+    "faq"
   ]
 }
