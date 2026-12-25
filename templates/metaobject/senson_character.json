@@ -67,8 +67,68 @@
       "type": "senson-character-related",
       "settings": {
         "heading": "You Might Also Like",
-        "subtitle": "AI Characters"
-      }
+        "subtitle": "AI Characters",
+        "display_count": 4,
+        "auto_fill": true,
+        "fallback_app_link": "https://app.senson.ai/",
+        "fallback_app_label": "Open SensOn"
+      },
+      "blocks": {
+        "asher": {
+          "type": "manual_character",
+          "settings": {
+            "name": "Asher",
+            "portrait": "shopify://shop_images/Asher.jpg",
+            "tags": "Mysterious; Playful",
+            "quote": "“Before you ask, you left this in the back seat.”",
+            "audio": "",
+            "chat_link": "",
+            "profile_link": ""
+          }
+        },
+        "carmen": {
+          "type": "manual_character",
+          "settings": {
+            "name": "Carmen",
+            "portrait": "shopify://shop_images/Carmen.webp",
+            "tags": "Mysterious; Romance",
+            "quote": "“There’s one song I don’t sing for strangers.”",
+            "audio": "",
+            "chat_link": "",
+            "profile_link": ""
+          }
+        },
+        "jasper": {
+          "type": "manual_character",
+          "settings": {
+            "name": "Jasper",
+            "portrait": "shopify://shop_images/jasper-M1.jpg",
+            "tags": "Gentle; Romance",
+            "quote": "“Would you rather see a masterpiece or a secret?”",
+            "audio": "",
+            "chat_link": "",
+            "profile_link": ""
+          }
+        },
+        "kai": {
+          "type": "manual_character",
+          "settings": {
+            "name": "Kai",
+            "portrait": "shopify://shop_images/KAI_-_M6.jpg",
+            "tags": "Playful; Romance",
+            "quote": "“I bet I can still make you laugh before sunset.”",
+            "audio": "",
+            "chat_link": "",
+            "profile_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "asher",
+        "carmen",
+        "jasper",
+        "kai"
+      ]
     },
     "faq": {
       "type": "web-introduction-faq",
