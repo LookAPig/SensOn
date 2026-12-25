@@ -163,8 +163,36 @@
   #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:16px;line-height:1.45}
   #shopify-section-{{ section.id }} .scp-more .story-cta .button{border-radius:999px;min-height:48px;background:#F287EC;border-color:#F287EC;color:#000;font-size:18px;font-weight:500;text-transform:none}
   @media(max-width:749px){#shopify-section-{{ section.id }} .scp-more .inner{margin-inline:16px}#shopify-section-{{ section.id }} .scp-more .header{margin-bottom:24px}#shopify-section-{{ section.id }} .scp-more .subtitle{font-size:16px;margin-bottom:10px}#shopify-section-{{ section.id }} .scp-more .title{font-size:24px;line-height:1.15}#shopify-section-{{ section.id }} .scp-more .card .quote{font-size:14px}#shopify-section-{{ section.id }} .scp-more .story-cta .button{min-height:44px;font-size:14px}}
+
+  #shopify-section-{{ section.id }} .scp-more .grid{gap:16px}
+  #shopify-section-{{ section.id }} .scp-more .card{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:stretch;min-height:210px;overflow:hidden;border-radius:16px}
+  #shopify-section-{{ section.id }} .scp-more .card:not(:has(.mini-media)){grid-template-columns:1fr}
+  #shopify-section-{{ section.id }} .scp-more .mini-media{position:relative;height:100%;min-height:210px;aspect-ratio:auto;border-radius:0;background:#211a23;overflow:hidden}
+  #shopify-section-{{ section.id }} .scp-more .mini-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+  #shopify-section-{{ section.id }} .scp-more .mini-media .media-link{display:block;width:100%;height:100%}
+  #shopify-section-{{ section.id }} .scp-more .card .body{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:20px 24px;gap:0}
+  #shopify-section-{{ section.id }} .scp-more .card .role{font-size:14px;line-height:1.2;color:#666;margin:0}
+  #shopify-section-{{ section.id }} .scp-more .card .name{font-size:20px;line-height:1.25;margin:8px 0 0;font-weight:500}
+  #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:16px;line-height:1.45;margin:12px 0 0}
+  #shopify-section-{{ section.id }} .scp-more .mini-action{margin-top:16px}
+  #shopify-section-{{ section.id }} .scp-more .mini-cta{border-color:#F287EC!important;color:{{ section.settings.outline_text_color }};background:transparent;min-height:44px;min-width:min(144px,100%);border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;text-transform:none}
+  #shopify-section-{{ section.id }} .scp-more .mini-cta .button__content{padding:10px 16px;text-align:center}
+  #shopify-section-{{ section.id }} .scp-more .mini-media audio {display:none}
+  @media(max-width:749px) {
+    #shopify-section-{{ section.id }} .scp-more .grid{grid-template-columns:1fr;gap:12px}
+    #shopify-section-{{ section.id }} .scp-more .card{grid-template-columns:minmax(96px,34%) minmax(0,1fr);min-height:132px}
+    #shopify-section-{{ section.id }} .scp-more .mini-media{min-height:132px}
+    #shopify-section-{{ section.id }} .scp-more .card .body{padding:14px 16px}
+    #shopify-section-{{ section.id }} .scp-more .card .role{font-size:12px}
+    #shopify-section-{{ section.id }} .scp-more .card .name{font-size:16px;margin-top:6px}
+    #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:13px;margin-top:8px}
+    #shopify-section-{{ section.id }} .scp-more .mini-action{margin-top:12px}
+  }
 </style>
 {% assign c = metaobject %}
+{% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
+{% assign opening_image = c.opening_line_image.value | default: c.avatar.value | default: c.portrait.value %}
+{% assign opening_title = c.opening_line_title.value | default: section.settings.opening_title %}
 {% if c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
 <section class="scp-more">
   <div class="container inner">
@@ -174,26 +202,54 @@
     </div>
     <div class="grid">
       {% if c.more_story_title.value != blank %}
-      <article class="card card--filled"><div class="body">
-        <p class="role">{{ section.settings.related_label | escape }}</p>
-        <h3 class="name">{% if c.more_story_link.value != blank %}<a href="{{ c.more_story_link.value | escape }}">{% endif %}{{ c.more_story_title.value | escape }}{% if c.more_story_link.value != blank %}</a>{% endif %}</h3>
-        <p class="quote">{{ c.more_story_description.value | escape | newline_to_br }}</p>
-      </div></article>
+      <article class="card card--filled">
+        {% if related_image != blank %}
+          <div class="media mini-media">
+            {% if c.more_story_link.value != blank %}<a href="{{ c.more_story_link.value | escape }}" class="media-link" aria-label="{{ c.more_story_title.value | escape }}">{% endif %}
+            {{ related_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
+            {% if c.more_story_link.value != blank %}</a>{% endif %}
+          </div>
+        {% endif %}
+        <div class="body">
+          <p class="role">{{ section.settings.related_label | escape }}</p>
+          <h3 class="name">{{ c.more_story_title.value | escape }}</h3>
+          <p class="quote">{{ c.more_story_description.value | escape | newline_to_br }}</p>
+          {% if c.more_story_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.story_button_label,href:c.more_story_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
+        </div>
+      </article>
       {% endif %}
       {% if c.quote.value != blank %}
-      <article class="card card--filled"><div class="body">
-        <p class="role">{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}</p>
-        <h3 class="name">{{ section.settings.opening_title | escape }}</h3>
-        <p class="quote">{{ c.quote.value | escape }}</p>
-        {% if c.audio.value != blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview" style="margin-top:16px;width:100%"></audio>{% endif %}
-      </div></article>
+      <article class="card card--filled">
+        {% if opening_image != blank %}
+          <div class="media mini-media">
+            {{ opening_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
+            {% if c.audio.value != blank %}
+              <button class="play" type="button" data-mini-play aria-label="Play opening line" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-play-icon><path d="M8 5v14l11-7z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+              <audio preload="none" src="{{ c.audio.value | escape }}" data-mini-audio></audio>
+            {% endif %}
+          </div>
+        {% endif %}
+        <div class="body">
+          <p class="role">{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}</p>
+          <h3 class="name">{{ opening_title | escape }}</h3>
+          <p class="quote">{{ c.quote.value | escape }}</p>
+          {% if c.audio.value != blank and opening_image == blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview" style="margin-top:12px;width:100%"></audio>{% endif %}
+          {% if c.chat_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.chat_button_label,href:c.chat_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
+        </div>
+      </article>
       {% endif %}
     </div>
     {% if section.settings.stories_link != blank %}
-    <div class="story-cta">{% render 'button',content:section.settings.stories_label,href:section.settings.stories_link,style:'solid' %}</div>
+      <div class="story-cta">{% render 'button',content:section.settings.stories_label,href:section.settings.stories_link,style:'solid' %}</div>
     {% endif %}
   </div>
 </section>
+<script>
+(()=>{const root=document.getElementById('shopify-section-{{ section.id }}');if(!root)return;root.querySelectorAll('[data-mini-play]').forEach(btn=>{const audio=btn.parentElement.querySelector('[data-mini-audio]');if(!audio)return;const update=()=>{const playing=!audio.paused;btn.setAttribute('aria-pressed',String(playing));btn.setAttribute('aria-label',playing?'Pause opening line':'Play opening line');btn.querySelector('[data-play-icon]').hidden=playing;btn.querySelector('[data-pause-icon]').hidden=!playing};btn.addEventListener('click',()=>{if(audio.paused){document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()});audio.play().catch(()=>{})}else audio.pause()});audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',update)})})();
+</script>
 {% endif %}
 {% schema %}
 {
@@ -330,6 +386,24 @@
       "type": "url",
       "id": "stories_link",
       "label": "Stories page URL"
+    },
+    {
+      "type": "text",
+      "id": "story_button_label",
+      "label": "Related story CTA",
+      "default": "Explore Story"
+    },
+    {
+      "type": "text",
+      "id": "chat_button_label",
+      "label": "Opening line CTA",
+      "default": "Start Chatting"
+    },
+    {
+      "type": "color",
+      "id": "outline_text_color",
+      "label": "Outline CTA text",
+      "default": "#B83BA7"
     }
   ],
   "presets": [
