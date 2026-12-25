@@ -236,7 +236,7 @@
     #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) {
       display:grid;
       grid-template-columns:[full-start] max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2)) [episodes-start] minmax(0,1.7fr) [episodes-end] clamp(24px,3vw,48px) [meet-start] minmax(0,1fr) [meet-end] max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2)) [full-end];
-      grid-auto-flow:row;
+      grid-auto-flow:row; background: {{ section.settings.background_color }};
       align-items:start;
     }
     #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > * {grid-column:full-start/full-end;min-width:0}

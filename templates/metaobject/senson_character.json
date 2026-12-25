@@ -38,7 +38,13 @@
       "settings": {
         "title": "Episodes",
         "eyebrow": "Interactive Stories",
-        "description": "<p>Explore the story through free text previews. Continue in the SensOn app when available.</p>"
+        "description": "<p>Explore the story through free text previews. Continue in the SensOn app when available.</p>",
+        "background_color": "#000000",
+        "title_color": "#FFFFFF",
+        "description_color": "#CACACA",
+        "question_color": "#FFFFFF",
+        "answer_color": "#D9D9D9",
+        "divider_color": "#333333"
       }
     },
     "meet": {
@@ -50,7 +56,12 @@
         "desktop_padding_bottom": 60,
         "cta_background": "#F287EC",
         "cta_text_color": "#000000",
-        "cta_outline_color": "#B83BA7"
+        "cta_outline_color": "#B83BA7",
+        "color_background": "#000000",
+        "heading_color": "#FFFFFF",
+        "subtitle_color": "#F287EC",
+        "card_bg": "#F7E9F8",
+        "quote_color": "#4D404C"
       }
     },
     "more": {
@@ -62,7 +73,14 @@
         "desktop_padding_top": 60,
         "desktop_padding_bottom": 60,
         "stories_label": "Browse Stories",
-        "stories_link": "/pages/interactive-stories"
+        "stories_link": "/pages/interactive-stories",
+        "preview_fallback_character": "Cal",
+        "preview_fallback_excerpt": "A new entry appears in his memory log.\nIt’s dated tomorrow.\n“I wanted to remember what it might feel like if you stayed.”",
+        "preview_fallback_opening": "Before Dinner",
+        "color_background": "#000000",
+        "heading_color": "#FFFFFF",
+        "subtitle_color": "#F287EC",
+        "card_bg": "#F7E9F8"
       }
     },
     "related": {

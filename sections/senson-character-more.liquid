@@ -190,11 +190,38 @@
   }
   #shopify-section-{{ section.id }} .scp-more .more-preview-title{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:left;cursor:pointer}
   #shopify-section-{{ section.id }} .scp-more .more-preview-title:focus-visible{outline:2px solid #F287EC;outline-offset:3px}
+
+  /* Compact P0 story-entry rows, using the existing story card styles. */
+  #shopify-section-{{ section.id }} .scp-more .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #shopify-section-{{ section.id }} .scp-more .card{grid-template-columns:104px minmax(0,1fr);min-height:112px;max-width:none;border-radius:12px;align-items:stretch}
+  #shopify-section-{{ section.id }} .scp-more .card:not(:has(.mini-media)){grid-template-columns:1fr}
+  #shopify-section-{{ section.id }} .scp-more .mini-media{min-height:112px;max-height:100%;aspect-ratio:auto}
+  #shopify-section-{{ section.id }} .scp-more .mini-media img{object-position:50% 34%}
+  #shopify-section-{{ section.id }} .scp-more .card .body{padding:14px 18px;gap:0;justify-content:center}
+  #shopify-section-{{ section.id }} .scp-more .card .role{font-size:12px;line-height:1.25}
+  #shopify-section-{{ section.id }} .scp-more .card .name{font-size:18px;line-height:1.2;margin:5px 0 0}
+  #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:14px;line-height:1.35;margin:6px 0 0}
+  #shopify-section-{{ section.id }} .scp-more .play{width:30px;height:30px;left:8px;bottom:8px;font-size:13px}
+  #shopify-section-{{ section.id }} .scp-more .story-cta{margin-top:32px}
+  @media(max-width:749px){
+    #shopify-section-{{ section.id }} .scp-more .grid{grid-template-columns:1fr;gap:12px}
+    #shopify-section-{{ section.id }} .scp-more .card{grid-template-columns:80px minmax(0,1fr);min-height:96px}
+    #shopify-section-{{ section.id }} .scp-more .mini-media{min-height:96px}
+    #shopify-section-{{ section.id }} .scp-more .card .body{padding:12px}
+    #shopify-section-{{ section.id }} .scp-more .card .name{font-size:16px}
+    #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:13px}
+    #shopify-section-{{ section.id }} .scp-more .story-cta{margin-top:24px}
+  }
 </style>
 {% assign c = metaobject %}
 {% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
 {% assign opening_image = c.opening_line_image.value | default: c.avatar.value | default: c.portrait.value %}
 {% assign opening_title = c.opening_line_title.value | default: section.settings.opening_title %}
+{% assign more_excerpt = c.more_story_excerpt.value %}
+{% if c.name.value == section.settings.preview_fallback_character %}
+  {% assign more_excerpt = more_excerpt | default: section.settings.preview_fallback_excerpt %}
+  {% assign opening_title = c.opening_line_title.value | default: section.settings.preview_fallback_opening | default: opening_title %}
+{% endif %}
 {% if c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
 <interactive-story-library class="scp-more" data-page-size="12">
   <div class="container inner">
@@ -204,13 +231,13 @@
     </div>
     <div class="grid">
       {% if c.more_story_title.value != blank %}
-      <article class="card card--filled" data-is-card data-key="more-story" data-name="{{ c.more_story_title.value | escape }}" data-genre="{{ section.settings.related_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if related_image != blank %}{{ related_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ c.more_story_excerpt.value | escape }}" data-audio="{{ c.more_story_audio.value | escape }}" data-duration="{{ c.more_story_duration.value | default:15 }}" data-continue="{{ c.more_story_link.value | default:c.chat_link.value | escape }}">
+      <article class="card card--filled" data-is-card data-key="more-story" data-name="{{ c.more_story_title.value | escape }}" data-genre="{{ section.settings.related_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if related_image != blank %}{{ related_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ more_excerpt | escape }}" data-audio="{{ c.more_story_audio.value | escape }}" data-duration="{{ c.more_story_duration.value | default:15 }}" data-continue="{{ c.more_story_link.value | default:c.chat_link.value | escape }}">
         {% if related_image != blank %}
           <div class="media mini-media">
             {% if c.more_story_link.value != blank %}<a href="{{ c.more_story_link.value | escape }}" class="media-link" aria-label="{{ c.more_story_title.value | escape }}">{% endif %}
             {{ related_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
             {% if c.more_story_link.value != blank %}</a>{% endif %}
-            {% if c.more_story_excerpt.value != blank or c.more_story_audio.value != blank %}<button class="play" type="button" data-is-preview="more-story" aria-label="Play story preview">▶</button>{% endif %}
+            {% if more_excerpt != blank or c.more_story_audio.value != blank %}<button class="play" type="button" data-is-preview="more-story" aria-label="Play story preview">▶</button>{% endif %}
           </div>
         {% endif %}
         <div class="body">
@@ -399,6 +426,21 @@
       "id": "outline_text_color",
       "label": "Outline CTA text",
       "default": "#B83BA7"
+    },
+    {
+      "type": "text",
+      "id": "preview_fallback_character",
+      "label": "Draft preview fallback character"
+    },
+    {
+      "type": "textarea",
+      "id": "preview_fallback_excerpt",
+      "label": "Draft preview fallback excerpt"
+    },
+    {
+      "type": "text",
+      "id": "preview_fallback_opening",
+      "label": "Draft preview opening title"
     }
   ],
   "presets": [
@@ -408,4 +450,5 @@
   ]
 }
 {% endschema %}
+
 
