@@ -77,7 +77,53 @@
         "background_color": "#000000",
         "padding_desktop": 60,
         "padding_mobile": 45
-      }
+      },
+      "blocks": {
+        "cal_episode_01": {
+          "type": "episode",
+          "settings": {
+            "character_handle": "cal",
+            "title": "The Photograph",
+            "summary": "Why did he pretend you’d never met?",
+            "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
+            "duration": 20,
+            "requires_account": false,
+            "audio": "",
+            "continue_link": ""
+          }
+        },
+        "cal_episode_02": {
+          "type": "episode",
+          "settings": {
+            "character_handle": "cal",
+            "title": "Three Years Ago",
+            "summary": "A date that changes everything.",
+            "excerpt": "That’s us. Same table, same terrible wine.\nLook at the date. Three years ago.\nYou bought me six months ago. So tell me…\nWho’s the man wearing my face?",
+            "duration": 20,
+            "requires_account": false,
+            "audio": "",
+            "continue_link": ""
+          }
+        },
+        "cal_episode_03": {
+          "type": "episode",
+          "settings": {
+            "character_handle": "cal",
+            "title": "In His Handwriting",
+            "summary": "Only one line belongs to Cal.",
+            "excerpt": "",
+            "duration": 20,
+            "requires_account": true,
+            "audio": "",
+            "continue_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cal_episode_01",
+        "cal_episode_02",
+        "cal_episode_03"
+      ]
     },
     "meet": {
       "type": "senson-character-meet",
