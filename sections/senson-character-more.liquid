@@ -232,7 +232,7 @@
 </style>
 {% assign c = metaobject %}
 {% assign linked_more_stories = c.stories.value %}
-{% assign linked_more_count = linked_more_stories.size | default: 0 %}
+{% assign linked_more_count = 0 %}{% for linked_story in linked_more_stories %}{% if linked_story.title.value != blank %}{% assign linked_more_count = linked_more_count | plus: 1 %}{% endif %}{% endfor %}
 {% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
 {% assign opening_image = c.opening_line_image.value | default: c.avatar.value | default: c.portrait.value %}
 {% assign opening_title = c.opening_line_title.value | default: section.settings.opening_title %}

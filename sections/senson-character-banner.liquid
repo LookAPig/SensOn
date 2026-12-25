@@ -500,7 +500,7 @@ body:not(:has(#character-first-episode)) #shopify-section-{{ section.id }} a[hre
 </style>
 
 <section
-  class="web_intro_banner"
+  class="web_intro_banner" data-main-story="{{ main_story.system.handle | escape }}"
   {% if section.settings.allow_transparent_header %}allow-transparent-header{% endif %}
 >
   <div class="media" aria-hidden="true">
