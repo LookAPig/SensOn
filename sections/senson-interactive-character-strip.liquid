@@ -1,0 +1,38 @@
+<style>
+#shopify-section-{{ section.id }} .is-characters{background:#0d0913;color:white;padding:60px 0}
+#shopify-section-{{ section.id }} .is-character-heading{text-align:center;margin:0 0 32px}
+#shopify-section-{{ section.id }} .is-character-heading p{font-size:24px;font-weight:600;color:#f287ec;margin:0 0 12px}
+#shopify-section-{{ section.id }} .is-character-heading h2{font-size:42px;line-height:1.1;font-weight:500;letter-spacing:-.035em;color:inherit;margin:0}
+#shopify-section-{{ section.id }} .is-character-list{display:flex;justify-content:center;gap:24px;overflow-x:auto;scrollbar-width:none;padding:4px}
+#shopify-section-{{ section.id }} .is-character-tile{flex:0 1 145px;min-width:105px;text-align:center;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;border:0;background:transparent;cursor:pointer;padding:0;font:inherit}
+#shopify-section-{{ section.id }} .is-character-tile img{width:112px;height:112px;object-fit:cover;object-position:50% 30%;border-radius:50%;border:2px solid #66516c;display:block}
+#shopify-section-{{ section.id }} .is-character-tile span{font-size:16px;margin-top:12px}
+#shopify-section-{{ section.id }} .is-character-tile:focus-visible{outline:2px solid #f287ec;outline-offset:3px;border-radius:8px}
+#shopify-section-{{ section.id }} .is-character-cta{text-align:center;margin-top:32px}
+@media(max-width:749px){#shopify-section-{{ section.id }} .is-characters{padding:45px 0}#shopify-section-{{ section.id }} .is-character-heading{text-align:left;margin-bottom:20px}#shopify-section-{{ section.id }} .is-character-heading p{font-size:16px;margin-bottom:10px}#shopify-section-{{ section.id }} .is-character-heading h2{font-size:24px}#shopify-section-{{ section.id }} .is-character-list{justify-content:flex-start;gap:16px;margin-right:-16px;padding-right:16px}#shopify-section-{{ section.id }} .is-character-tile{flex:0 0 82px;min-width:82px}#shopify-section-{{ section.id }} .is-character-tile img{width:76px;height:76px}#shopify-section-{{ section.id }} .is-character-tile span{font-size:13px;margin-top:8px}}
+</style>
+{% assign shown=0 %}{% assign seen='|' %}
+<section class="is-characters"><div class="container">
+<div class="is-character-heading"><p>{{ section.settings.subtitle | escape }}</p><h2>{{ section.settings.heading | escape }}</h2></div>
+<div class="is-character-list">
+{% if section.settings.auto_fill %}{% for profile in shop.metaobjects.senson_character.values %}
+{% assign name=profile.name.value %}{% assign portrait=profile.avatar.value | default:profile.portrait.value %}{% assign slug=name | handleize | prepend:'|' | append:'|' %}
+{% if name != blank and portrait != blank %}{% unless seen contains slug %}
+<a class="is-character-tile" href="{{ profile.system.url | default:profile.chat_link.value | default:'https://app.senson.ai/' }}">{{ portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ name | escape }}</span></a>
+{% assign shown=shown | plus:1 %}{% assign seen=seen | append:slug %}{% if shown >= section.settings.display_count %}{% break %}{% endif %}
+{% endunless %}{% endif %}
+{% endfor %}{% endif %}
+{% for block in section.blocks %}{% if shown >= section.settings.display_count %}{% break %}{% endif %}
+{% assign slug=block.settings.name | handleize | prepend:'|' | append:'|' %}
+{% unless seen contains slug %}{% if block.settings.name != blank and block.settings.portrait != blank %}
+{% if block.settings.profile_link != blank %}<a class="is-character-tile" href="{{ block.settings.profile_link }}" {{ block.shopify_attributes }}>{{ block.settings.portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ block.settings.name | escape }}</span></a>
+{% elsif block.settings.story_key != blank %}<button class="is-character-tile" type="button" data-is-character="{{ block.settings.story_key | handleize }}" {{ block.shopify_attributes }}>{{ block.settings.portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ block.settings.name | escape }}</span></button>
+{% else %}<a class="is-character-tile" href="{{ section.settings.fallback_app_link | default:'https://app.senson.ai/' }}" {{ block.shopify_attributes }}>{{ block.settings.portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ block.settings.name | escape }}</span></a>{% endif %}
+{% assign shown=shown | plus:1 %}{% assign seen=seen | append:slug %}
+{% endif %}{% endunless %}{% endfor %}
+</div>
+{% if section.settings.directory_link != blank %}<div class="is-character-cta">{% render 'button',content:section.settings.directory_label,href:section.settings.directory_link,style:'solid',background:'#F287EC',text_color:'#170b17' %}</div>{% endif %}
+</div></section>
+{% schema %}
+{"name":"Story character links","settings":[{"type":"text","id":"subtitle","label":"Eyebrow","default":"AI Characters"},{"type":"text","id":"heading","label":"Heading","default":"Meet the Characters"},{"type":"checkbox","id":"auto_fill","label":"Use active character metaobjects first","default":true},{"type":"range","id":"display_count","label":"Number of characters","min":1,"max":12,"step":1,"default":8},{"type":"url","id":"directory_link","label":"Character directory link"},{"type":"text","id":"directory_label","label":"Directory CTA","default":"All characters"},{"type":"url","id":"fallback_app_link","label":"General SensOn link"}],"blocks":[{"type":"manual_character","name":"Character","settings":[{"type":"text","id":"name","label":"Name"},{"type":"image_picker","id":"portrait","label":"Portrait"},{"type":"url","id":"profile_link","label":"Official profile link"},{"type":"text","id":"story_key","label":"Related story title (opens profile modal)"}]}],"max_blocks":12,"presets":[{"name":"Story character links"}]}
+{% endschema %}

@@ -60,7 +60,9 @@
         "heading_prefix": "Explore More With",
         "opening_title": "Opening line",
         "desktop_padding_top": 60,
-        "desktop_padding_bottom": 60
+        "desktop_padding_bottom": 60,
+        "stories_label": "Browse Stories",
+        "stories_link": "/pages/interactive-stories"
       }
     },
     "related": {

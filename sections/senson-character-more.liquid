@@ -188,13 +188,15 @@
     #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:13px;margin-top:8px}
     #shopify-section-{{ section.id }} .scp-more .mini-action{margin-top:12px}
   }
+  #shopify-section-{{ section.id }} .scp-more .more-preview-title{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:left;cursor:pointer}
+  #shopify-section-{{ section.id }} .scp-more .more-preview-title:focus-visible{outline:2px solid #F287EC;outline-offset:3px}
 </style>
 {% assign c = metaobject %}
 {% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
 {% assign opening_image = c.opening_line_image.value | default: c.avatar.value | default: c.portrait.value %}
 {% assign opening_title = c.opening_line_title.value | default: section.settings.opening_title %}
 {% if c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
-<section class="scp-more">
+<interactive-story-library class="scp-more" data-page-size="12">
   <div class="container inner">
     <div class="header">
       <p class="subtitle">{{ section.settings.subtitle | escape }}</p>
@@ -202,40 +204,35 @@
     </div>
     <div class="grid">
       {% if c.more_story_title.value != blank %}
-      <article class="card card--filled">
+      <article class="card card--filled" data-is-card data-key="more-story" data-name="{{ c.more_story_title.value | escape }}" data-genre="{{ section.settings.related_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if related_image != blank %}{{ related_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ c.more_story_excerpt.value | escape }}" data-audio="{{ c.more_story_audio.value | escape }}" data-duration="{{ c.more_story_duration.value | default:15 }}" data-continue="{{ c.more_story_link.value | default:c.chat_link.value | escape }}">
         {% if related_image != blank %}
           <div class="media mini-media">
             {% if c.more_story_link.value != blank %}<a href="{{ c.more_story_link.value | escape }}" class="media-link" aria-label="{{ c.more_story_title.value | escape }}">{% endif %}
             {{ related_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
             {% if c.more_story_link.value != blank %}</a>{% endif %}
+            {% if c.more_story_excerpt.value != blank or c.more_story_audio.value != blank %}<button class="play" type="button" data-is-preview="more-story" aria-label="Play story preview">▶</button>{% endif %}
           </div>
         {% endif %}
         <div class="body">
           <p class="role">{{ section.settings.related_label | escape }}</p>
-          <h3 class="name">{{ c.more_story_title.value | escape }}</h3>
-          <p class="quote">{{ c.more_story_description.value | escape | newline_to_br }}</p>
+          <h3 class="name"><button class="more-preview-title" type="button" data-is-preview="more-story">{{ c.more_story_title.value | escape }}</button></h3>
+          <p class="quote" data-is-summary>{{ c.more_story_description.value | escape | newline_to_br }}</p>
           {% if c.more_story_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.story_button_label,href:c.more_story_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
         </div>
       </article>
       {% endif %}
       {% if c.quote.value != blank %}
-      <article class="card card--filled">
+      <article class="card card--filled" data-is-card data-key="opening-line" data-name="{{ opening_title | escape }}" data-genre="{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if opening_image != blank %}{{ opening_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ c.quote.value | escape }}" data-audio="{{ c.audio.value | escape }}" data-duration="5" data-continue="{{ c.chat_link.value | escape }}">
         {% if opening_image != blank %}
           <div class="media mini-media">
             {{ opening_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
-            {% if c.audio.value != blank %}
-              <button class="play" type="button" data-mini-play aria-label="Play opening line" aria-pressed="false">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-play-icon><path d="M8 5v14l11-7z"/></svg>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-              </button>
-              <audio preload="none" src="{{ c.audio.value | escape }}" data-mini-audio></audio>
-            {% endif %}
+            <button class="play" type="button" data-is-preview="opening-line" aria-label="Play opening line">▶</button>
           </div>
         {% endif %}
         <div class="body">
           <p class="role">{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}</p>
-          <h3 class="name">{{ opening_title | escape }}</h3>
-          <p class="quote">{{ c.quote.value | escape }}</p>
+          <h3 class="name"><button class="more-preview-title" type="button" data-is-preview="opening-line">{{ opening_title | escape }}</button></h3>
+          <p class="quote" data-is-summary>{{ c.quote.value | escape }}</p>
           {% if c.audio.value != blank and opening_image == blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview" style="margin-top:12px;width:100%"></audio>{% endif %}
           {% if c.chat_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.chat_button_label,href:c.chat_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
         </div>
@@ -246,10 +243,8 @@
       <div class="story-cta">{% render 'button',content:section.settings.stories_label,href:section.settings.stories_link,style:'solid' %}</div>
     {% endif %}
   </div>
-</section>
-<script>
-(()=>{const root=document.getElementById('shopify-section-{{ section.id }}');if(!root)return;root.querySelectorAll('[data-mini-play]').forEach(btn=>{const audio=btn.parentElement.querySelector('[data-mini-audio]');if(!audio)return;const update=()=>{const playing=!audio.paused;btn.setAttribute('aria-pressed',String(playing));btn.setAttribute('aria-label',playing?'Pause opening line':'Play opening line');btn.querySelector('[data-play-icon]').hidden=playing;btn.querySelector('[data-pause-icon]').hidden=!playing};btn.addEventListener('click',()=>{if(audio.paused){document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()});audio.play().catch(()=>{})}else audio.pause()});audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',update)})})();
-</script>
+{% render 'senson-interactive-story-dialog',section:section %}</interactive-story-library>
+<script src="{{ 'senson-interactive-stories.js' | asset_url }}" defer></script>
 {% endif %}
 {% schema %}
 {
@@ -413,3 +408,4 @@
   ]
 }
 {% endschema %}
+

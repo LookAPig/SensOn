@@ -1,0 +1,20 @@
+<style>
+#shopify-section-{{ section.id }} .is-promo{background:#fff;padding:60px 0}
+#shopify-section-{{ section.id }} .is-promo-card{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:16px;background:#F7E9F8;min-height:300px}
+#shopify-section-{{ section.id }} .is-promo-media{height:100%;min-height:280px;overflow:hidden}
+#shopify-section-{{ section.id }} .is-promo-media img{width:100%;height:100%;object-fit:cover;display:block}
+#shopify-section-{{ section.id }} .is-promo-copy{padding:45px;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:16px;color:#000}
+#shopify-section-{{ section.id }} .is-promo-copy p{margin:0;line-height:1.4}
+#shopify-section-{{ section.id }} .is-promo-copy .is-kicker{color:#a52c96;font-size:16px;font-weight:600}
+#shopify-section-{{ section.id }} .is-promo-copy h2{margin:0;font-size:40px;font-weight:500;line-height:1.1;letter-spacing:-.035em}
+#shopify-section-{{ section.id }} .is-promo-button{min-height:48px;background:#F287EC;border:1px solid #F287EC;border-radius:999px;color:#170b17;padding:8px 24px;font:inherit;cursor:pointer}
+@media(max-width:749px){#shopify-section-{{ section.id }} .is-promo{padding:40px 0}#shopify-section-{{ section.id }} .is-promo-card{grid-template-columns:1fr;min-height:0}#shopify-section-{{ section.id }} .is-promo-media{min-height:0;aspect-ratio:3/2}#shopify-section-{{ section.id }} .is-promo-copy{padding:24px;text-align:center;align-items:center;gap:12px}#shopify-section-{{ section.id }} .is-promo-copy h2{font-size:24px}#shopify-section-{{ section.id }} .is-promo-copy p{font-size:14px}#shopify-section-{{ section.id }} .is-promo-button{min-height:44px;font-size:14px}}
+</style>
+<div class="is-promo"><div class="container"><div class="is-promo-card">
+{% if section.settings.image != blank %}<div class="is-promo-media">{{ section.settings.image | image_url:width:1200 | image_tag:loading:'lazy',widths:'360,540,720,1200',sizes:'(min-width:750px) 50vw, 100vw',alt:section.settings.title }}</div>{% endif %}
+<div class="is-promo-copy"><p class="is-kicker">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.title | escape }}</h2><p>{{ section.settings.description | escape }}</p>
+{% if section.settings.link != blank %}{% render 'button',content:section.settings.cta,href:section.settings.link,style:'solid',background:'#F287EC',text_color:'#170b17' %}{% elsif section.settings.story_key != blank %}<button type="button" class="is-promo-button" data-is-preview="{{ section.settings.story_key | handleize }}">{{ section.settings.cta | escape }}</button>{% endif %}
+</div></div></div></div>
+{% schema %}
+{"name":"Interactive story promo","settings":[{"type":"image_picker","id":"image","label":"Cover"},{"type":"text","id":"eyebrow","label":"Eyebrow","default":"From Instagram · @itswhisper_cal"},{"type":"text","id":"title","label":"Heading","default":"Seen the dinner scene?"},{"type":"textarea","id":"description","label":"Description","default":"Find out what Cal hid under your plate."},{"type":"text","id":"cta","label":"CTA","default":"Play episode 1"},{"type":"url","id":"link","label":"Official detail link"},{"type":"text","id":"story_key","label":"Fallback story title","default":"Dinner with Cal"}],"presets":[{"name":"Interactive story promo"}]}
+{% endschema %}

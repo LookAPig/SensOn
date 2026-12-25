@@ -1,0 +1,42 @@
+{% liquid
+  if story != blank
+    assign name = story.title.value
+    assign cover = story.cover.value
+    assign mood = story.genre.value
+    assign genre = story.label.value | default: mood
+    assign description = story.summary.value
+    assign profile = story.character.value
+    assign character = profile.name.value | default: story.character_name.value
+    assign avatar = profile.avatar.value | default: story.character_avatar.value | default: profile.portrait.value
+    assign excerpt = story.excerpt.value
+    assign audio = story.audio.value
+    assign duration = story.duration.value
+    assign continue_link = story.continue_link.value
+    assign character_link = profile.system.url | default: story.profile_link.value
+  else
+    assign name = block.settings.name
+    assign cover = block.settings.image
+    assign mood = block.settings.mood | default: block.settings.genre | split: '·' | first | strip
+    assign genre = block.settings.genre
+    assign description = block.settings.description
+    assign character = block.settings.character
+    assign avatar = block.settings.character_avatar
+    assign excerpt = block.settings.excerpt
+    assign audio = block.settings.audio
+    assign duration = block.settings.duration
+    assign continue_link = block.settings.continue_link
+    assign character_link = block.settings.character_link
+    assign story_link = block.settings.story_link
+  endif
+  assign key = name | handleize
+%}
+<article class="card card--filled" data-is-card data-key="{{ key }}" data-mood="{{ mood | handleize }}" data-name="{{ name | escape }}" data-cover="{% if cover != blank %}{{ cover | image_url: width: 1200 }}{% endif %}" data-character="{{ character | escape }}" data-avatar="{% if avatar != blank %}{{ avatar | image_url: width: 240 }}{% endif %}" data-genre="{{ genre | escape }}" data-excerpt="{{ excerpt | escape }}" data-audio="{{ audio | escape }}" data-duration="{{ duration | default: 30 }}" data-continue="{{ continue_link | escape }}" data-profile="{{ character_link | escape }}" data-story-link="{{ story_link | escape }}" {{ block.shopify_attributes }}>
+  <div class="media">
+    <button type="button" class="poster is-cover-button" data-is-preview="{{ key }}" aria-label="Preview {{ name | escape }}">{% if cover != blank %}{{ cover | image_url: width: 900 | image_tag: loading:'lazy', widths:'360,540,720,900', sizes:'(min-width:750px) 33vw, 50vw', alt:name }}{% else %}<span class="is-placeholder">✦</span>{% endif %}</button>
+    {% if excerpt != blank or audio != blank or story_link != blank %}<button class="play" type="button" data-is-preview="{{ key }}" aria-label="{{ section.settings.preview_label | escape }}: {{ name | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>{% endif %}
+    <button type="button" class="is-save" data-is-save="{{ key }}" aria-pressed="false" aria-label="Save {{ name | escape }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 8.6C20.8 15 12 20 12 20S3.2 15 3.2 8.6a4.7 4.7 0 0 1 8.8-2.2c1.3-2.5 8.8-3.4 8.8 2.2Z"/></svg></button>
+  </div>
+  <div class="body">{% if genre != blank %}<p class="role">{{ genre | escape }}</p>{% endif %}<h3 class="name"><button type="button" class="is-name" data-is-preview="{{ key }}">{{ name | escape }}</button></h3><p class="quote" data-is-summary>{{ description | escape }}</p>
+    {% if character != blank %}<div class="character-row"><button class="followers" type="button" data-is-character="{{ key }}">{% if avatar != blank %}{{ avatar | image_url: width:96 | image_tag: loading:'lazy', class:'character-avatar', alt:'' }}{% endif %}<span class="character-name">{{ character | escape }}</span></button></div>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,41 @@
+<style>
+interactive-story-library .is-dialog{position:fixed;inset:0;margin:auto;border:1px solid #3a2c42;background:#161019;color:white;border-radius:20px;padding:0;max-width:min(92vw,590px);width:100%;max-height:90dvh;overflow:auto;box-shadow:0 26px 100px rgba(0,0,0,.5);z-index:9999}
+interactive-story-library .is-dialog::backdrop{background:rgba(0,0,0,.72)}
+interactive-story-library .is-dialog [hidden]{display:none!important}
+interactive-story-library .is-dialog .is-close{position:sticky;top:10px;float:right;z-index:2;margin:10px;background:#241d2e;color:white;border:1px solid #67546e;border-radius:50%;height:36px;width:36px;display:grid;place-items:center;font-size:24px;cursor:pointer}
+interactive-story-library .is-dialog .is-dialog-cover{height:210px;width:100%;object-fit:cover;display:block}
+interactive-story-library .is-dialog .is-dialog-body{padding:24px 28px 28px;clear:both}
+interactive-story-library .is-dialog h2{font-size:30px;font-weight:500;line-height:1.13;color:white;margin:0 0 14px;letter-spacing:-.025em}
+interactive-story-library .is-dialog .is-dialog-meta{font-size:13px;color:#f287ec;margin:0 0 8px}
+interactive-story-library .is-dialog .is-reader{padding:20px;background:#251d2b;border-radius:12px;min-height:92px;font-size:17px;line-height:1.5;margin:18px 0}
+interactive-story-library .is-dialog .is-playline{display:flex;align-items:center;gap:12px}
+interactive-story-library .is-dialog .is-play{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#f287ec;color:#170b17;cursor:pointer;font-size:20px;display:grid;place-items:center}
+interactive-story-library .is-dialog input[type=range]{width:100%;min-width:0;accent-color:#f287ec}
+interactive-story-library .is-dialog .is-time{font-size:12px;white-space:nowrap;color:#ddd;font-variant-numeric:tabular-nums}
+interactive-story-library .is-dialog .is-excerpt{font-size:14px;line-height:1.5;margin:18px 0}
+interactive-story-library .is-dialog summary{cursor:pointer;color:#f287ec}
+interactive-story-library .is-dialog .is-continue{display:flex;align-items:center;justify-content:center;background:#f287ec;color:#170b17;border-radius:999px;min-height:44px;text-decoration:none;margin-top:20px;font-weight:500;text-align:center}
+interactive-story-library .is-dialog .is-related{display:flex;gap:10px;align-items:center;margin:12px 0;border:0;background:transparent;color:white;cursor:pointer;padding:0;text-align:left}
+interactive-story-library .is-dialog .is-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
+interactive-story-library .is-dialog .is-saved-list{display:grid;gap:12px}
+interactive-story-library .is-dialog .is-list-row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #473a50;padding:10px 0}
+interactive-story-library .is-dialog .is-list-row button{color:#f287ec;background:transparent;border:0;cursor:pointer;text-align:left}
+interactive-story-library .is-dialog .is-list-row button:first-child{flex:1;color:white}
+@media(max-width:749px){interactive-story-library .is-dialog{max-width:calc(100% - 28px);border-radius:16px}interactive-story-library .is-dialog .is-dialog-cover{height:160px}interactive-story-library .is-dialog .is-dialog-body{padding:18px}interactive-story-library .is-dialog h2{font-size:24px}interactive-story-library .is-dialog .is-reader{font-size:16px;padding:16px}}
+</style>
+<dialog class="is-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
+<button class="is-close" type="button" data-is-close aria-label="Close">×</button>
+<img class="is-dialog-cover" data-is-cover alt="" hidden>
+<div class="is-dialog-body">
+<p class="is-dialog-meta" data-is-meta></p><h2 id="is-dialog-title-{{ section.id }}" data-is-title></h2>
+<div data-is-preview-panel>
+<p data-is-status></p><div class="is-reader" data-is-line></div>
+<div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="Play">▶</button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="Preview progress"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
+<details class="is-excerpt" data-is-details><summary>Read full excerpt</summary><p data-is-transcript style="white-space:pre-line"></p></details>
+<button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
+<a class="is-continue" data-is-continue href="https://app.senson.ai/">Open SensOn</a>
+</div>
+<div data-is-list-panel hidden><p>Saved on this browser.</p><div class="is-saved-list" data-is-saved-list></div></div>
+<div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">Open SensOn</a></div>
+</div><audio data-is-player preload="metadata"></audio>
+</dialog>

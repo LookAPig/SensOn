@@ -1,0 +1,208 @@
+{% assign seen = '|' %}
+{% assign configured_count = 0 %}
+<style>
+  #shopify-section-{{ section.id }} .asc {
+    --subtitle-color: {{ section.settings.subtitle_color }};
+    --heading-color: {{ section.settings.heading_color }};
+    --description-color: {{ section.settings.description_color }};
+    --subtitle-size: {{ section.settings.subtitle_font_size | default: 24 }}px;
+    --heading-size: {{ section.settings.heading_font_size | default: 42 }}px;
+    --description-size: {{ section.settings.description_font_size | default: 16 }}px;
+    --subtitle-size-m: {{ section.settings.subtitle_font_size_mobile | default: 16 }}px;
+    --heading-size-m: {{ section.settings.heading_font_size_mobile | default: 28 }}px;
+    --description-size-m: {{ section.settings.description_font_size_mobile | default: 14 }}px;
+    --card-bg: {{ section.settings.card_bg }};
+    --role-color: {{ section.settings.role_color }};
+    --name-color: {{ section.settings.name_color }};
+    --quote-color: {{ section.settings.quote_color }};
+    --followers-color: {{ section.settings.followers_color }};
+    background: {{ section.settings.color_background }};
+    overflow: hidden;
+    padding-block: {{ section.settings.mobile_padding_top | default: 45 }}px {{ section.settings.mobile_padding_bottom | default: 45 }}px;
+  }
+  #shopify-section-{{ section.id }} .asc {display:block;}
+  #shopify-section-{{ section.id }} .asc * { box-sizing: border-box; }
+  #shopify-section-{{ section.id }} .asc [hidden] {display:none !important;}
+  #shopify-section-{{ section.id }} .asc .inner { min-width: 0; }
+  #shopify-section-{{ section.id }} .asc .header {
+    align-items: flex-start; display: flex; flex-direction: column; gap: 16px; margin: 0 0 24px; text-align: left;padding: 0;
+  }
+  #shopify-section-{{ section.id }} .asc .subtitle {
+    color: var(--subtitle-color); font-size: var(--subtitle-size-m); font-weight: 500; line-height: 1.3; margin: 0; text-align: left; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .asc .title {
+    color: var(--heading-color); font-size: var(--heading-size-m); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 0; text-align: left; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .asc .title--desktop { display: none; }
+  #shopify-section-{{ section.id }} .asc .description {
+    color: var(--description-color); font-size: var(--description-size-m); line-height: 1.4; margin: 0; text-align: left; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .asc .description p { margin: 0; text-align: left; }
+  #shopify-section-{{ section.id }} .asc .description p + p { margin-top: 0.75em; }
+  #shopify-section-{{ section.id }} .asc .grid {
+    display: flex; gap: 12px; margin-right: calc(-1 * var(--container-gutter, 20px)); overflow-x: auto; overscroll-behavior-x: contain;
+    padding-right: var(--container-gutter, 20px); scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
+  }
+  #shopify-section-{{ section.id }} .asc .grid::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} .asc .card {
+    background: transparent; display: flex; flex: 0 0 calc(100vw - 64px);
+    flex-direction: column; max-width: 320px; min-width: 0; scroll-snap-align: start;
+  }
+  #shopify-section-{{ section.id }} .asc .media {
+    aspect-ratio: 3 / 2; background: #111; border-radius: 16px; overflow: hidden; position: relative; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .asc .poster,
+  #shopify-section-{{ section.id }} .asc .player,
+  #shopify-section-{{ section.id }} .asc .media img,
+  #shopify-section-{{ section.id }} .asc .media video,
+  #shopify-section-{{ section.id }} .asc .media iframe {
+    display: block; height: 100%; object-fit: cover; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .asc .poster,
+  #shopify-section-{{ section.id }} .asc .player { inset: 0; position: absolute; }
+  #shopify-section-{{ section.id }} .asc .play {
+    align-items: center; background: #fff; border: 0; border-radius: 100px; color: #241623; cursor: pointer;
+    display: flex; height: 36px; justify-content: center; left: 12px; bottom: 12px; padding: 0; position: absolute;
+    width: 36px; z-index: 3;
+  }
+  #shopify-section-{{ section.id }} .asc .play svg { display: block; margin-left: 2px; }
+  #shopify-section-{{ section.id }} .asc .body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 16px 0 0; min-width: 0; }
+  #shopify-section-{{ section.id }} .asc .card--filled { background: var(--card-bg); border-radius: 16px; overflow: hidden; }
+  #shopify-section-{{ section.id }} .asc .card--filled .body { padding: 16px; }
+  #shopify-section-{{ section.id }} .asc .role {
+    color: var(--role-color); font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0;
+  }
+  #shopify-section-{{ section.id }} .asc .character-row {
+    align-items: center; display: flex; margin-top: auto; padding-top: 16px; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .asc .name {
+    color: var(--name-color); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 8px 0 0; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .asc .followers {
+    align-items: center; color: var(--followers-color); display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; line-height: 1.2; max-width: 100%; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .asc .followers svg { display: block; flex: 0 0 auto; height: 17px; width: 17px; }
+  #shopify-section-{{ section.id }} .asc .followers .character-avatar {
+    display: block; flex: 0 0 24px; width: 24px; height: 24px; aspect-ratio: 1;
+    object-fit: cover; border-radius: 50%;
+  }
+  #shopify-section-{{ section.id }} .asc .followers .character-name {
+    min-width: 0; overflow-wrap: anywhere;
+  }
+  #shopify-section-{{ section.id }} .asc .quote {
+    color: var(--quote-color); font-size: 14px; font-weight: 400; line-height: 1.4; margin: 12px 0 0; overflow-wrap: anywhere;
+  }
+  #shopify-section-{{ section.id }} .asc .placeholder {width:100%; height:100%; fill:rgba(255,255,255,.16); background:#302735;}
+  #shopify-section-{{ section.id }} .asc .play[aria-pressed="true"] {background:#241623;color:#fff;}
+  #shopify-section-{{ section.id }} .asc .play[aria-disabled="true"] {opacity:.55;cursor:default;}
+  #shopify-section-{{ section.id }} .asc .play:focus-visible,
+  #shopify-section-{{ section.id }} .asc a:focus-visible {outline:2px solid #F287EC;outline-offset:3px;}
+  #shopify-section-{{ section.id }} .asc .story-cta {display:flex;justify-content:center;margin-top:32px;}
+  #shopify-section-{{ section.id }} .asc .story-cta .button {min-width:min(100%,180px);}
+  #shopify-section-{{ section.id }} .asc .story-cta .button[disabled] {opacity:1;cursor:default;}
+  #shopify-section-{{ section.id }} .asc .followers {overflow-wrap:anywhere;}
+  #shopify-section-{{ section.id }} .asc .name {overflow-wrap:anywhere;}
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .asc {
+      padding-block: {{ section.settings.desktop_padding_top | default: 60 }}px {{ section.settings.desktop_padding_bottom | default: 60 }}px;
+    }
+    #shopify-section-{{ section.id }} .asc .header {
+      align-items: center; margin: 0 auto 48px; max-width: 820px; text-align: center;
+    }
+    #shopify-section-{{ section.id }} .asc .subtitle,
+    #shopify-section-{{ section.id }} .asc .title,
+    #shopify-section-{{ section.id }} .asc .description,
+    #shopify-section-{{ section.id }} .asc .description p {
+      text-align: center;
+    }
+    #shopify-section-{{ section.id }} .asc .subtitle { font-size: var(--subtitle-size); }
+    #shopify-section-{{ section.id }} .asc .title { font-size: var(--heading-size); }
+    #shopify-section-{{ section.id }} .asc .title--mobile { display: none; }
+    #shopify-section-{{ section.id }} .asc .title--desktop { display: block; }
+    #shopify-section-{{ section.id }} .asc .description { font-size: var(--description-size); }
+    #shopify-section-{{ section.id }} .asc .grid {
+      display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-right: 0; overflow: visible; padding-right: 0;
+    }
+    #shopify-section-{{ section.id }} .asc .card {
+      flex: none; max-width: none; width: auto;
+    }
+    #shopify-section-{{ section.id }} .asc .body { padding: 16px 0 0; }
+    #shopify-section-{{ section.id }} .asc .card--filled .body { padding: 24px; }
+    #shopify-section-{{ section.id }} .asc .role { font-size: 14px; }
+    #shopify-section-{{ section.id }} .asc .name { font-size: 20px; }
+    #shopify-section-{{ section.id }} .asc .play {width:40px;height:40px;left:12px;bottom:12px;}
+    #shopify-section-{{ section.id }} .asc .story-cta {margin-top:45px;}
+    #shopify-section-{{ section.id }} .asc .followers { font-size: 14px; }
+    #shopify-section-{{ section.id }} .asc .quote { font-size: 14px; }
+  }
+  {% if template.suffix == 'ai-characters' %}
+    #shopify-section-{{ section.id }} .asc .header {gap:0;}
+    #shopify-section-{{ section.id }} .asc .subtitle {font-size:24px;font-weight:600;line-height:1.25;}
+    #shopify-section-{{ section.id }} .asc .title {font-size:42px;font-weight:500;letter-spacing:-.035em;line-height:1.1;}
+    #shopify-section-{{ section.id }} .asc .subtitle ~ .title {margin-top:12px;}
+    #shopify-section-{{ section.id }} .asc .description {font-size:16px;line-height:1.4;margin-top:16px;}
+    @media(max-width:749px) {
+      #shopify-section-{{ section.id }} .asc .subtitle {font-size:16px;}
+      #shopify-section-{{ section.id }} .asc .title {font-size:24px;line-height:1.15;}
+      #shopify-section-{{ section.id }} .asc .subtitle ~ .title {margin-top:10px;}
+      #shopify-section-{{ section.id }} .asc .description {font-size:14px;line-height:1.4;margin-top:14px;}
+    }
+  {% endif %}
+</style>
+<style>
+#shopify-section-{{ section.id }} .asc .header{max-width:none;gap:0;margin:0 0 24px;align-items:flex-start;text-align:left}
+#shopify-section-{{ section.id }} .asc .header>*,#shopify-section-{{ section.id }} .asc .header .description p{text-align:left}
+#shopify-section-{{ section.id }} .asc .subtitle{margin-bottom:12px;font-weight:600}
+#shopify-section-{{ section.id }} .asc .description{margin-top:16px}
+#shopify-section-{{ section.id }} .asc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;overflow:visible}
+#shopify-section-{{ section.id }} .asc .card{flex:none;max-width:none;width:100%;min-width:0;border-radius:12px}
+#shopify-section-{{ section.id }} .asc .media{border-radius:0}
+#shopify-section-{{ section.id }} .asc .card--filled .body{padding:12px}
+#shopify-section-{{ section.id }} .asc .is-cover-button,#shopify-section-{{ section.id }} .asc .is-name,#shopify-section-{{ section.id }} .asc .followers{background:none;border:0;text-align:left;padding:0;color:inherit;font:inherit;cursor:pointer}
+#shopify-section-{{ section.id }} .asc .followers{display:inline-flex;font-size:14px}
+#shopify-section-{{ section.id }} .asc .is-save{position:absolute;top:10px;right:10px;border:0;border-radius:50%;width:34px;height:34px;background:rgba(0,0,0,.65);color:white;display:grid;place-items:center;cursor:pointer}
+#shopify-section-{{ section.id }} .asc .is-save[aria-pressed=true]{color:#f287ec}#shopify-section-{{ section.id }} .asc .is-save[aria-pressed=true] svg{fill:currentColor}
+#shopify-section-{{ section.id }} .asc .is-placeholder{display:grid;place-items:center;width:100%;height:100%;background:#2c2332;color:#f287ec;font-size:40px}
+#shopify-section-{{ section.id }} .asc .is-filters{display:flex;gap:8px;align-items:center;margin:0 0 24px;overflow-x:auto;scrollbar-width:none}
+#shopify-section-{{ section.id }} .asc .is-filter{white-space:nowrap;flex:0 0 auto;border:1px solid #b9a9b8;background:transparent;color:#222;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;line-height:1;cursor:pointer}
+#shopify-section-{{ section.id }} .asc .is-filter[aria-pressed=true]{border-color:#c74fba;color:#a52c96}
+#shopify-section-{{ section.id }} .asc .is-pagination{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:24px}
+#shopify-section-{{ section.id }} .asc .is-pagination button{border:0;background:transparent;color:#111;min-width:30px;height:32px;cursor:pointer}
+#shopify-section-{{ section.id }} .asc .is-pagination button[aria-current=page]{color:#a52c96;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+#shopify-section-{{ section.id }} .asc .is-pagination button:disabled{opacity:.35}
+#shopify-section-{{ section.id }} .asc .is-empty{text-align:center;font-size:14px;margin:18px 0}
+#shopify-section-{{ section.id }} .asc :focus-visible{outline:2px solid #c74fba;outline-offset:3px}
+@media(min-width:750px){#shopify-section-{{ section.id }} .asc .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#shopify-section-{{ section.id }} .asc .card{border-radius:16px}#shopify-section-{{ section.id }} .asc .card--filled .body{padding:24px}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .asc .title{font-size:24px}#shopify-section-{{ section.id }} .asc .subtitle{margin-bottom:10px}#shopify-section-{{ section.id }} .asc .description{margin-top:14px}#shopify-section-{{ section.id }} .asc .quote{font-size:13px}#shopify-section-{{ section.id }} .asc .name{font-size:16px}#shopify-section-{{ section.id }} .asc .role{font-size:12px}#shopify-section-{{ section.id }} .asc .is-filters{ margin-bottom:16px}#shopify-section-{{ section.id }} .asc .is-save{top:7px;right:7px;width:32px;height:32px}}
+</style>
+{% capture cards %}
+  {% if section.settings.auto_fill %}{% for story in shop.metaobjects.senson_interactive_story.values %}
+    {% assign slug = story.title.value | handleize | prepend:'|' | append:'|' %}
+    {% unless seen contains slug %}{% if story.title.value != blank and story.cover.value != blank %}
+      {% render 'senson-interactive-story-card',story:story,section:section %}
+      {% assign seen = seen | append:slug %}{% assign configured_count = configured_count | plus:1 %}
+    {% endif %}{% endunless %}
+  {% endfor %}{% endif %}
+  {% for block in section.blocks %}
+    {% assign slug = block.settings.name | handleize | prepend:'|' | append:'|' %}
+    {% unless seen contains slug %}{% if block.settings.name != blank %}{% if block.settings.image != blank or section.settings.show_sample_without_cover or request.design_mode %}
+      {% render 'senson-interactive-story-card',block:block,section:section %}
+      {% assign seen = seen | append:slug %}{% assign configured_count = configured_count | plus:1 %}
+    {% endif %}{% endif %}{% endunless %}
+  {% endfor %}
+{% endcapture %}
+<interactive-story-library class="asc" data-page-size="{{ section.settings.page_size }}" data-preview-label="{{ section.settings.preview_label | escape }}">
+<div class="container inner" id="explore-stories">
+  <div class="header"><p class="subtitle">{{ section.settings.subtitle | escape }}</p><h2 class="title">{{ section.settings.heading | escape }}</h2><div class="description">{{ section.settings.description }}</div></div>
+  <div class="is-filters" aria-label="Browse by mood"><button class="is-filter" type="button" aria-pressed="true" data-is-filter="all">{{ section.settings.all_label | escape }}</button>{% assign categories = section.settings.categories | split:',' %}{% for category in categories %}<button class="is-filter" type="button" aria-pressed="false" data-is-filter="{{ category | handleize }}">{{ category | strip | escape }}</button>{% endfor %}</div>
+  <div class="grid">{{ cards }}</div>
+  <p class="is-empty" data-is-empty{% if configured_count > 0 %} hidden{% endif %}>{{ section.settings.empty_label | escape }}</p>
+  <div class="is-pagination" data-is-pages hidden aria-label="Story pages"></div><p class="sr-only" data-is-announcer aria-live="polite" aria-atomic="true"></p>
+</div>
+{% render 'senson-interactive-story-dialog',section:section %}
+</interactive-story-library>
+<script src="{{ 'senson-interactive-stories.js' | asset_url }}" defer></script>
+{% schema %}
+{"name":"Interactive story library","tag":"section","settings":[{"type":"color","id":"color_background","label":"背景色","default":"#FFFFFF"},{"type":"header","content":"文案"},{"type":"text","id":"subtitle","label":"副标题","default":"Interactive Stories"},{"type":"range","id":"subtitle_font_size","label":"副标题字号（电脑）","min":12,"max":48,"step":1,"unit":"px","default":24},{"type":"range","id":"subtitle_font_size_mobile","label":"副标题字号（移动）","min":12,"max":36,"step":1,"unit":"px","default":16},{"type":"color","id":"subtitle_color","label":"副标题颜色","default":"#F287EC"},{"type":"textarea","id":"heading","label":"标题（电脑）","default":"Start with a story","info":"在需要断行的位置按回车。标题宽度保持 100%，换行不依赖宽度。"},{"type":"textarea","id":"heading_mobile","label":"标题（移动）","info":"在需要断行的位置按回车。留空则使用电脑端标题。"},{"type":"range","id":"heading_font_size","label":"标题字号（电脑）","min":20,"max":80,"step":1,"unit":"px","default":42},{"type":"range","id":"heading_font_size_mobile","label":"标题字号（移动）","min":16,"max":48,"step":1,"unit":"px","default":28},{"type":"color","id":"heading_color","label":"标题颜色","default":"#000000"},{"type":"select","id":"heading_tag","label":"标题标签","options":[{"value":"h1","label":"H1"},{"value":"h2","label":"H2"},{"value":"h3","label":"H3"}],"default":"h2"},{"type":"richtext","id":"description","label":"描述","default":"<p>Preview a scene and discover the characters behind the story.</p>"},{"type":"range","id":"description_font_size","label":"描述字号（电脑）","min":12,"max":32,"step":1,"unit":"px","default":16},{"type":"range","id":"description_font_size_mobile","label":"描述字号（移动）","min":12,"max":24,"step":1,"unit":"px","default":14},{"type":"color","id":"description_color","label":"描述颜色","default":"#000000"},{"type":"text","id":"play_label","label":"Play preview label","default":"Play preview"},{"type":"text","id":"pause_label","label":"Pause preview label","default":"Pause preview"},{"type":"header","content":"卡片样式"},{"type":"checkbox","id":"show_card_background","label":"Show card background","default":false},{"type":"color","id":"card_bg","label":"卡片底色","default":"#F7E9F8"},{"type":"color","id":"role_color","label":"故事标签颜色","default":"#000000"},{"type":"color","id":"name_color","label":"故事标题颜色","default":"#000000"},{"type":"color","id":"followers_color","label":"关联角色颜色","default":"#000000"},{"type":"color","id":"quote_color","label":"故事简介颜色","default":"#000000"},{"type":"header","content":"模块间距"},{"type":"range","id":"desktop_padding_top","label":"电脑端顶部间距","min":0,"max":200,"step":5,"unit":"px","default":60},{"type":"range","id":"desktop_padding_bottom","label":"电脑端底部间距","min":0,"max":200,"step":5,"unit":"px","default":60},{"type":"range","id":"mobile_padding_top","label":"移动端顶部间距","min":0,"max":120,"step":5,"unit":"px","default":45},{"type":"range","id":"mobile_padding_bottom","label":"移动端底部间距","min":0,"max":120,"step":5,"unit":"px","default":45},{"type":"checkbox","id":"auto_fill","label":"Use active story metaobjects first","default":true},{"type":"text","id":"preview_label","label":"Preview CTA","default":"Play preview"},{"type":"text","id":"categories","label":"Mood filters","default":"Romance, Slow burn, Mystery, Sci-fi, Fantasy"},{"type":"text","id":"all_label","label":"All filter","default":"All"},{"type":"text","id":"empty_label","label":"Empty state","default":"No stories match this mood yet."},{"type":"range","id":"page_size","label":"Stories per page","min":3,"max":24,"step":3,"default":12},{"type":"checkbox","id":"show_sample_without_cover","label":"Show draft cards without cover","default":false}],"blocks":[{"type":"story","name":"Story","settings":[{"type":"image_picker","id":"image","label":"Story cover"},{"type":"text","id":"genre","label":"Genre · Episode count"},{"type":"text","id":"name","label":"Story title"},{"type":"text","id":"character","label":"Related character"},{"type":"image_picker","id":"character_avatar","label":"Character avatar","info":"Upload or select the related character's portrait. A square image works best."},{"type":"url","id":"character_link","label":"Related character link (optional)"},{"type":"textarea","id":"description","label":"Story introduction"},{"type":"url","id":"audio","label":"Audio preview URL","info":"Upload a 30–60 second excerpt to Shopify Files and paste its direct audio URL."},{"type":"text","id":"mood","label":"Mood"},{"type":"textarea","id":"excerpt","label":"Text excerpt (one line per paragraph)"},{"type":"range","id":"duration","label":"Preview duration","min":15,"max":60,"step":5,"unit":"s","default":30},{"type":"url","id":"continue_link","label":"Official continue URL"},{"type":"url","id":"story_link","label":"Story detail URL"},{"type":"checkbox","id":"featured","label":"Featured","default":false}]}],"max_blocks":24,"presets":[{"name":"Interactive story library"}]}
+{% endschema %}
