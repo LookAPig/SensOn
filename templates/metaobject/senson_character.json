@@ -57,7 +57,7 @@
       "type": "senson-character-more",
       "settings": {
         "subtitle": "Interactive Stories",
-        "heading_prefix": "More with",
+        "heading_prefix": "Explore More With",
         "opening_title": "Opening line",
         "desktop_padding_top": 60,
         "desktop_padding_bottom": 60
@@ -133,9 +133,9 @@
     "faq": {
       "type": "web-introduction-faq",
       "settings": {
-        "eyebrow": "Good to know",
-        "title": "Frequently Asked Questions",
-        "description": "",
+        "eyebrow": "Questions, Answered",
+        "title": "Before You Meet Your Character",
+        "description": "<p>Find answers to common questions about story previews, continuing episodes, and starting a conversation.</p>",
         "background_color": "#000000",
         "title_color": "#FFFFFF",
         "description_color": "#FFFFFF",
