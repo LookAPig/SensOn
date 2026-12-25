@@ -1,19 +1,18 @@
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
 <dialog class="is-dialog senson-player-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
 <div class="player-header">
-<button class="is-close" type="button" data-is-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<button class="is-close" type="button" data-is-close aria-label="{{ 'senson_content.close' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <img class="player-cover" data-is-cover alt="" hidden>
 <p class="is-dialog-meta" data-is-meta></p><h2 id="is-dialog-title-{{ section.id }}" data-is-title></h2>
 </div><div class="is-dialog-body">
 <div data-is-preview-panel>
 <p data-is-status></p><div class="is-reader" data-is-line></div>
-<div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="Play" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-play-icon><path d="M8 5v14l11-7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="Preview progress"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
-<details class="is-excerpt" data-is-details><summary>Read full excerpt</summary><p data-is-transcript style="white-space:pre-line"></p></details>
+<div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="{{ 'senson_content.play' | t | escape }}" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-play-icon><path d="M8 5v14l11-7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="{{ 'senson_content.preview_progress' | t | escape }}"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
+<details class="is-excerpt" data-is-details><summary>{{ 'senson_content.read_excerpt' | t }}</summary><p data-is-transcript style="white-space:pre-line"></p></details>
 <button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
-<a class="is-continue" data-is-continue href="https://app.senson.ai/">Open SensOn</a>
+<a class="is-continue" data-is-continue href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a>
 </div>
-<div data-is-list-panel hidden><p>Saved on this browser.</p><div class="is-saved-list" data-is-saved-list></div></div>
-<div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">Open SensOn</a></div>
+<div data-is-list-panel hidden><p>{{ 'senson_content.saved_browser' | t }}</p><div class="is-saved-list" data-is-saved-list></div></div>
+<div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a></div>
 </div><audio data-is-player preload="metadata"></audio>
 </dialog>
-

@@ -13,7 +13,7 @@
       {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}
       <div class="acg__heading-row">
       <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
-      <div class="acg__list-tools"><button type="button" data-senson-list="characters">My list</button></div></div>
+      <div class="acg__list-tools"><button type="button" data-senson-list="characters">{{ 'senson_content.my_list' | t }}</button></div></div>
       {% if section.settings.description != blank %}<div class="acg__description">{{ section.settings.description }}</div>{% endif %}
     </div>
     <div class="acg__filters" role="group" aria-label="{{ section.settings.heading | escape }}">

@@ -45,7 +45,18 @@
         "description_color": "#CACACA",
         "question_color": "#FFFFFF",
         "answer_color": "#D9D9D9",
-        "divider_color": "#333333"
+        "divider_color": "#333333",
+        "free_label": "Free preview",
+        "locked_label": "Continue in app",
+        "locked_description": "Continue this episode in SensOn.",
+        "app_label": "Open SensOn",
+        "chat_label": "Chat with",
+        "unlock_label": "Unlock next episode",
+        "next_label": "Next episode",
+        "text_label": "Timed text preview",
+        "audio_label": "Audio preview",
+        "unavailable_label": "Preview coming soon.",
+        "transcript_label": "Read full excerpt"
       },
       "blocks": {
         "cal_episode_01": {
@@ -108,7 +119,9 @@
         "heading_color": "#FFFFFF",
         "subtitle_color": "#F287EC",
         "card_bg": "#F7E9F8",
-        "quote_color": "#4D404C"
+        "quote_color": "#4D404C",
+        "chat_label": "Chat with",
+        "open_label": "Open SensOn"
       }
     },
     "more": {
@@ -132,7 +145,11 @@
         "role_color": "#C5BCCA",
         "quote_color": "#FFFFFF",
         "followers_color": "#FFFFFF",
-        "outline_text_color": "#F287EC"
+        "outline_text_color": "#F287EC",
+        "related_label": "Separate story",
+        "opening_label": "Opening line",
+        "story_button_label": "Explore Story",
+        "chat_button_label": "Start Chatting"
       }
     },
     "related": {

@@ -178,14 +178,14 @@
 </style>
 {% capture cards %}
   {% if section.settings.auto_fill %}{% for story in shop.metaobjects.senson_interactive_story.values %}
-    {% assign slug = story.title.value | handleize | prepend:'|' | append:'|' %}
+    {% assign slug = story.system.handle | handleize | prepend:'|' | append:'|' %}
     {% unless seen contains slug %}{% if story.title.value != blank and story.cover.value != blank %}
       {% render 'senson-interactive-story-card',story:story,section:section %}
       {% assign seen = seen | append:slug %}{% assign configured_count = configured_count | plus:1 %}
     {% endif %}{% endunless %}
   {% endfor %}{% endif %}
   {% for block in section.blocks %}
-    {% assign slug = block.settings.name | handleize | prepend:'|' | append:'|' %}
+    {% assign slug = block.settings.story_handle | default: block.settings.name | handleize | prepend:'|' | append:'|' %}
     {% unless seen contains slug %}{% if block.settings.name != blank %}{% if block.settings.image != blank or section.settings.show_sample_without_cover or request.design_mode %}
       {% render 'senson-interactive-story-card',block:block,section:section %}
       {% assign seen = seen | append:slug %}{% assign configured_count = configured_count | plus:1 %}
@@ -195,7 +195,7 @@
 <interactive-story-library class="asc" data-page-size="{{ section.settings.page_size }}" data-preview-label="{{ section.settings.preview_label | escape }}">
 <div class="container inner" id="explore-stories">
   <div class="header"><p class="subtitle">{{ section.settings.subtitle | escape }}</p><h2 class="title">{{ section.settings.heading | escape }}</h2><div class="description">{{ section.settings.description }}</div></div>
-  <div class="is-filters" aria-label="Browse by mood"><button class="is-filter" type="button" aria-pressed="true" data-is-filter="all">{{ section.settings.all_label | escape }}</button>{% assign categories = section.settings.categories | split:',' %}{% for category in categories %}<button class="is-filter" type="button" aria-pressed="false" data-is-filter="{{ category | handleize }}">{{ category | strip | escape }}</button>{% endfor %}</div>
+  <div class="is-filters" aria-label="{{ 'senson_content.browse_mood' | t | escape }}"><button class="is-filter" type="button" aria-pressed="true" data-is-filter="all">{{ section.settings.all_label | escape }}</button>{% assign categories = section.settings.categories | split:',' %}{% for category in categories %}<button class="is-filter" type="button" aria-pressed="false" data-is-filter="{{ category | strip | downcase | escape }}">{{ category | strip | escape }}</button>{% endfor %}</div>
   <div class="grid">{{ cards }}</div>
   <p class="is-empty" data-is-empty{% if configured_count > 0 %} hidden{% endif %}>{{ section.settings.empty_label | escape }}</p>
   <div class="is-pagination" data-is-pages hidden aria-label="Story pages"></div><p class="sr-only" data-is-announcer aria-live="polite" aria-atomic="true"></p>
@@ -572,6 +572,12 @@
           "id": "featured",
           "label": "Featured",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "story_handle",
+          "label": "Story handle (stable ID)",
+          "info": "English handle from Interactive Story Metaobject; do not translate."
         }
       ]
     }
@@ -584,4 +590,3 @@
   ]
 }
 {% endschema %}
-

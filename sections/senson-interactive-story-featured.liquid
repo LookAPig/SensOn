@@ -34,10 +34,10 @@
 <div class="is-top"><h1 class="is-heading">{{ section.settings.title | escape }}</h1><div class="is-top-actions"><a href="#explore-stories" class="is-browse">{{ section.settings.browse_label | escape }}</a><button class="is-list" type="button" data-senson-list="stories">{{ section.settings.list_label | escape }}</button></div></div>
 <div class="is-feature-stage">
 {% if section.settings.auto_fill %}{% for story in shop.metaobjects.senson_interactive_story.values %}
-{% if story.featured.value and story.cover.value != blank %}{% render 'senson-interactive-story-feature',story:story,section:section,index:shown %}{% assign slug=story.title.value | handleize | prepend:'|' | append:'|' %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% endif %}
+{% if story.featured.value and story.cover.value != blank %}{% render 'senson-interactive-story-feature',story:story,section:section,index:shown %}{% assign slug=story.system.handle | handleize | prepend:'|' | append:'|' %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% endif %}
 {% endfor %}{% endif %}
-{% for block in section.blocks %}{% assign slug=block.settings.name | handleize | prepend:'|' | append:'|' %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% unless seen contains slug %}{% if block.settings.name != blank and block.settings.image != blank %}{% render 'senson-interactive-story-feature',block:block,section:section,index:shown %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% endif %}{% endunless %}{% endfor %}
-{% if shown > 1 %}<button class="is-feature-arrow" type="button" data-carousel-prev aria-label="Previous featured story">‹</button><button class="is-feature-arrow" type="button" data-carousel-next aria-label="Next featured story">›</button>{% endif %}</div>
+{% for block in section.blocks %}{% assign slug=block.settings.story_handle | default: block.settings.name | handleize | prepend:'|' | append:'|' %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% unless seen contains slug %}{% if block.settings.name != blank and block.settings.image != blank %}{% render 'senson-interactive-story-feature',block:block,section:section,index:shown %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% endif %}{% endunless %}{% endfor %}
+{% if shown > 1 %}<button class="is-feature-arrow" type="button" data-carousel-prev aria-label="{{ 'senson_content.prev_story' | t | escape }}">‹</button><button class="is-feature-arrow" type="button" data-carousel-next aria-label="{{ 'senson_content.next_story' | t | escape }}">›</button>{% endif %}</div>
 </div></senson-story-feature-carousel>
 <script src="{{ 'senson-feature-swipe.js' | asset_url }}" defer></script>
 {% schema %}
@@ -185,6 +185,12 @@
           "id": "featured",
           "label": "Featured",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "story_handle",
+          "label": "Story handle (stable ID)",
+          "info": "English handle from Interactive Story Metaobject; do not translate."
         }
       ]
     }

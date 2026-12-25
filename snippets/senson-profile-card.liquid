@@ -50,7 +50,7 @@
               {% endif %}
               {% if chat_link != blank %}
                 <a class="acg__chat" href="{{ chat_link | escape }}">{{ section.settings.chat_label | escape }}</a>
-              {% elsif profile_url != blank %}<a class="acg__chat" href="{{ profile_url | escape }}">View profile</a>
+              {% elsif profile_url != blank %}<a class="acg__chat" href="{{ profile_url | escape }}">{{ 'senson_content.view_profile' | t }}</a>
               {% elsif request.design_mode %}
                 <span class="acg__chat acg__chat--disabled" aria-disabled="true">{{ section.settings.chat_label | escape }}</span>
               {% endif %}

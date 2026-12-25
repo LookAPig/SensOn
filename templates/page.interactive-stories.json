@@ -35,7 +35,8 @@
             "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
             "duration": 20,
             "featured": true,
-            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp"
+            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp",
+            "story_handle": "dinner-with-cal"
           }
         },
         "the_last_train": {
@@ -51,7 +52,8 @@
             "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
             "duration": 30,
             "featured": true,
-            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp"
+            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp",
+            "story_handle": "the-last-train"
           }
         },
         "until_september": {
@@ -67,7 +69,8 @@
             "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
             "duration": 30,
             "featured": true,
-            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp"
+            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp",
+            "story_handle": "until-september"
           }
         }
       },
@@ -121,7 +124,8 @@
             "duration": 20,
             "featured": true,
             "character_link": "/pages/character/cal",
-            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp"
+            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp",
+            "story_handle": "dinner-with-cal"
           }
         },
         "the_last_train": {
@@ -137,7 +141,8 @@
             "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
             "duration": 30,
             "featured": true,
-            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp"
+            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp",
+            "story_handle": "the-last-train"
           }
         },
         "until_september": {
@@ -153,7 +158,8 @@
             "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
             "duration": 30,
             "featured": true,
-            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp"
+            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp",
+            "story_handle": "until-september"
           }
         }
       },

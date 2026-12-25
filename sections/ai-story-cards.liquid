@@ -192,7 +192,7 @@
     <div class="grid">
       {% for block in section.blocks %}
         {% if request.design_mode or block.settings.name != blank and block.settings.image != blank %}
-          {% assign story_key = block.settings.name | handleize %}
+          {% assign story_key = block.settings.story_handle | default: block.settings.name | handleize %}
           {% assign story = shop.metaobjects.senson_interactive_story[story_key] %}
           {% assign preview_excerpt = story.excerpt.value | default: block.settings.excerpt %}
           {% assign preview_audio = story.audio.value | default: block.settings.audio %}
@@ -586,6 +586,12 @@
           "type": "url",
           "id": "continue_link",
           "label": "Official story continuation URL"
+        },
+        {
+          "type": "text",
+          "id": "story_handle",
+          "label": "Story handle (stable ID)",
+          "info": "English handle from Interactive Story Metaobject; do not translate."
         }
       ]
     }

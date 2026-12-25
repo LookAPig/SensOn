@@ -15,7 +15,7 @@
     assign description=block.settings.description
     assign character=block.settings.character
   endif
-  assign key=name | handleize
+  assign key = story.system.handle | default: block.settings.story_handle | default: name | handleize
 %}
 <div class="is-hero" data-is-feature-slide{% if index != 0 %} hidden{% endif %} {{ block.shopify_attributes }}>
 <picture class="is-hero-picture">{% if mobile_cover != blank %}<source media="(max-width:749px)" srcset="{{ mobile_cover | image_url:width:480 }} 480w, {{ mobile_cover | image_url:width:750 }} 750w, {{ mobile_cover | image_url:width:1000 }} 1000w" sizes="100vw">{% endif %}{{ cover | image_url:width:2000 | image_tag:loading:'eager',widths:'480,750,1000,1500,2000',sizes:'100vw',class:'is-hero-image',alt:name }}</picture>

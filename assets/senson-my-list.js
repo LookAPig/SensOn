@@ -1,5 +1,6 @@
 (function(){
   if(window.SensOnMyList)return;
+  const text=(k,f)=>window.SensOnText?.[k]||f;
   const C='senson-character-list-v1',S='senson-interactive-story-list-v1',M='senson-story-list-details-v1';
   const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v===typeof fallback&&Array.isArray(v)===Array.isArray(fallback)?v:fallback}catch{return fallback}};
   let memory={};
@@ -12,7 +13,7 @@
   const storyInfo=key=>{const c=storyCard(key);return c?{name:c.dataset.name,cover:c.dataset.cover}:get(M,{})[key]||{name:key.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}};
   function sync(){
     const chars=get(C,[]),stories=get(S,[]);
-    document.querySelectorAll('[data-senson-character-save]').forEach(b=>{const yes=chars.some(x=>x.handle===b.dataset.sensonCharacterSave);b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',(yes?'Remove ':'Save ')+(b.dataset.name||'character'));b.textContent=yes?'♥':'♡'});
+    document.querySelectorAll('[data-senson-character-save]').forEach(b=>{const yes=chars.some(x=>x.handle===b.dataset.sensonCharacterSave);b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',(yes?text('remove','Remove'):text('save','Save'))+' '+(b.dataset.name||'character'));b.textContent=yes?'♥':'♡'});
     document.querySelectorAll('[data-is-save]').forEach(b=>b.setAttribute('aria-pressed',String(stories.includes(b.dataset.isSave))));
     if(dialog?.open)draw();
   }
@@ -20,7 +21,7 @@
     const list=dialog.querySelector('[data-list-items]');list.replaceChildren();
     dialog.querySelectorAll('[data-list-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.listTab===tab)));
     const items=tab==='characters'?get(C,[]).map(x=>({id:x.handle,name:x.name,url:x.url,cover:x.cover})):get(S,[]).map(key=>({id:key,...storyInfo(key)}));
-    if(!items.length){const p=document.createElement('p');p.className='senson-list-empty';p.textContent=tab==='characters'?'No characters saved yet.':'No stories saved yet.';list.append(p);return}
+    if(!items.length){const p=document.createElement('p');p.className='senson-list-empty';p.textContent=tab==='characters'?text('empty_characters','No characters saved yet.'):text('empty_stories','No stories saved yet.');list.append(p);return}
     for(const item of items){
       if(!item.id)continue;
       const row=document.createElement('div');row.className='senson-list-row';
@@ -28,12 +29,12 @@
       const href=safeUrl(url||'');const name=document.createElement(href?'a':'span');name.className='senson-list-name';name.textContent=item.name||item.id;if(href)name.href=href;
       if(tab==='stories'&&storyCard(item.id))name.addEventListener('click',e=>{e.preventDefault();const card=storyCard(item.id);dialog.close();const button=card?.querySelector('[data-is-preview]');if(button)button.click()});
       if(item.cover){const img=document.createElement('img');img.alt='';img.loading='lazy';img.src=item.cover;row.append(img)}
-      const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+(item.name||item.id));remove.addEventListener('click',()=>{if(tab==='characters')write(C,get(C,[]).filter(x=>x.handle!==item.id));else write(S,get(S,[]).filter(x=>x!==item.id));sync()});
+      const remove=document.createElement('button');remove.type='button';remove.textContent=text('remove','Remove');remove.setAttribute('aria-label',text('remove','Remove')+' '+(item.name||item.id));remove.addEventListener('click',()=>{if(tab==='characters')write(C,get(C,[]).filter(x=>x.handle!==item.id));else write(S,get(S,[]).filter(x=>x!==item.id));sync()});
       row.append(name,remove);list.append(row)
     }
   }
   function open(which,button){
-    if(!dialog){dialog=document.createElement('dialog');dialog.className='senson-my-list';dialog.setAttribute('aria-label','My list');dialog.innerHTML='<button type="button" class="senson-list-close" aria-label="Close">×</button><h2>My list</h2><div class="senson-list-tabs" role="group" aria-label="Saved content"><button type="button" data-list-tab="characters">Characters</button><button type="button" data-list-tab="stories">Stories</button></div><p class="senson-list-note">Saved on this browser.</p><div data-list-items></div>';document.body.append(dialog);dialog.querySelector('.senson-list-close').addEventListener('click',()=>dialog.close());dialog.querySelectorAll('[data-list-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.listTab;draw()}));dialog.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus()})}
+    if(!dialog){dialog=document.createElement('dialog');dialog.className='senson-my-list';dialog.setAttribute('aria-label',text('my_list','My list'));dialog.innerHTML='<button type="button" class="senson-list-close" aria-label="Close">×</button><h2>My list</h2><div class="senson-list-tabs" role="group" aria-label="Saved content"><button type="button" data-list-tab="characters">Characters</button><button type="button" data-list-tab="stories">Stories</button></div><p class="senson-list-note">Saved on this browser.</p><div data-list-items></div>';dialog.querySelector('h2').textContent=text('my_list','My list');dialog.querySelector('[data-list-tab="characters"]').textContent=text('characters','Characters');dialog.querySelector('[data-list-tab="stories"]').textContent=text('stories','Stories');dialog.querySelector('.senson-list-note').textContent=text('saved_browser','Saved on this browser.');dialog.querySelector('.senson-list-close').setAttribute('aria-label',text('close','Close'));dialog.querySelector('.senson-list-tabs').setAttribute('aria-label',text('saved_content','Saved content'));document.body.append(dialog);dialog.querySelector('.senson-list-close').addEventListener('click',()=>dialog.close());dialog.querySelectorAll('[data-list-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.listTab;draw()}));dialog.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus()})}
     trigger=button;tab=which==='stories'?'stories':'characters';draw();if(!dialog.open)dialog.showModal()
   }
   document.addEventListener('click',e=>{

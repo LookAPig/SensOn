@@ -83,9 +83,9 @@
       "name": "AI Characters banner",
       "settings": {
         "tag": "AI Characters",
-        "tag_html_tag": "p",
+        "tag_html_tag": "h1",
         "title": "Who Would You Like\nTo Meet?",
-        "title_html_tag": "h1",
+        "title_html_tag": "h2",
         "description": "<p>A familiar face, a winter prince, or a stranger on the last train. Whose story will you step into?</p>",
         "mobile_description": "",
         "primary_button_text": "Explore characters",
@@ -109,7 +109,7 @@
           "settings": {
             "portrait": "shopify://shop_images/Cal.webp",
             "name": "Cal",
-            "tags": "帅哥（tag去参考竞品）",
+            "tags": "Sci-fi, Mysterious",
             "quote": "“Do you remember the first night we met?”",
             "audio": "",
             "chat_link": "",
@@ -232,7 +232,8 @@
             "audio": "",
             "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
             "duration": 20,
-            "continue_link": ""
+            "continue_link": "",
+            "story_handle": "dinner-with-cal"
           }
         },
         "story_DmWwan": {
@@ -248,7 +249,8 @@
             "audio": "",
             "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
             "duration": 30,
-            "continue_link": ""
+            "continue_link": "",
+            "story_handle": "the-last-train"
           }
         },
         "story_jK9Vi6": {
@@ -264,7 +266,8 @@
             "audio": "",
             "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
             "duration": 30,
-            "continue_link": ""
+            "continue_link": "",
+            "story_handle": "until-september"
           }
         }
       },

@@ -17,7 +17,7 @@
 {% render 'senson-story-promo-card', settings: section.settings %}
 {% for block in section.blocks %}{% if block.settings.title != blank and block.settings.image != blank %}{% render 'senson-story-promo-card', settings: block.settings, block: block %}{% endif %}{% endfor %}
 </div>
-{% if section.blocks.size > 0 %}<div class="is-promo-controls"><button type="button" data-promo-prev aria-label="Previous promotion">‹</button><span data-promo-count aria-live="polite"></span><button type="button" data-promo-next aria-label="Next promotion">›</button></div>{% endif %}
+{% if section.blocks.size > 0 %}<div class="is-promo-controls"><button type="button" data-promo-prev aria-label="{{ 'senson_content.prev_promo' | t | escape }}">‹</button><span data-promo-count aria-live="polite"></span><button type="button" data-promo-next aria-label="{{ 'senson_content.next_promo' | t | escape }}">›</button></div>{% endif %}
 </div></senson-promo-slider>
 <script>
 if(!customElements.get('senson-promo-slider'))customElements.define('senson-promo-slider',class extends HTMLElement{

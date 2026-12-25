@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "general": {
@@ -653,5 +662,49 @@
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
     }
+  },
+  "senson_content": {
+    "my_list": "My list",
+    "characters": "Characters",
+    "stories": "Stories",
+    "saved_browser": "Saved on this browser.",
+    "empty_characters": "No characters saved yet.",
+    "empty_stories": "No stories saved yet.",
+    "remove": "Remove",
+    "save": "Save",
+    "close": "Close",
+    "play": "Play",
+    "pause": "Pause",
+    "audio_preview": "Audio preview",
+    "text_preview": "Timed text preview",
+    "story_intro": "Story introduction",
+    "audio_unavailable": "Audio preview unavailable",
+    "text_audio_unavailable": "Text preview · Audio unavailable",
+    "tap_play": "Tap play to start the audio preview.",
+    "meet": "Meet {{name}}",
+    "meet_character": "Meet the character",
+    "discover_stories": "Discover stories featuring {{name}}.",
+    "continue_story": "Continue the story",
+    "explore_story": "Explore the story",
+    "open_senson": "Open SensOn",
+    "read_excerpt": "Read full excerpt",
+    "preview_progress": "Preview progress",
+    "saved_content": "Saved content",
+    "prev_story": "Previous featured story",
+    "next_story": "Next featured story",
+    "browse_mood": "Browse by mood",
+    "free_preview": "Free preview",
+    "locked": "Continue in app",
+    "next_episode": "Next episode",
+    "unlock": "Unlock next episode",
+    "unavailable": "Preview unavailable",
+    "unlock_message": "Continue in SensOn to explore this episode.",
+    "save_character": "Save character",
+    "related_character": "Related character",
+    "view_profile": "View profile",
+    "prev_promo": "Previous promotion",
+    "next_promo": "Next promotion",
+    "episode": "Ep.",
+    "stories_count": "{{count}} stories"
   }
 }
