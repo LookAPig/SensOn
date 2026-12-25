@@ -156,6 +156,30 @@
   #shopify-section-{{ section.id }} .scp-meet .profile .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
   #shopify-section-{{ section.id }} .scp-meet .profile audio{margin-top:16px;width:100%}
   @media(max-width:749px){#shopify-section-{{ section.id }} .scp-meet .profile{grid-template-columns:65px minmax(0,1fr);gap:12px;padding:16px}#shopify-section-{{ section.id }} .scp-meet .profile .quote{font-size:14px}#shopify-section-{{ section.id }} .scp-meet .profile .actions{grid-column:1/-1} }
+
+  #shopify-section-{{ section.id }} .scp-meet .profile {display:flex!important;flex-direction:column;gap:16px;max-width:none}
+  #shopify-section-{{ section.id }} .scp-meet .profile-top {display:flex;align-items:center;gap:16px;text-align:left}
+  #shopify-section-{{ section.id }} .scp-meet .profile-top img{width:64px;flex:none;height:64px;object-fit:cover;border-radius:50%}
+  #shopify-section-{{ section.id }} .scp-meet .profile-identity{min-width:0}
+  #shopify-section-{{ section.id }} .scp-meet .profile .name{font-size:20px;font-weight:500;margin:0 0 6px}
+  #shopify-section-{{ section.id }} .scp-meet .profile .role{font-size:14px;color:#666}
+  #shopify-section-{{ section.id }} .scp-meet .profile-copy{width:100%;min-width:0}
+  #shopify-section-{{ section.id }} .scp-meet .profile-copy .quote{font-size:16px;line-height:1.45;margin:0}
+  #shopify-section-{{ section.id }} .scp-meet .profile-copy .prompt{margin:16px 0 0;font-size:14px;line-height:1.4;color:#666}
+  #shopify-section-{{ section.id }} .scp-meet .profile .actions{margin-top:24px;display:flex;gap:12px;align-items:center}
+  #shopify-section-{{ section.id }} .scp-meet .actions .button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;min-height:48px;min-width:min(180px,100%);font-size:18px;font-weight:500;line-height:1.2;text-transform:none}
+  #shopify-section-{{ section.id }} .scp-meet .actions .button__content{padding:12px 24px;white-space:normal;text-align:center}
+  #shopify-section-{{ section.id }} .scp-meet .actions .character-primary{background:{{ section.settings.cta_background }};border-color:{{ section.settings.cta_background }};color:{{ section.settings.cta_text_color }}}
+  #shopify-section-{{ section.id }} .scp-meet .actions .character-outline{background:transparent;border-color:{{ section.settings.cta_background }};color:{{ section.settings.cta_outline_color }}}
+  @media(max-width:749px){
+    #shopify-section-{{ section.id }} .scp-meet .inner{margin-inline:16px;width:auto}
+    #shopify-section-{{ section.id }} .scp-meet .profile{padding:16px}
+    #shopify-section-{{ section.id }} .scp-meet .profile-top img{width:56px;height:56px}
+    #shopify-section-{{ section.id }} .scp-meet .profile .name{font-size:18px}
+    #shopify-section-{{ section.id }} .scp-meet .profile-copy .quote{font-size:14px}
+    #shopify-section-{{ section.id }} .scp-meet .actions .button{font-size:14px;min-height:44px;min-width:min(180px,100%)}
+    #shopify-section-{{ section.id }} .scp-meet .actions .button__content{padding:10px 20px}
+  }
 </style>
 {% assign c = metaobject %}
 {% assign avatar = c.avatar.value | default: c.portrait.value %}
@@ -171,19 +195,20 @@
       <h2 class="title">{{ section.settings.heading_prefix | escape }} {{ c.name.value | escape }}</h2>
     </div>
     <div class="profile">
-      {% if avatar != blank %}{{ avatar | image_url: width: 320 | image_tag: widths:'96,160,240,320',sizes:'(max-width:749px) 65px,112px',loading:'lazy',alt:c.name.value }}{% endif %}
+      <div class="profile-top">
+        {% if avatar != blank %}{{ avatar | image_url: width: 320 | image_tag: widths:'96,160,240,320',sizes:'64px',loading:'lazy',alt:c.name.value }}{% endif %}
+        <div class="profile-identity">
+          <h3 class="name">{{ c.name.value | escape }}</h3>
+          <p class="role">{{ c.tags.value | join: ' · ' | escape }}</p>
+        </div>
+      </div>
       <div class="profile-copy">
-        <h3 class="name">{{ c.name.value | escape }}</h3>
-        <p class="role">{{ c.tags.value | join: ' · ' | escape }}</p>
         {% if c.bio.value != blank %}<p class="quote">{{ c.bio.value | escape | newline_to_br }}</p>{% endif %}
-        {% if c.quote.value != blank %}<p class="quote">{{ c.quote.value | escape }}</p>{% endif %}
         {% if c.audio.value != blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview"></audio>{% endif %}
+        {% if c.opening_prompt.value != blank and chat == blank %}<p class="prompt">“{{ c.opening_prompt.value | escape }}”</p>{% endif %}
         <div class="actions">
-          {% render 'button', content:label,href:destination,style:'solid' %}
-          {% if c.opening_prompt.value != blank %}
-            {% if chat != blank %}{% render 'button', content:c.opening_prompt.value,href:chat,style:'outline' %}
-            {% else %}<span class="quote">“{{ c.opening_prompt.value | escape }}”</span>{% endif %}
-          {% endif %}
+          {% render 'button',content:label,href:destination,style:'solid',background:section.settings.cta_background,text_color:section.settings.cta_text_color,class:'character-primary' %}
+          {% if c.opening_prompt.value != blank and chat != blank %}{% render 'button',content:c.opening_prompt.value,href:chat,style:'outline',text_color:section.settings.cta_outline_color,class:'character-outline' %}{% endif %}
         </div>
       </div>
     </div>
@@ -314,6 +339,24 @@
       "type": "url",
       "id": "app_link",
       "label": "App fallback URL"
+    },
+    {
+      "type": "color",
+      "id": "cta_background",
+      "label": "CTA background",
+      "default": "#F287EC"
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "CTA text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "cta_outline_color",
+      "label": "Outline text color",
+      "default": "#B83BA7"
     }
   ],
   "presets": [

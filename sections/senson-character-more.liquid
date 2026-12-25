@@ -153,6 +153,16 @@
   #shopify-section-{{ section.id }} .scp-more .card a {color:inherit;text-decoration:underline;}
   #shopify-section-{{ section.id }} .scp-more .card .body {height:100%;}
   @media(max-width:749px){#shopify-section-{{ section.id }} .scp-more .grid {grid-template-columns:1fr;gap:12px}}
+
+  #shopify-section-{{ section.id }} .scp-more .inner{margin-inline:max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2));max-width:none}
+  #shopify-section-{{ section.id }} .scp-more .header{gap:0;margin-bottom:32px}
+  #shopify-section-{{ section.id }} .scp-more .subtitle{font-size:24px;font-weight:600;line-height:1.25;margin:0 0 12px}
+  #shopify-section-{{ section.id }} .scp-more .title{font-size:42px;font-weight:500;line-height:1.1;letter-spacing:-.035em}
+  #shopify-section-{{ section.id }} .scp-more .card .role{color:#666}
+  #shopify-section-{{ section.id }} .scp-more .card .name{font-weight:500}
+  #shopify-section-{{ section.id }} .scp-more .card .quote{font-size:16px;line-height:1.45}
+  #shopify-section-{{ section.id }} .scp-more .story-cta .button{border-radius:999px;min-height:48px;background:#F287EC;border-color:#F287EC;color:#000;font-size:18px;font-weight:500;text-transform:none}
+  @media(max-width:749px){#shopify-section-{{ section.id }} .scp-more .inner{margin-inline:16px}#shopify-section-{{ section.id }} .scp-more .header{margin-bottom:24px}#shopify-section-{{ section.id }} .scp-more .subtitle{font-size:16px;margin-bottom:10px}#shopify-section-{{ section.id }} .scp-more .title{font-size:24px;line-height:1.15}#shopify-section-{{ section.id }} .scp-more .card .quote{font-size:14px}#shopify-section-{{ section.id }} .scp-more .story-cta .button{min-height:44px;font-size:14px}}
 </style>
 {% assign c = metaobject %}
 {% if c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}

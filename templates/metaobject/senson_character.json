@@ -25,7 +25,7 @@
         "mobile_text_offset_top": 22,
         "desktop_buttons_offset_bottom": 20,
         "mobile_buttons_offset_bottom": 8,
-        "overlay_opacity": 55,
+        "overlay_opacity": 35,
         "primary_button_text": "Play episode 1",
         "primary_button_action": "link",
         "secondary_button_text": "Chat free",
@@ -47,7 +47,10 @@
         "subtitle": "AI Characters",
         "heading_prefix": "Meet",
         "desktop_padding_top": 60,
-        "desktop_padding_bottom": 60
+        "desktop_padding_bottom": 60,
+        "cta_background": "#F287EC",
+        "cta_text_color": "#000000",
+        "cta_outline_color": "#B83BA7"
       }
     },
     "more": {
@@ -73,15 +76,15 @@
         "eyebrow": "Good to know",
         "title": "Frequently Asked Questions",
         "description": "",
-        "background_color": "#FFFFFF",
-        "title_color": "#000000",
-        "description_color": "#000000",
-        "question_color": "#000000",
-        "answer_color": "#000000",
-        "divider_color": "#E6D9E7",
+        "background_color": "#000000",
+        "title_color": "#FFFFFF",
+        "description_color": "#FFFFFF",
+        "question_color": "#FFFFFF",
+        "answer_color": "#999999",
+        "divider_color": "#333333",
         "accent_color": "#F287EC",
-        "padding_desktop": 60,
-        "padding_mobile": 44
+        "padding_desktop": 80,
+        "padding_mobile": 40
       },
       "blocks": {
         "q1": {

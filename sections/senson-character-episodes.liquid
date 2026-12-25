@@ -247,7 +247,7 @@
   @media(min-width:1000px) {
     #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) {
       display:grid;
-      grid-template-columns:[full-start] minmax(var(--container-gutter,32px),1fr) [episodes-start] minmax(0,740px) [episodes-end] clamp(24px,3vw,48px) [meet-start] minmax(0,420px) [meet-end] minmax(var(--container-gutter,32px),1fr) [full-end];
+      grid-template-columns:[full-start] max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2)) [episodes-start] minmax(0,1.7fr) [episodes-end] clamp(24px,3vw,48px) [meet-start] minmax(0,1fr) [meet-end] max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2)) [full-end];
       grid-auto-flow:row;
       align-items:start;
     }
@@ -263,6 +263,27 @@
     #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .header .title {font-size:42px;line-height:1.1;font-weight:500;letter-spacing:-.035em}
     #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .profile {grid-template-columns:72px minmax(0,1fr);gap:16px;padding:24px}
     #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .profile .actions {gap:12px}
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_summary {padding:20px 0;align-items:center}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_num {font-size:16px;font-weight:500}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_question {font-size:18px;font-weight:500;line-height:1.3}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-summary {font-size:14px;line-height:1.4;margin-top:6px}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-badge {color:#7e2c71;border-color:#ebbee6;background:#F7E9F8;font-weight:500}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_summary:has(+template[data-locked="true"]) .ep-badge {border-color:#d5d0d5;background:#f6f4f6;color:#4a4149}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_icon {font-size:20px;line-height:1}
+  #shopify-section-{{ section.id }} .scp_episodes .dialog-cta .button {display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #F287EC;min-height:48px;min-width:min(180px,100%);padding:12px 24px;font-size:18px;line-height:1.2;font-weight:500;text-transform:none;color:#000;background:#F287EC}
+  #shopify-section-{{ section.id }} .scp_episodes .dialog-cta .button--outline {color:#B83BA7;border-color:#F287EC;background:transparent}
+  #shopify-section-{{ section.id }} .scp_episodes dialog .eyebrow {font-size:16px;line-height:1.3;font-weight:500;color:#B83BA7}
+  #shopify-section-{{ section.id }} .scp_episodes dialog .modal-title {font-size:28px;color:#000;line-height:1.2;margin:8px 36px 12px 0}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode {padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  @media(max-width:749px) {
+    #shopify-section-{{ section.id }} .scp_episodes .inner {margin-inline:16px;padding-inline:0}
+    #shopify-section-{{ section.id }} .scp_episodes .faq_summary {padding:16px 0}
+    #shopify-section-{{ section.id }} .scp_episodes .faq_num,#shopify-section-{{ section.id }} .scp_episodes .faq_question {font-size:16px}
+    #shopify-section-{{ section.id }} .scp_episodes .ep-badge {font-size:11px;padding:4px 7px}
+    #shopify-section-{{ section.id }} .scp_episodes .dialog-cta .button {min-height:44px;font-size:14px;padding:10px 20px;flex:1 1 100%}
+    #shopify-section-{{ section.id }} .scp_episodes dialog .modal-title {font-size:24px}
   }
 </style>
 
@@ -363,7 +384,7 @@ if (!customElements.get('senson-episode-player')) {
           duration=Math.max(1,Number(ep.dataset.duration)||20);position=positions.get(index)||0;
           lines = [...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').split('\n').map(t=>t.trim()).filter(Boolean);
           hasAudio=!locked&&!!ep.dataset.audio;
-          $('[data-title]').textContent=ep.dataset.title; $('[data-sticky-title]').textContent=ep.dataset.title;
+          dialog.querySelector('[data-title]').textContent=ep.dataset.title; $('[data-sticky-title]').textContent=ep.dataset.title;
           $('[data-episode-kicker]').textContent={{ metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
           $('[data-preview]').hidden=locked; $('[data-locked-panel]').hidden=!locked;
           $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};

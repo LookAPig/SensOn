@@ -75,6 +75,11 @@
 #CharacterGrid-{{ section.id }} .acg__header{margin-bottom:24px}
 #CharacterGrid-{{ section.id }} .related-cta{text-align:center;margin-top:32px}
 @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+#CharacterGrid-{{ section.id }} .acg__inner{margin-inline:max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2));max-width:none}
+#CharacterGrid-{{ section.id }} .acg__heading{font-size:42px;line-height:1.1;letter-spacing:-.035em}
+#CharacterGrid-{{ section.id }} .related-cta .button{border-radius:999px;min-height:48px;background:var(--acg-accent);border-color:var(--acg-accent);color:#000;font-size:18px;font-weight:500;text-transform:none}
+@media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__inner{margin-inline:16px}#CharacterGrid-{{ section.id }} .acg__heading{font-size:24px;line-height:1.15}#CharacterGrid-{{ section.id }} .related-cta .button{min-height:44px;font-size:14px}}
 {% endstyle %}
 {% assign display_count = section.settings.display_count | default: 4 %}
 {% assign current_handle = metaobject.system.handle | default: '' %}
