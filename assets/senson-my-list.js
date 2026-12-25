@@ -7,7 +7,7 @@
   const write=(k,v)=>{memory[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
   let dialog,tab='characters',trigger;
   const root=()=>document.querySelector('[data-senson-list-root]')?.dataset.sensonListRoot||'/pages/interactive-stories';
-  const safeUrl=url=>{if(!url)return '';try{const u=new URL(url,location.origin);return /^https?:$/.test(u.protocol)&&(u.origin===location.origin||u.hostname==='app.senson.ai')?u.href:''}catch{return ''}};
+  const safeUrl=url=>{if(!url)return '';try{const u=new URL(window.SensOnPreviewRoute?window.SensOnPreviewRoute(url):url,location.origin);return /^https?:$/.test(u.protocol)&&(u.origin===location.origin||u.hostname==='app.senson.ai')?u.href:''}catch{return ''}};
   const storyCard=key=>[...document.querySelectorAll('[data-is-card]')].find(el=>el.dataset.key===key);
   const storyInfo=key=>{const c=storyCard(key);return c?{name:c.dataset.name,cover:c.dataset.cover}:get(M,{})[key]||{name:key.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}};
   function sync(){

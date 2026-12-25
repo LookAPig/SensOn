@@ -1,0 +1,33 @@
+{% if request.host contains 'shopifypreview.com' %}
+<script>
+(function(){
+  if(window.SensOnPreviewRoute || !location.hostname.endsWith('.shopifypreview.com')) return;
+  /* Draft page previews are access-keyed by Shopify. Only emit these routes on the preview host. */
+  const routes = {
+    '/pages/ai-character-chat': '/pages?preview_key=59f77615db37ea092d47a57381e5eb0c',
+    '/pages/interactive-stories': '/pages?preview_key=03b9768efb2e0be5e29160990d7bfc50',
+    '/pages/character/cal': '/metaobjects_preview?preview_key=f9cfdf77ca2e60e9049cc056b5a9f32a'
+  };
+  window.SensOnPreviewRoute = function(input){
+    if(!input || input[0]==='#')return input;
+    try {
+      const original=new URL(input,location.href);
+      if(original.origin!==location.origin && !['senson.ai','www.senson.ai','yv01k6-ze.myshopify.com'].includes(original.hostname))return input;
+      const path=original.pathname.replace(/\/$/,'');
+      const key=Object.keys(routes).find(route=>path===route||path.endsWith(route));
+      if(!key)return input;
+      const destination=new URL(routes[key],location.origin);
+      for(const [k,v] of original.searchParams)if(k!=='preview_key')destination.searchParams.set(k,v);
+      destination.hash=original.hash;
+      return destination.href;
+    }catch{return input}
+  };
+  const update=()=>document.querySelectorAll('main a[href]').forEach(a=>{
+    const original=a.getAttribute('href'),resolved=window.SensOnPreviewRoute(original);
+    if(resolved&&resolved!==original)a.href=resolved;
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const old=a.getAttribute('href'),to=window.SensOnPreviewRoute(old);if(to&&to!==old)a.href=to;},true);
+})();
+</script>
+{% endif %}
