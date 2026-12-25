@@ -8,7 +8,6 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   document.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
    if(b.matches('[data-is-preview]')&&(this.contains(b)||b.closest('[data-is-feature],.is-promo'))){this.openPreview(b.dataset.isPreview);return}
-   if(b.matches('[data-is-feature-index]')){const f=b.closest('[data-is-feature]');if(!f)return;f.querySelectorAll('[data-is-feature-slide]').forEach((s,i)=>s.hidden=i!==Number(b.dataset.isFeatureIndex));f.querySelectorAll('[data-is-feature-index]').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));return}
    if(b.matches('[data-is-character]')&&b.closest('.is-characters')){this.openCharacter(b.dataset.isCharacter);return} if(!this.contains(b))return;
    if(b.matches('[data-is-character]'))this.openCharacter(b.dataset.isCharacter);
    if(b.matches('[data-is-open-character]')&&this.current)this.openCharacter(this.current.dataset.key);

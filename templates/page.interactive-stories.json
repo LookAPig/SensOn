@@ -19,9 +19,7 @@
         "list_label": "My list",
         "browse_label": "Browse all stories",
         "auto_fill": true,
-        "feature_count": 3,
-        "autoplay": true,
-        "rotation_seconds": 5
+        "feature_count": 3
       },
       "blocks": {
         "dinner_with_cal": {
@@ -44,7 +42,7 @@
           "type": "story",
           "settings": {
             "name": "The Last Train",
-            "image": "shopify://shop_images/02-The-Last-Train.webp",
+            "image": "shopify://shop_images/02-The-Last-Train-1917x815.webp",
             "genre": "Slow burn · Free excerpt",
             "mood": "Slow burn",
             "character": "Alex",
@@ -60,7 +58,7 @@
           "type": "story",
           "settings": {
             "name": "Until September",
-            "image": "shopify://shop_images/03-Until-September.webp",
+            "image": "shopify://shop_images/03-Until-September-1917x815.webp",
             "genre": "Romance · Free excerpt",
             "mood": "Romance",
             "character": "Kai",

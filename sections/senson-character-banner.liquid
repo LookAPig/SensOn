@@ -6,9 +6,6 @@
   endif
   assign story_description = metaobject.story_description.value | escape | newline_to_br | default: section.settings.description
   assign primary_text = section.settings.primary_button_text
-  if metaobject.episodes.value == blank
-    assign primary_text = blank
-  endif
   assign chat_url = metaobject.chat_link.value | default: section.settings.secondary_button_link | default: 'https://app.senson.ai/'
   assign secondary_text = section.settings.secondary_button_text
   if metaobject.chat_link.value == blank
@@ -473,12 +470,6 @@
   #shopify-section-{{ section.id }} .character-list-tools{position:absolute;right:var(--container-gutter,20px);top:12px;display:flex;gap:8px;z-index:6}
   #shopify-section-{{ section.id }} .character-list-tools button{border:1px solid #fff8;border-radius:999px;color:white;padding:6px 10px;font:inherit;font-size:14px;background:#0d09138c;cursor:pointer}
   #shopify-section-{{ section.id }} .character-list-tools button[aria-pressed=true]{color:#f287ec}
-  #shopify-section-{{ section.id }} .character-list-dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100vw - 32px));background:white;color:#17111b;max-height:80vh;overflow:auto}
-  #shopify-section-{{ section.id }} .character-list-dialog::backdrop{background:#0008}
-  #shopify-section-{{ section.id }} .character-list-dialog h2{font-size:24px;margin:0 0 12px}
-  #shopify-section-{{ section.id }} .character-list-dialog [data-close-list]{position:absolute;right:16px;top:12px;font-size:24px}
-  #shopify-section-{{ section.id }} .character-list-dialog li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e6d9e7}
-  #shopify-section-{{ section.id }} .character-list-dialog li button{font-size:13px;text-decoration:underline}
   @media(max-width:749px){#shopify-section-{{ section.id }} .character-list-tools{right:12px;top:40px}#shopify-section-{{ section.id }} .character-list-tools button{font-size:12px}}
 
   #shopify-section-{{ section.id }} .web_intro_banner {--character-gutter:max(clamp(24px,7.5vw,100px),calc((100% - 1200px)/2))}
@@ -502,6 +493,7 @@
     #shopify-section-{{ section.id }} .web_intro_banner .title {font-size:28px;font-weight:500}
     #shopify-section-{{ section.id }} .web_intro_banner .buttons {gap:12px}
   }
+body:not(:has(#character-first-episode)) #shopify-section-{{ section.id }} a[href="#character-first-episode"]{display:none}
 </style>
 
 <section

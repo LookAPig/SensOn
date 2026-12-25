@@ -1,0 +1,61 @@
+dialog.senson-player-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(600px,calc(100vw - 32px));max-width:none;height:max-content;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;border:1px solid #46354a;border-radius:18px;padding:0;background:#140f19;color:#fff;box-shadow:0 24px 90px #000b;z-index:9999;font:inherit}
+dialog.senson-player-dialog::-webkit-scrollbar,dialog.senson-my-list::-webkit-scrollbar{display:none;width:0;height:0}
+dialog.senson-my-list{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
+dialog.senson-player-dialog::backdrop{background:#000c}
+dialog.senson-player-dialog [hidden]{display:none!important}
+dialog.senson-player-dialog .player-header{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-height:208px;padding:50px 28px 22px;overflow:hidden;background:#140f19}
+dialog.senson-player-dialog .player-header:has(.player-cover[hidden]),dialog.senson-player-dialog .player-header:not(:has(.player-cover)){min-height:0;padding-top:50px}
+dialog.senson-player-dialog .player-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2}
+dialog.senson-player-dialog .player-header:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#140f19 0%,#140f19d9 22%,#140f195c 55%,#100b1622 100%)}
+dialog.senson-player-dialog :is(.close,.is-close){position:absolute;right:14px;top:14px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#100b169c;color:#fff;cursor:pointer;z-index:3;padding:0;margin:0;line-height:1}
+dialog.senson-player-dialog :is(.close,.is-close) svg{width:17px;height:17px;display:block;margin:0}
+dialog.senson-player-dialog :is(.eyebrow,.is-dialog-meta){font-size:13px;font-weight:500;line-height:1.3;color:#F287EC;text-align:center;margin:0 0 7px}
+dialog.senson-player-dialog :is(.modal-title,h2[data-is-title]){font-size:28px;font-weight:500;line-height:1.12;text-align:center;letter-spacing:-.025em;color:#fff;margin:0}
+dialog.senson-player-dialog :is(.player-body,.is-dialog-body){padding:0 28px 24px;text-align:center}
+dialog.senson-player-dialog .player-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px}
+dialog.senson-player-dialog :is([data-mode],[data-is-status]){display:flex;align-items:center;justify-content:center;gap:6px;color:#c9bfcf;font-size:12px;font-weight:400;line-height:1.4;margin:0 0 12px}
+dialog.senson-player-dialog [data-mode]{margin:0}
+dialog.senson-player-dialog :is([data-mode],[data-is-status]):before{content:"";width:6px;height:6px;border:1px solid #F287EC;border-radius:50%;flex:none}
+dialog.senson-player-dialog :is(.ep-line,.is-reader){display:flex;align-items:center;justify-content:center;text-align:center;min-height:76px;border:1px solid #34293b;border-radius:12px;background:#211a27;color:#fff;padding:16px 18px;margin:0 0 16px;font-size:18px;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+dialog.senson-player-dialog .ep-controls{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;margin:0 0 16px}
+dialog.senson-player-dialog .is-playline{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 16px}
+dialog.senson-player-dialog :is([data-play],.is-play){display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;line-height:1;border:0;border-radius:50%;color:#100b16;background:#F287EC;cursor:pointer}
+dialog.senson-player-dialog :is([data-play],.is-play) svg{width:20px;height:20px;margin:0;display:block}
+dialog.senson-player-dialog .ep-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0}
+dialog.senson-player-dialog input[type=range]{appearance:none;width:100%;min-width:0;height:4px;border:0;border-radius:999px;background:linear-gradient(90deg,#F287EC var(--ep-progress,var(--is-progress,0%)),#52465a var(--ep-progress,var(--is-progress,0%)));margin:0;cursor:pointer}
+dialog.senson-player-dialog input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#F287EC}
+dialog.senson-player-dialog input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#F287EC}
+dialog.senson-player-dialog :is(.ep-time,.is-time){font-size:12px;font-variant-numeric:tabular-nums;color:#c9bfcf;white-space:nowrap;line-height:1}
+dialog.senson-player-dialog :is([data-transcript],.is-excerpt){border-block:1px solid #352b3b;padding:10px 0;margin:0;text-align:left}
+dialog.senson-player-dialog :is([data-transcript],.is-excerpt) summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:14px;line-height:1.4;color:#fff}
+dialog.senson-player-dialog :is([data-transcript],.is-excerpt) summary::-webkit-details-marker{display:none}
+dialog.senson-player-dialog :is([data-transcript],.is-excerpt) summary:after{content:"+";font-size:20px;color:#F287EC;line-height:1}
+dialog.senson-player-dialog :is([data-transcript],.is-excerpt)[open] summary:after{content:"−"}
+dialog.senson-player-dialog :is([data-full-text],[data-is-transcript]){white-space:pre-line;color:#d7ceda;font-size:14px;line-height:1.6;margin:10px 0 4px}
+dialog.senson-player-dialog .is-related{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px auto 0;border:0;background:transparent;color:#fff;cursor:pointer;padding:0;font-size:13px}
+dialog.senson-player-dialog .is-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover}
+dialog.senson-player-dialog .dialog-cta{display:flex;align-items:center;gap:10px;margin:20px 0 0;flex-wrap:wrap}
+dialog.senson-player-dialog :is(.is-continue,.dialog-cta .button){display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;min-height:44px;padding:9px 18px;border:1px solid #F287EC;border-radius:999px;background:#F287EC;color:#100b16;font:inherit;font-size:14px;font-weight:500;line-height:1.2;text-decoration:none;text-transform:none;text-align:center}
+dialog.senson-player-dialog .is-continue{display:flex;margin-top:18px;width:100%}
+dialog.senson-player-dialog .dialog-cta .button--outline{background:transparent;color:#F287EC}
+dialog.senson-player-dialog .locked-message{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid #3b2d45;border-radius:12px;background:#211a27;padding:16px;color:#eee5ef;font-size:15px;line-height:1.5}
+dialog.senson-player-dialog .lock-icon{width:28px;height:28px;flex:none;color:#F287EC}
+dialog.senson-player-dialog [data-no-preview]{font-size:14px;color:#d7ceda}
+dialog.senson-player-dialog .is-saved-list{display:grid;gap:12px}
+dialog.senson-player-dialog .is-list-row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #473a50;padding:10px 0}
+dialog.senson-player-dialog .is-list-row button{color:#F287EC;background:transparent;border:0;cursor:pointer;text-align:left}
+dialog.senson-player-dialog .is-list-row button:first-child{flex:1;color:white}
+dialog.senson-player-dialog :focus-visible{outline:2px solid #F287EC;outline-offset:3px}
+@media(max-width:749px){
+ dialog.senson-player-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:14px}
+ dialog.senson-player-dialog .player-header{min-height:165px;padding:42px 20px 18px}
+ dialog.senson-player-dialog :is(.close,.is-close){right:10px;top:10px;width:32px;height:32px}
+ dialog.senson-player-dialog :is(.modal-title,h2[data-is-title]){font-size:24px}
+ dialog.senson-player-dialog :is(.player-body,.is-dialog-body){padding:0 18px 18px}
+ dialog.senson-player-dialog :is(.ep-line,.is-reader){font-size:16px;min-height:70px;padding:14px;margin-bottom:12px}
+ dialog.senson-player-dialog .ep-controls{grid-template-columns:44px minmax(0,1fr);gap:10px;margin-bottom:12px}
+ dialog.senson-player-dialog .is-playline{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;margin-bottom:12px}
+ dialog.senson-player-dialog :is([data-play],.is-play){width:44px;height:44px}
+ dialog.senson-player-dialog .dialog-cta{margin-top:14px;gap:8px}
+ dialog.senson-player-dialog .dialog-cta .button{min-height:44px;flex:1 1 130px;padding:8px 12px}
+}

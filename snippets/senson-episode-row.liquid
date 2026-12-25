@@ -1,0 +1,12 @@
+{% assign display_index = index | plus: 1 %}
+<article class="faq_item" {{ block.shopify_attributes }}>
+  <button type="button" class="faq_summary" data-episode="{{ index }}" aria-haspopup="dialog">
+    <span class="faq_num">{{ display_index | prepend: '0' | slice: -2, 2 }}</span>
+    <span class="faq_question">{{ title | escape }}<span class="ep-summary">{{ summary | escape }}</span></span>
+    <span class="ep-badge">{% if locked %}{{ section.settings.locked_label | escape }}{% else %}{{ section.settings.free_label | escape }}{% endif %}</span>
+    <span class="faq_icon" aria-hidden="true">›</span>
+  </button>
+  <template data-episode-data="{{ index }}" data-title="{{ title | escape }}" data-locked="{% if locked %}true{% else %}false{% endif %}" data-duration="{{ duration | default: 20 }}" data-link="{{ link | escape }}" {% unless locked %}data-audio="{{ audio | escape }}"{% endunless %}>
+    {% unless locked %}{{ excerpt | escape | newline_to_br }}{% endunless %}
+  </template>
+</article>

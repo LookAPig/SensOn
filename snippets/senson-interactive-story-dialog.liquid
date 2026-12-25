@@ -1,52 +1,10 @@
-<style>
-interactive-story-library .is-dialog{position:fixed;inset:0;margin:auto;border:1px solid #3a2c42;background:#161019;color:white;border-radius:20px;padding:0;max-width:min(92vw,680px);width:100%;max-height:90dvh;overflow:auto;box-shadow:0 26px 100px rgba(0,0,0,.5);z-index:9999}
-interactive-story-library .is-dialog::backdrop{background:rgba(0,0,0,.72)}
-interactive-story-library .is-dialog [hidden]{display:none!important}
-interactive-story-library .is-dialog .is-close{position:absolute;top:16px;right:16px;z-index:2;margin:0;background:#241d2e;color:white;border:1px solid #67546e;border-radius:50%;height:36px;width:36px;display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer}
-interactive-story-library .is-dialog .is-dialog-cover{height:196px;width:100%;object-fit:cover;object-position:center 22%;display:block}
-interactive-story-library .is-dialog .is-dialog-body{padding:24px 32px 28px}
-interactive-story-library .is-dialog h2{font-size:30px;font-weight:500;line-height:1.13;color:white;margin:0 0 14px;letter-spacing:-.025em}
-interactive-story-library .is-dialog .is-dialog-meta{font-size:13px;color:#f287ec;margin:0 0 8px}
-interactive-story-library .is-dialog .is-reader{padding:20px;background:#251d2b;border-radius:12px;min-height:92px;font-size:17px;line-height:1.5;margin:18px 0}
-interactive-story-library .is-dialog .is-playline{display:flex;align-items:center;gap:12px}
-interactive-story-library .is-dialog .is-play{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#f287ec;color:#170b17;cursor:pointer;font-size:20px;display:grid;place-items:center}
-interactive-story-library .is-dialog input[type=range]{width:100%;min-width:0;accent-color:#f287ec}
-interactive-story-library .is-dialog .is-time{font-size:12px;white-space:nowrap;color:#ddd;font-variant-numeric:tabular-nums}
-interactive-story-library .is-dialog .is-excerpt{font-size:14px;line-height:1.5;margin:18px 0}
-interactive-story-library .is-dialog summary{cursor:pointer;color:#f287ec}
-interactive-story-library .is-dialog .is-continue{display:flex;align-items:center;justify-content:center;background:#f287ec;color:#170b17;border-radius:999px;min-height:44px;text-decoration:none;margin-top:20px;font-weight:500;text-align:center}
-interactive-story-library .is-dialog .is-related{display:flex;gap:10px;align-items:center;margin:12px 0;border:0;background:transparent;color:white;cursor:pointer;padding:0;text-align:left}
-interactive-story-library .is-dialog .is-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
-interactive-story-library .is-dialog .is-saved-list{display:grid;gap:12px}
-interactive-story-library .is-dialog .is-list-row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #473a50;padding:10px 0}
-interactive-story-library .is-dialog .is-list-row button{color:#f287ec;background:transparent;border:0;cursor:pointer;text-align:left}
-interactive-story-library .is-dialog .is-list-row button:first-child{flex:1;color:white}
-@media(max-width:749px){interactive-story-library .is-dialog{max-width:calc(100% - 28px);border-radius:16px}interactive-story-library .is-dialog .is-dialog-cover{height:160px}interactive-story-library .is-dialog .is-dialog-body{padding:18px}interactive-story-library .is-dialog h2{font-size:24px}interactive-story-library .is-dialog .is-reader{font-size:16px;padding:16px}}
-
-interactive-story-library .is-dialog .is-dialog-meta,interactive-story-library .is-dialog h2,interactive-story-library .is-dialog [data-is-status]{text-align:center}
-interactive-story-library .is-dialog .is-dialog-meta{margin:0 0 8px}
-interactive-story-library .is-dialog .is-dialog-cover[hidden]+.is-dialog-body{padding-top:52px}
-interactive-story-library .is-dialog .is-reader{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px}
-interactive-story-library .is-dialog .is-playline{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px}
-interactive-story-library .is-dialog .is-play{width:48px;height:48px;padding:0;place-items:center;line-height:1}
-interactive-story-library .is-dialog .is-play svg{margin:0;display:block}
-interactive-story-library .is-dialog input[type=range]{appearance:none;height:4px;min-width:0;margin:0;border:0;border-radius:999px;background:linear-gradient(90deg,#f287ec var(--is-progress,0%),#52465a var(--is-progress,0%));cursor:pointer}
-interactive-story-library .is-dialog input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#F287EC;border:0;border-radius:50%}
-interactive-story-library .is-dialog input[type=range]::-moz-range-thumb{width:12px;height:12px;background:#F287EC;border:0;border-radius:50%}
-interactive-story-library .is-dialog .is-time{line-height:1;font-size:12px}
-interactive-story-library .is-dialog .is-related{margin-inline:auto}
-interactive-story-library .is-dialog .is-excerpt{border-block:1px solid #352b3b;padding:12px 0}
-interactive-story-library .is-dialog .is-excerpt summary{display:flex;justify-content:space-between;align-items:center;list-style:none;color:#fff}
-interactive-story-library .is-dialog .is-excerpt summary::-webkit-details-marker{display:none}
-interactive-story-library .is-dialog .is-excerpt summary:after{content:'+';font-size:20px;color:#F287EC;line-height:1}
-interactive-story-library .is-dialog .is-excerpt[open] summary:after{content:'−'}
-@media(max-width:749px){interactive-story-library .is-dialog .is-close{right:12px;top:12px;width:32px;height:32px}interactive-story-library .is-dialog .is-playline{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}interactive-story-library .is-dialog .is-play{width:44px;height:44px}interactive-story-library .is-dialog .is-reader{min-height:72px}interactive-story-library .is-dialog .is-dialog-body{padding:18px 20px 20px}}
-</style>
-<dialog class="is-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
-<button class="is-close" type="button" data-is-close aria-label="Close">×</button>
-<img class="is-dialog-cover" data-is-cover alt="" hidden>
-<div class="is-dialog-body">
+{{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
+<dialog class="is-dialog senson-player-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
+<div class="player-header">
+<button class="is-close" type="button" data-is-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<img class="player-cover" data-is-cover alt="" hidden>
 <p class="is-dialog-meta" data-is-meta></p><h2 id="is-dialog-title-{{ section.id }}" data-is-title></h2>
+</div><div class="is-dialog-body">
 <div data-is-preview-panel>
 <p data-is-status></p><div class="is-reader" data-is-line></div>
 <div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="Play" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-play-icon><path d="M8 5v14l11-7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="Preview progress"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
