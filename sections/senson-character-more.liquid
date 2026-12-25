@@ -231,6 +231,8 @@
   }
 </style>
 {% assign c = metaobject %}
+{% assign linked_more_stories = c.stories.value %}
+{% assign linked_more_count = linked_more_stories.size | default: 0 %}
 {% assign related_image = c.more_story_image.value | default: c.background.value | default: c.portrait.value %}
 {% assign opening_image = c.opening_line_image.value | default: c.avatar.value | default: c.portrait.value %}
 {% assign opening_title = c.opening_line_title.value | default: section.settings.opening_title %}
@@ -239,7 +241,7 @@
   {% assign more_excerpt = more_excerpt | default: section.settings.preview_fallback_excerpt %}
   {% assign opening_title = c.opening_line_title.value | default: section.settings.preview_fallback_opening | default: opening_title %}
 {% endif %}
-{% if c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
+{% if linked_more_count > 0 or c.more_story_title.value != blank or c.quote.value != blank or request.design_mode %}
 <interactive-story-library class="scp-more" data-page-size="12">
   <div class="container inner">
     <div class="header">
@@ -247,24 +249,15 @@
       <h2 class="title">{{ section.settings.heading_prefix | escape }} {{ c.name.value | escape }}</h2>
     </div>
     <div class="grid">
-      {% if c.more_story_title.value != blank %}
-      <article class="card card--filled" data-is-card data-key="more-story" data-name="{{ c.more_story_title.value | escape }}" data-genre="{{ section.settings.related_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if related_image != blank %}{{ related_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ more_excerpt | escape }}" data-audio="{{ c.more_story_audio.value | escape }}" data-duration="{{ c.more_story_duration.value | default:15 }}" data-continue="{{ c.more_story_link.value | default:c.chat_link.value | escape }}">
-        {% if related_image != blank %}
-          <div class="media mini-media">
-            {% if c.more_story_link.value != blank %}<a href="{{ c.more_story_link.value | escape }}" class="media-link" aria-label="{{ c.more_story_title.value | escape }}">{% endif %}
-            {{ related_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
-            {% if c.more_story_link.value != blank %}</a>{% endif %}
-            
-          </div>
-        {% endif %}
-        <div class="body">
-          <p class="role">{{ section.settings.related_label | escape }}</p>
-          <h3 class="name"><button class="more-preview-title" type="button" data-is-preview="more-story">{{ c.more_story_title.value | escape }}</button></h3>
-          <p class="quote" data-is-summary>{{ c.more_story_description.value | escape | newline_to_br }}</p>
-          {% if c.more_story_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.story_button_label,href:c.more_story_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
-        </div>
-        <button class="more-row-play" type="button" data-is-preview="more-story" aria-label="Play story preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-      </article>
+      {% if linked_more_count > 0 %}
+        {% for linked_story in linked_more_stories %}
+          {% if linked_story.title.value != blank %}
+            {% assign linked_card_image = linked_story.cover.value | default: c.background.value | default: c.portrait.value %}
+            {% render 'senson-character-story-row', character:c, section:section, card_key:linked_story.system.handle, card_title:linked_story.title.value, card_image:linked_card_image, card_summary:linked_story.summary.value, card_excerpt:linked_story.excerpt.value, card_audio:linked_story.audio.value, card_duration:linked_story.duration.value, card_link:linked_story.continue_link.value %}
+          {% endif %}
+        {% endfor %}
+      {% elsif c.more_story_title.value != blank %}
+        {% render 'senson-character-story-row', character:c, section:section, card_key:'more-story', card_title:c.more_story_title.value, card_image:related_image, card_summary:c.more_story_description.value, card_excerpt:more_excerpt, card_audio:c.more_story_audio.value, card_duration:c.more_story_duration.value, card_link:c.more_story_link.value %}
       {% endif %}
       {% if c.quote.value != blank %}
       <article class="card card--filled" data-is-card data-key="opening-line" data-name="{{ opening_title | escape }}" data-genre="{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if opening_image != blank %}{{ opening_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ c.quote.value | escape }}" data-audio="{{ c.audio.value | escape }}" data-duration="5" data-continue="{{ c.chat_link.value | escape }}">

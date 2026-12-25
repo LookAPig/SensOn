@@ -1,12 +1,15 @@
 {%- liquid
-  assign story_title = metaobject.story_title.value | default: metaobject.name.value | default: section.settings.title
+  assign main_story = metaobject.main_story.value
+  assign story_title = main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | default: section.settings.title
   assign character_tag = metaobject.social_handle.value | default: section.settings.tag
-  if metaobject.story_genre.value != blank
-    assign character_tag = character_tag | append: ' · ' | append: metaobject.story_genre.value
+  assign story_label = main_story.label.value | default: main_story.genre.value | default: metaobject.story_genre.value
+  if story_label != blank
+    assign character_tag = character_tag | append: ' · ' | append: story_label
   endif
   assign story_description = section.settings.description
-  if metaobject.story_description.value != blank
-    assign story_description = metaobject.story_description.value | escape | newline_to_br
+  assign story_summary = main_story.summary.value | default: metaobject.story_description.value
+  if story_summary != blank
+    assign story_description = story_summary | escape | newline_to_br
   endif
   assign primary_text = section.settings.primary_button_text
   assign chat_url = metaobject.chat_link.value | default: section.settings.secondary_button_link | default: 'https://app.senson.ai/'
@@ -14,7 +17,7 @@
   if metaobject.chat_link.value == blank
     assign secondary_text = 'senson_content.open_senson' | t
   endif
-  assign desktop_image = metaobject.story_image.value | default: metaobject.background.value | default: section.settings.desktop_image
+  assign desktop_image = main_story.cover.value | default: metaobject.story_image.value | default: metaobject.background.value | default: section.settings.desktop_image
   assign mobile_image = section.settings.mobile_image | default: desktop_image
   assign phone_image = section.settings.phone_image
   assign mobile_description = section.settings.mobile_description | default: story_description

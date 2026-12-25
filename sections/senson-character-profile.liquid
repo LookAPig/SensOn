@@ -1,7 +1,8 @@
 {% assign c = metaobject %}
+{% assign primary_story = c.main_story.value %}{% assign primary_title = primary_story.title.value | default: c.story_title.value %}{% assign primary_label = primary_story.label.value | default: primary_story.genre.value | default: c.story_genre.value %}{% assign primary_summary = primary_story.summary.value | default: c.story_description.value %}{% assign primary_link = primary_story.continue_link.value | default: c.story_link.value %}
 {% assign hero = c.portrait.value %}
 {% assign backdrop = c.background.value %}
-{% assign story = c.story_image.value %}
+{% assign story = primary_story.cover.value | default: c.story_image.value %}
 {% assign avatar = c.avatar.value %}
 {% assign app = c.chat_link.value | default: section.settings.app %}
 <div class="scp">
@@ -20,18 +21,18 @@
         <p class="scp-copy">{{ c.bio.value | escape | newline_to_br }}</p>
         <div class="scp-actions">
           {% if app != blank %}<a class="scp-btn" href="{{ app | escape }}">{% if c.chat_link.value != blank %}Chat with {{ c.name.value | escape }}{% else %}Open SensOn{% endif %}</a>{% endif %}
-          {% if c.story_title.value != blank %}<a href="#featured-story">Explore the story ↓</a>{% endif %}
+          {% if primary_title != blank %}<a href="#featured-story">Explore the story ↓</a>{% endif %}
         </div>
       </div>
     </div>
-    {% if c.story_title.value != blank %}
+    {% if primary_title != blank %}
       <div id="featured-story" class="scp-story">
-        {% if story %}{{ story | image_url: width: 960 | image_tag: loading:'lazy', class:'scp-cover', alt: c.story_title.value }}{% endif %}
+        {% if story %}{{ story | image_url: width: 960 | image_tag: loading:'lazy', class:'scp-cover', alt: primary_title }}{% endif %}
         <div>
-          <p class="scp-label">{% if avatar %}{{ avatar | image_url: width: 100 | image_tag: loading:'lazy', alt:'' }}{% endif %}{{ c.story_genre.value | escape }}</p>
-          <h2>{{ c.story_title.value | escape }}</h2>
-          <p class="scp-copy">{{ c.story_description.value | escape | newline_to_br }}</p>
-          {% if c.story_link.value != blank %}<a class="scp-btn" href="{{ c.story_link.value | escape }}">Start story</a>{% endif %}
+          <p class="scp-label">{% if avatar %}{{ avatar | image_url: width: 100 | image_tag: loading:'lazy', alt:'' }}{% endif %}{{ primary_label | escape }}</p>
+          <h2>{{ primary_title | escape }}</h2>
+          <p class="scp-copy">{{ primary_summary | escape | newline_to_br }}</p>
+          {% if primary_link != blank %}<a class="scp-btn" href="{{ primary_link | escape }}">Start story</a>{% endif %}
         </div>
       </div>
     {% endif %}

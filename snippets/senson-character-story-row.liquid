@@ -1,0 +1,18 @@
+{% comment %}Render a linked story with the same character story row UI.{% endcomment %}
+<article class="card card--filled" data-is-card data-key="{{ card_key | escape }}" data-name="{{ card_title | escape }}" data-genre="{{ section.settings.related_label | escape }} · {{ character.name.value | escape }}" data-cover="{% if card_image != blank %}{{ card_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ card_excerpt | escape }}" data-audio="{{ card_audio | escape }}" data-duration="{{ card_duration | default:15 }}" data-continue="{{ card_link | default:character.chat_link.value | escape }}">
+        {% if card_image != blank %}
+          <div class="media mini-media">
+            {% if card_link != blank %}<a href="{{ card_link | escape }}" class="media-link" aria-label="{{ card_title | escape }}">{% endif %}
+            {{ card_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:character.name.value }}
+            {% if card_link != blank %}</a>{% endif %}
+            
+          </div>
+        {% endif %}
+        <div class="body">
+          <p class="role">{{ section.settings.related_label | escape }}</p>
+          <h3 class="name"><button class="more-preview-title" type="button" data-is-preview="{{ card_key | escape }}">{{ card_title | escape }}</button></h3>
+          <p class="quote" data-is-summary>{{ card_summary | escape | newline_to_br }}</p>
+          {% if card_link != blank %}<div class="mini-action">{% render 'button',content:section.settings.story_button_label,href:card_link,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
+        </div>
+        <button class="more-row-play" type="button" data-is-preview="{{ card_key | escape }}" aria-label="Play story preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      </article>
