@@ -71,33 +71,66 @@
     }
   {% endif %}
 
-#CharacterGrid-{{ section.id }} .acg__grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+#CharacterGrid-{{ section.id }} .acg__grid{grid-template-columns:repeat(var(--related-cols,4),minmax(0,1fr));}
 #CharacterGrid-{{ section.id }} .acg__header{margin-bottom:24px}
 #CharacterGrid-{{ section.id }} .related-cta{text-align:center;margin-top:32px}
 @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 {% endstyle %}
-{% assign related = metaobject.related_characters.value %}
-{% if related == blank %}{% assign related = shop.metaobjects.senson_character.values %}{% endif %}
-{% assign count = 0 %}
-{% for item in related %}{% unless item.system.handle == metaobject.system.handle %}{% assign count = count | plus: 1 %}{% endunless %}{% endfor %}
-{% if count > 0 or request.design_mode %}
-<ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
+{% assign display_count = section.settings.display_count | default: 4 %}
+{% assign current_handle = metaobject.system.handle | default: '' %}
+{% assign current_name = metaobject.name.value | handleize %}
+{% assign seen = '|' | append: current_handle | append: '|' | append: current_name | append: '|' %}
+{% assign shown = 0 %}
+{% capture cards %}
+  {% for entry in metaobject.related_characters.value %}
+    {% assign slug = entry.system.handle | prepend: '|' | append: '|' %}
+    {% assign name_key = entry.name.value | handleize | prepend: '|' | append: '|' %}
+    {% if entry.name.value != blank and entry.portrait.value != blank %}
+      {% unless seen contains slug or seen contains name_key %}
+        {% render 'senson-related-profile-card', profile: entry, section: section %}
+        {% assign shown = shown | plus: 1 %}
+        {% assign seen = seen | append: slug | append: name_key %}
+        {% if shown >= display_count %}{% break %}{% endif %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+  {% if shown < display_count and section.settings.auto_fill %}
+    {% for entry in shop.metaobjects.senson_character.values %}
+      {% assign slug = entry.system.handle | prepend: '|' | append: '|' %}
+      {% assign name_key = entry.name.value | handleize | prepend: '|' | append: '|' %}
+      {% if entry.name.value != blank and entry.portrait.value != blank %}
+        {% unless seen contains slug or seen contains name_key %}
+          {% render 'senson-related-profile-card', profile: entry, section: section %}
+          {% assign shown = shown | plus: 1 %}
+          {% assign seen = seen | append: slug | append: name_key %}
+          {% if shown >= display_count %}{% break %}{% endif %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if shown < display_count %}
+    {% for block in section.blocks %}
+      {% assign name_key = block.settings.name | handleize | prepend: '|' | append: '|' %}
+      {% if block.settings.name != blank and block.settings.portrait != blank %}
+        {% unless seen contains name_key %}
+          {% render 'senson-related-profile-card', block: block, section: section %}
+          {% assign shown = shown | plus: 1 %}
+          {% assign seen = seen | append: name_key %}
+          {% if shown >= display_count %}{% break %}{% endif %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+{% if shown > 0 or request.design_mode %}
+<ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--related-cols:{{ shown | at_most: 4 | at_least: 1 }};--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
   <div class="container acg__inner">
     <div id="related-characters" class="acg__header">
       {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}
       <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
     </div>
-    <div class="acg__grid">
-      {% assign shown = 0 %}
-      {% for entry in related %}
-        {% unless entry.system.handle == metaobject.system.handle %}
-          {% render 'senson-profile-card',profile:entry,section:section %}
-          {% assign shown = shown | plus:1 %}
-          {% if shown >= 4 %}{% break %}{% endif %}
-        {% endunless %}
-      {% endfor %}
-    </div>
-    {% if count == 0 and request.design_mode %}<p>Link published characters in the character Metaobject.</p>{% endif %}
+    <div class="acg__grid">{{ cards }}</div>
+    {% if shown == 0 and request.design_mode %}<p>Select related metaobjects, or add a manual character card below.</p>{% endif %}
     {% if section.settings.directory_link != blank %}<div class="related-cta">{% render 'button',content:section.settings.directory_label,href:section.settings.directory_link,style:'solid' %}</div>{% endif %}
   </div>
 </ai-character-grid>
@@ -121,6 +154,21 @@
       "id": "heading",
       "label": "Heading",
       "default": "You Might Also Like"
+    },
+    {
+      "type": "range",
+      "id": "display_count",
+      "label": "Number of characters to display",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_fill",
+      "label": "Auto-fill from other character metaobjects",
+      "default": true
     },
     {
       "type": "text",
@@ -179,6 +227,50 @@
   "presets": [
     {
       "name": "Related characters"
+    }
+  ],
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "manual_character",
+      "name": "Manual character",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Character name"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Tags (separate by comma, semicolon or 、)"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Opening line"
+        },
+        {
+          "type": "url",
+          "id": "audio",
+          "label": "Voice preview URL"
+        },
+        {
+          "type": "url",
+          "id": "chat_link",
+          "label": "Chat URL"
+        },
+        {
+          "type": "url",
+          "id": "profile_link",
+          "label": "Profile or story URL"
+        }
+      ]
     }
   ]
 }

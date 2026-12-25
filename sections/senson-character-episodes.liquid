@@ -242,6 +242,28 @@
   #shopify-section-{{ section.id }} .scp_episodes [hidden]{display:none!important}
   #shopify-section-{{ section.id }} .scp_episodes a:focus-visible,#shopify-section-{{ section.id }} .scp_episodes button:focus-visible{outline:2px solid #f287ec;outline-offset:3px}
   @media(max-width:749px){#shopify-section-{{ section.id }} .scp_episodes .faq_summary{gap:10px;padding:16px 0}#shopify-section-{{ section.id }} .scp_episodes dialog{padding:20px}#shopify-section-{{ section.id }} .scp_episodes .modal-title{font-size:24px}#shopify-section-{{ section.id }} .scp_episodes .ep-line{font-size:18px}#shopify-section-{{ section.id }} .scp_episodes .sticky-episode a{font-size:12px}}
+
+  /* Layout only when the two independent sections are adjacent in this template. */
+  @media(min-width:1000px) {
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) {
+      display:grid;
+      grid-template-columns:[full-start] minmax(var(--container-gutter,32px),1fr) [episodes-start] minmax(0,740px) [episodes-end] clamp(24px,3vw,48px) [meet-start] minmax(0,420px) [meet-end] minmax(var(--container-gutter,32px),1fr) [full-end];
+      grid-auto-flow:row;
+      align-items:start;
+    }
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > * {grid-column:full-start/full-end;min-width:0}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-episodes {grid-column:episodes-start/episodes-end}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet {grid-column:meet-start/meet-end}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-episodes .inner,
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .inner {width:100%;max-width:none;margin-inline:0;padding-inline:0}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .header {align-items:flex-start;text-align:left;margin:0 0 24px;gap:0}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .header .subtitle,
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .header .title {text-align:left}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .header .subtitle {font-size:24px;font-weight:600;line-height:1.25;margin-bottom:12px}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .header .title {font-size:42px;line-height:1.1;font-weight:500;letter-spacing:-.035em}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .profile {grid-template-columns:72px minmax(0,1fr);gap:16px;padding:24px}
+    #main:has(> .shopify-section--senson-episodes > senson-episode-player):has(> .shopify-section--senson-episodes + .shopify-section--senson-meet > .scp-meet) > .shopify-section--senson-meet .profile .actions {gap:12px}
+  }
 </style>
 
 {% assign episodes = metaobject.episodes.value %}
@@ -387,6 +409,7 @@ if (!customElements.get('senson-episode-player')) {
 {% schema %}
 {
   "name": "Character episodes",
+  "class": "shopify-section--senson-episodes",
   "tag": "section",
   "settings": [
     {
