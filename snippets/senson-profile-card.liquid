@@ -17,6 +17,7 @@
           {%- assign role_tags = normalized_tags | split: ',' -%}
           <article class="acg__card" data-acg-card data-tags="{{ normalized_tags | downcase | escape }}" {{ block.shopify_attributes }}>
             <div class="acg__media">
+              {% if name != blank %}<button type="button" class="acg__favorite" data-senson-character-save="{{ profile.system.handle | default: name | handleize }}" data-name="{{ name | escape }}" data-url="{{ profile_url | escape }}" data-cover="{% if portrait != blank %}{{ portrait | image_url: width:160 }}{% endif %}" aria-label="Save {{ name | escape }}" aria-pressed="false">♡</button>{% endif %}
               {% if portrait != blank %}
                 {% if profile_url != blank %}<a href="{{ profile_url | escape }}" style="display:block;height:100%">{% endif %}{{ portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 20vw', class: 'acg__portrait', loading: 'lazy', alt: name }}{% if profile_url != blank %}</a>{% endif %}
               {% else %}

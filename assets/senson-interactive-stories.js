@@ -8,8 +8,6 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   document.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
    if(b.matches('[data-is-preview]')&&(this.contains(b)||b.closest('[data-is-feature],.is-promo'))){this.openPreview(b.dataset.isPreview);return}
-   if(b.matches('[data-is-save]')&&(this.contains(b)||b.closest('[data-is-feature]'))){this.toggleSaved(b.dataset.isSave);return}
-   if(b.matches('[data-is-list]')&&b.closest('[data-is-feature]')){this.openList();return}
    if(b.matches('[data-is-feature-index]')){const f=b.closest('[data-is-feature]');if(!f)return;f.querySelectorAll('[data-is-feature-slide]').forEach((s,i)=>s.hidden=i!==Number(b.dataset.isFeatureIndex));f.querySelectorAll('[data-is-feature-index]').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));return}
    if(b.matches('[data-is-character]')&&b.closest('.is-characters')){this.openCharacter(b.dataset.isCharacter);return} if(!this.contains(b))return;
    if(b.matches('[data-is-character]'))this.openCharacter(b.dataset.isCharacter);
@@ -26,6 +24,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   this.audio.addEventListener('ended',()=>{this.elapsed=this.duration;this.pause();this.update()},opt);
   this.audio.addEventListener('error',()=>{if(!this.hasAudio)return;this.hasAudio=false;this.pause();this.q('[data-is-status]').textContent=this.lines.length?'Text preview · Audio unavailable':'Audio preview unavailable';this.q('[data-is-controls]').hidden=!this.lines.length},opt);
   this.render();this.syncSaved();
+  const savedKey=new URLSearchParams(location.search).get("saved_story");if(savedKey&&this.byKey.has(savedKey)&&this.q("#explore-stories"))this.openPreview(savedKey);
  }
  disconnectedCallback(){this.stop();this.abort?.abort();this.abort=null}
  syncSaved(){document.querySelectorAll('[data-is-save]').forEach(b=>{if(this.byKey.has(b.dataset.isSave))b.setAttribute('aria-pressed',String(this.saved.has(b.dataset.isSave)))})}

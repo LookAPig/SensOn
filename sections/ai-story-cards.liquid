@@ -162,9 +162,10 @@
       #shopify-section-{{ section.id }} .asc .description {font-size:14px;line-height:1.4;margin-top:14px;}
     }
   {% endif %}
+#shopify-section-{{ section.id }} .asc .story-save{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #fff6;background:#161019a0;color:#fff;cursor:pointer;font-size:20px;line-height:1;padding:0}#shopify-section-{{ section.id }} .asc .story-save[aria-pressed=true]{color:#F287EC}
 </style>
 {% if configured_count > 0 or request.design_mode %}
-<ai-story-cards class="asc">
+<interactive-story-library class="asc">
   <div class="container inner">
     <div class="header">
       {%- if section.settings.subtitle != blank -%}
@@ -191,7 +192,13 @@
     <div class="grid">
       {% for block in section.blocks %}
         {% if request.design_mode or block.settings.name != blank and block.settings.image != blank %}
-          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" {{ block.shopify_attributes }}>
+          {% assign story_key = block.settings.name | handleize %}
+          {% assign story = shop.metaobjects.senson_interactive_story[story_key] %}
+          {% assign preview_excerpt = story.excerpt.value | default: block.settings.excerpt %}
+          {% assign preview_audio = story.audio.value | default: block.settings.audio %}
+          {% assign preview_duration = story.duration.value | default: block.settings.duration | default: 30 %}
+          {% assign preview_continue = story.continue_link.value | default: block.settings.continue_link %}
+          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" data-is-card data-key="{{ story_key }}" data-name="{{ block.settings.name | escape }}" data-genre="{{ block.settings.genre | escape }}" data-cover="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width:1200 }}{% endif %}" data-excerpt="{{ preview_excerpt | escape }}" data-audio="{{ preview_audio | escape }}" data-duration="{{ preview_duration }}" data-continue="{{ preview_continue | escape }}" data-character="{{ block.settings.character | escape }}" data-avatar="{% if block.settings.character_avatar != blank %}{{ block.settings.character_avatar | image_url: width:240 }}{% endif %}" data-profile="{{ block.settings.character_link | escape }}" {{ block.shopify_attributes }}>
             <div class="media">
               <div class="poster">
                 {% if block.settings.image != blank %}
@@ -200,15 +207,10 @@
                   {{ 'image' | placeholder_svg_tag: 'placeholder' }}
                 {% endif %}
               </div>
-              {% if block.settings.audio != blank %}
-                <button class="play" type="button" aria-label="{{ section.settings.play_label | escape }}: {{ block.settings.name | escape }}" aria-pressed="false" data-story-play data-play-label="{{ section.settings.play_label | escape }}: {{ block.settings.name | escape }}" data-pause-label="{{ section.settings.pause_label | escape }}: {{ block.settings.name | escape }}">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-play-icon><path d="M8 5v14l11-7z"/></svg>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                </button>
-                <audio preload="none" src="{{ block.settings.audio | escape }}"></audio>
-              {% elsif request.design_mode %}
-                <span class="play" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-              {% endif %}
+              {% if preview_audio != blank or preview_excerpt != blank %}
+                <button class="play" type="button" data-is-preview="{{ story_key }}" aria-label="{{ section.settings.play_label | escape }}: {{ block.settings.name | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+              {% elsif request.design_mode %}<span class="play" aria-disabled="true">▶</span>{% endif %}
+              <button type="button" class="story-save" data-is-save="{{ story_key }}" aria-pressed="false" aria-label="Save {{ block.settings.name | escape }}">♡</button>
             </div>
             <div class="body">
               {% if block.settings.genre != blank %}<p class="role">{{ block.settings.genre | escape }}</p>{% elsif request.design_mode %}<p class="role">Genre · Episodes</p>{% endif %}
@@ -248,40 +250,11 @@
         </div>
     {% endif %}
   </div>
-</ai-story-cards>
+{% render 'senson-interactive-story-dialog', section: section %}
+</interactive-story-library>
+{% render 'senson-list-assets' %}
+<script src="{{ 'senson-interactive-stories.js' | asset_url }}" defer></script>
 {% endif %}
-<script>
-if (!customElements.get('ai-story-cards')) {
-  customElements.define('ai-story-cards', class extends HTMLElement {
-    connectedCallback() {
-      if (this.controller) return;
-      this.controller = new AbortController();
-      const options = {signal: this.controller.signal};
-      const tracks = [...this.querySelectorAll('audio')];
-      tracks.forEach(audio => {
-        const button = audio.parentElement.querySelector('[data-story-play]');
-        const playIcon = button.querySelector('[data-play-icon]');
-        const pauseIcon = button.querySelector('[data-pause-icon]');
-        const sync = () => {
-          const playing = !audio.paused && !audio.ended;
-          button.setAttribute('aria-pressed', String(playing));
-          button.setAttribute('aria-label', playing ? button.dataset.pauseLabel : button.dataset.playLabel);
-          playIcon.toggleAttribute('hidden', playing);
-          pauseIcon.toggleAttribute('hidden', !playing);
-        };
-        button.addEventListener('click', async () => {
-          if (!audio.paused) { audio.pause(); return; }
-          document.querySelectorAll('ai-story-cards audio, ai-character-grid audio').forEach(other => { if (other !== audio) other.pause(); });
-          try { await audio.play(); } catch (err) { sync(); }
-        }, options);
-        ['play','pause','ended','error'].forEach(event => audio.addEventListener(event, sync, options));
-        sync();
-      });
-    }
-    disconnectedCallback() { this.querySelectorAll('audio').forEach(a => a.pause()); this.controller?.abort(); this.controller = null; }
-  });
-}
-</script>
 {% schema %}
 {
   "name": "AI Story Cards",
@@ -593,6 +566,26 @@ if (!customElements.get('ai-story-cards')) {
           "id": "audio",
           "label": "Audio preview URL",
           "info": "Upload a 30–60 second excerpt to Shopify Files and paste its direct audio URL."
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Text preview (one line per paragraph)"
+        },
+        {
+          "type": "range",
+          "id": "duration",
+          "label": "Text preview duration",
+          "min": 5,
+          "max": 60,
+          "step": 5,
+          "unit": "s",
+          "default": 30
+        },
+        {
+          "type": "url",
+          "id": "continue_link",
+          "label": "Official story continuation URL"
         }
       ]
     }

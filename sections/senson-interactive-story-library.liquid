@@ -165,8 +165,8 @@
 #shopify-section-{{ section.id }} .asc .is-save[aria-pressed=true]{color:#f287ec}#shopify-section-{{ section.id }} .asc .is-save[aria-pressed=true] svg{fill:currentColor}
 #shopify-section-{{ section.id }} .asc .is-placeholder{display:grid;place-items:center;width:100%;height:100%;background:#2c2332;color:#f287ec;font-size:40px}
 #shopify-section-{{ section.id }} .asc .is-filters{display:flex;gap:8px;align-items:center;margin:0 0 24px;overflow-x:auto;scrollbar-width:none}
-#shopify-section-{{ section.id }} .asc .is-filter{white-space:nowrap;flex:0 0 auto;border:1px solid #b9a9b8;background:transparent;color:#222;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;line-height:1;cursor:pointer}
-#shopify-section-{{ section.id }} .asc .is-filter[aria-pressed=true]{border-color:#c74fba;color:#a52c96}
+#shopify-section-{{ section.id }} .asc .is-filter{white-space:nowrap;flex:0 0 auto;border:1px solid #c8c8c8;background:transparent;color:#222;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;line-height:1;cursor:pointer}
+#shopify-section-{{ section.id }} .asc .is-filter[aria-pressed=true]{border-color:#F287EC;color:#F287EC}
 #shopify-section-{{ section.id }} .asc .is-pagination{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:24px}
 #shopify-section-{{ section.id }} .asc .is-pagination button{border:0;background:transparent;color:#111;min-width:30px;height:32px;cursor:pointer}
 #shopify-section-{{ section.id }} .asc .is-pagination button[aria-current=page]{color:#a52c96;text-decoration:underline;text-underline-offset:5px;font-weight:600}
@@ -202,6 +202,7 @@
 </div>
 {% render 'senson-interactive-story-dialog',section:section %}
 </interactive-story-library>
+{% render 'senson-list-assets' %}
 <script src="{{ 'senson-interactive-stories.js' | asset_url }}" defer></script>
 {% schema %}
 {

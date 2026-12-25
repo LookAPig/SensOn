@@ -544,22 +544,9 @@
     <nav class="senson-character-crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url | append: '/pages/senson-app' | replace: '//', '/' }}">SensOn App</a>{% if section.settings.directory_link != blank %}<span aria-hidden="true">›</span><a href="{{ section.settings.directory_link | escape }}">AI Characters</a>{% endif %}<span aria-hidden="true">›</span><span aria-current="page">{{ metaobject.name.value | escape }}</span></nav>
     
     <div class="character-list-tools">
-      <button type="button" data-remember aria-pressed="false" aria-label="Save character">♡</button>
-      <button type="button" data-my-list>My list</button>
-    </div>
-    <dialog class="character-list-dialog" aria-label="My list">
-      <button type="button" data-close-list aria-label="Close">×</button><h2>My list</h2>
-      <p>Saved on this browser.</p><ul data-saved-characters></ul>
-    </dialog>
-    <script>
-      (()=>{const root=document.currentScript.parentElement,save=root.querySelector('[data-remember]'),list=root.querySelector('[data-my-list]'),dialog=root.querySelector('dialog'),ul=root.querySelector('[data-saved-characters]');if(!save||!list||!dialog)return;
-      const key='senson-character-list-v1',item={handle:{{ metaobject.system.handle | json }},name:{{ metaobject.name.value | json }},url:{{ metaobject.system.url | json }}};
-      if(!item.handle||!item.url){save.hidden=true;list.hidden=true;return}
-      function read(){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(e){return[]}}
-      function write(data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){return false}}
-      function draw(){const data=read(),saved=data.some(x=>x.handle===item.handle);save.textContent=saved?'♥':'♡';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?'Remove saved character':'Save character');ul.replaceChildren();data.forEach(x=>{if(!x||typeof x.url!=='string'||!x.url.startsWith('/'))return;const li=document.createElement('li'),a=document.createElement('a'),remove=document.createElement('button');a.href=x.url;a.textContent=x.name||x.handle;remove.textContent='Remove';remove.type='button';remove.addEventListener('click',()=>{write(read().filter(i=>i.handle!==x.handle));draw()});li.append(a,remove);ul.append(li)});if(!ul.children.length){const li=document.createElement('li');li.textContent='No characters saved yet.';ul.append(li)}}
-      save.addEventListener('click',()=>{const old=read(),exists=old.some(x=>x.handle===item.handle);write(exists?old.filter(x=>x.handle!==item.handle):[...old,item]);draw()}); list.addEventListener('click',()=>{draw();dialog.showModal()});root.querySelector('[data-close-list]').addEventListener('click',()=>dialog.close());draw();})();
-    </script>
+      <button type="button" data-senson-character-save="{{ metaobject.system.handle | escape }}" data-name="{{ metaobject.name.value | escape }}" data-url="{{ metaobject.system.url | escape }}" data-cover="{% if metaobject.avatar.value != blank %}{{ metaobject.avatar.value | image_url: width:160 }}{% endif %}" aria-pressed="false" aria-label="Save character">♡</button>
+      <button type="button" data-senson-list="characters">My list</button></div>
+    {% render 'senson-list-assets' %}
     <div class="text_block">
       {%- if character_tag != blank -%}
         <{{ tag_html }} class="tag">{{ character_tag | escape }}</{{ tag_html }}>

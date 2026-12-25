@@ -229,7 +229,10 @@
             "character_avatar": "shopify://shop_images/01-Cal-avatar.webp",
             "character_link": "/pages/character/cal",
             "description": "A photo under your plate proves you met three years before Cal was built.",
-            "audio": ""
+            "audio": "",
+            "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
+            "duration": 20,
+            "continue_link": ""
           }
         },
         "story_DmWwan": {
@@ -242,7 +245,10 @@
             "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
             "character_link": "",
             "description": "Your ex takes the seat beside you on the midnight train.",
-            "audio": ""
+            "audio": "",
+            "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
+            "duration": 30,
+            "continue_link": ""
           }
         },
         "story_jK9Vi6": {
@@ -255,7 +261,10 @@
             "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
             "character_link": "",
             "description": "One sunset left before Kai goes home. You still have his spare key.",
-            "audio": ""
+            "audio": "",
+            "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
+            "duration": 30,
+            "continue_link": ""
           }
         }
       },
@@ -419,14 +428,6 @@
         "faq_8KreNB",
         "faq_we4KGp"
       ],
-      "custom_css": [
-        ".eyebrow {font-size: clamp(14px, 1.5vw, 18px) !important;}",
-        ".section_title {font-size: clamp(24px, 3vw, 36px) !important;}",
-        ".faq_question {font-size: clamp(16px, 2vw, 20px) !important; font-weight: 500 !important; line-height: 1.4 !important;}",
-        ".faq_num {font-size: 14px !important;}",
-        ".faq_answer,.section_description {font-size: clamp(14px, 1.6vw, 16px) !important; line-height: 1.5 !important;}",
-        ".faq_answer p,.section_description p {font-size: inherit !important; line-height: inherit !important;}"
-      ],
       "name": "Web introduction FAQ",
       "settings": {
         "eyebrow": "Question,Answered",
@@ -435,9 +436,9 @@
         "background_color": "#000000",
         "accent_color": "#f287ec",
         "title_color": "#ffffff",
-        "description_color": "#cacaca",
+        "description_color": "#ffffff",
         "question_color": "#ffffff",
-        "answer_color": "#cacaca",
+        "answer_color": "#999999",
         "divider_color": "#333333",
         "padding_desktop": 80,
         "padding_mobile": 40

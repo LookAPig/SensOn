@@ -1,0 +1,20 @@
+.senson-my-list{position:fixed;inset:0;margin:auto;max-width:min(92vw,480px);width:100%;max-height:85dvh;overflow:auto;border:1px solid #3a2c42;border-radius:16px;padding:28px 24px;background:#161019;color:#fff;box-shadow:0 20px 70px #0008;z-index:9999}
+.senson-my-list::backdrop{background:#000b}
+.senson-my-list h2{text-align:center;color:#fff;font-size:26px;margin:0 0 18px;font-weight:500}
+.senson-my-list .senson-list-close{position:absolute;top:12px;right:12px;border:1px solid #67546e;background:#241d2e;color:#fff;border-radius:50%;width:32px;height:32px;line-height:1;cursor:pointer;font-size:22px;padding:0}
+.senson-list-tabs{display:flex;align-items:center;justify-content:center;gap:8px}
+.senson-list-tabs button{border:1px solid #777;background:transparent;color:#fff;border-radius:999px;font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
+.senson-list-tabs button[aria-pressed=true]{color:#F287EC;border-color:#F287EC}
+.senson-list-note,.senson-list-empty{font-size:13px;color:#ccc;text-align:center;margin:16px 0}
+.senson-list-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #49384f;padding:12px 0}
+.senson-list-row img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}
+.senson-list-name{flex:1;color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.senson-list-row button{border:0;background:transparent;color:#F287EC;font:inherit;font-size:13px;cursor:pointer}
+.senson-my-list :focus-visible{outline:2px solid #F287EC;outline-offset:3px}
+.acg__favorite{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#15101cb0;border:1px solid #ffffff66;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;z-index:3;cursor:pointer}
+.acg__favorite[aria-pressed=true]{color:#F287EC}
+.acg__list-tools{display:flex;justify-content:flex-end;margin:0 0 12px}
+.acg__list-tools button{border:1px solid #F287EC;background:transparent;color:#F287EC;padding:5px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.acg__heading-row{position:relative;display:flex;align-items:center;justify-content:center;gap:12px}
+.acg__heading-row .acg__list-tools{position:absolute;right:0;margin:0}
+@media(max-width:749px){.acg__heading-row{justify-content:space-between}.acg__heading-row .acg__list-tools{position:static;flex:none}}
