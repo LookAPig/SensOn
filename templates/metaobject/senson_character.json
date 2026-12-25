@@ -1,0 +1,124 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "senson-character-banner",
+      "settings": {
+        "allow_transparent_header": false,
+        "tag": "AI Character",
+        "tag_html_tag": "div",
+        "title": "",
+        "description": "",
+        "mobile_description": "",
+        "title_html_tag": "h1",
+        "desktop_height": "600px",
+        "mobile_height": "640px",
+        "desktop_text_offset_top": 30,
+        "mobile_text_offset_top": 22,
+        "desktop_buttons_offset_bottom": 20,
+        "mobile_buttons_offset_bottom": 8,
+        "overlay_opacity": 55,
+        "primary_button_text": "Play episode 1",
+        "primary_button_action": "link",
+        "secondary_button_text": "Chat free",
+        "secondary_button_action": "link",
+        "secondary_button_link": "https://app.senson.ai/"
+      }
+    },
+    "episodes": {
+      "type": "senson-character-episodes",
+      "settings": {
+        "title": "Episodes",
+        "eyebrow": "Interactive Stories",
+        "description": "<p>Explore the story through free text previews. Continue in the SensOn app when available.</p>"
+      }
+    },
+    "meet": {
+      "type": "senson-character-meet",
+      "settings": {
+        "subtitle": "AI Characters",
+        "heading_prefix": "Meet",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60
+      }
+    },
+    "more": {
+      "type": "senson-character-more",
+      "settings": {
+        "subtitle": "Interactive Stories",
+        "heading_prefix": "More with",
+        "opening_title": "Opening line",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60
+      }
+    },
+    "related": {
+      "type": "senson-character-related",
+      "settings": {
+        "heading": "You Might Also Like",
+        "subtitle": "AI Characters"
+      }
+    },
+    "faq": {
+      "type": "web-introduction-faq",
+      "settings": {
+        "eyebrow": "Good to know",
+        "title": "Frequently Asked Questions",
+        "description": "",
+        "background_color": "#FFFFFF",
+        "title_color": "#000000",
+        "description_color": "#000000",
+        "question_color": "#000000",
+        "answer_color": "#000000",
+        "divider_color": "#E6D9E7",
+        "accent_color": "#F287EC",
+        "padding_desktop": 60,
+        "padding_mobile": 44
+      },
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I preview a scene before I sign up?",
+            "answer": "<p>Yes. Available text previews on this page can be read without signing up. Audio previews appear when audio is available.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I continue a story?",
+            "answer": "<p>Open the SensOn app to continue. Available episodes and access options depend on the story and your account.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I start a conversation?",
+            "answer": "<p>Open SensOn in your browser or app, sign in, and choose a character to start chatting.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "episodes",
+    "meet",
+    "more",
+    "related",
+    "faq"
+  ]
+}

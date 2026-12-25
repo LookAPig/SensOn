@@ -1,0 +1,324 @@
+<style>
+  #shopify-section-{{ section.id }} .scp-meet {
+    --subtitle-color: {{ section.settings.subtitle_color }};
+    --heading-color: {{ section.settings.heading_color }};
+    --description-color: {{ section.settings.description_color }};
+    --subtitle-size: {{ section.settings.subtitle_font_size | default: 24 }}px;
+    --heading-size: {{ section.settings.heading_font_size | default: 42 }}px;
+    --description-size: {{ section.settings.description_font_size | default: 16 }}px;
+    --subtitle-size-m: {{ section.settings.subtitle_font_size_mobile | default: 16 }}px;
+    --heading-size-m: {{ section.settings.heading_font_size_mobile | default: 28 }}px;
+    --description-size-m: {{ section.settings.description_font_size_mobile | default: 14 }}px;
+    --card-bg: {{ section.settings.card_bg }};
+    --role-color: {{ section.settings.role_color }};
+    --name-color: {{ section.settings.name_color }};
+    --quote-color: {{ section.settings.quote_color }};
+    --followers-color: {{ section.settings.followers_color }};
+    background: {{ section.settings.color_background }};
+    overflow: hidden;
+    padding-block: {{ section.settings.mobile_padding_top | default: 45 }}px {{ section.settings.mobile_padding_bottom | default: 45 }}px;
+  }
+  #shopify-section-{{ section.id }} .scp-meet {display:block;}
+  #shopify-section-{{ section.id }} .scp-meet * { box-sizing: border-box; }
+  #shopify-section-{{ section.id }} .scp-meet [hidden] {display:none !important;}
+  #shopify-section-{{ section.id }} .scp-meet .inner { min-width: 0; }
+  #shopify-section-{{ section.id }} .scp-meet .header {
+    align-items: flex-start; display: flex; flex-direction: column; gap: 16px; margin: 0 0 24px; text-align: left;padding: 0;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .subtitle {
+    color: var(--subtitle-color); font-size: var(--subtitle-size-m); font-weight: 500; line-height: 1.3; margin: 0; text-align: left; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .title {
+    color: var(--heading-color); font-size: var(--heading-size-m); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 0; text-align: left; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .title--desktop { display: none; }
+  #shopify-section-{{ section.id }} .scp-meet .description {
+    color: var(--description-color); font-size: var(--description-size-m); line-height: 1.4; margin: 0; text-align: left; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .description p { margin: 0; text-align: left; }
+  #shopify-section-{{ section.id }} .scp-meet .description p + p { margin-top: 0.75em; }
+  #shopify-section-{{ section.id }} .scp-meet .grid {
+    display: flex; gap: 12px; margin-right: calc(-1 * var(--container-gutter, 20px)); overflow-x: auto; overscroll-behavior-x: contain;
+    padding-right: var(--container-gutter, 20px); scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .grid::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} .scp-meet .card {
+    background: transparent; display: flex; flex: 0 0 calc(100vw - 64px);
+    flex-direction: column; max-width: 320px; min-width: 0; scroll-snap-align: start;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .media {
+    aspect-ratio: 3 / 2; background: #111; border-radius: 16px; overflow: hidden; position: relative; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .poster,
+  #shopify-section-{{ section.id }} .scp-meet .player,
+  #shopify-section-{{ section.id }} .scp-meet .media img,
+  #shopify-section-{{ section.id }} .scp-meet .media video,
+  #shopify-section-{{ section.id }} .scp-meet .media iframe {
+    display: block; height: 100%; object-fit: cover; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .poster,
+  #shopify-section-{{ section.id }} .scp-meet .player { inset: 0; position: absolute; }
+  #shopify-section-{{ section.id }} .scp-meet .play {
+    align-items: center; background: #fff; border: 0; border-radius: 100px; color: #241623; cursor: pointer;
+    display: flex; height: 36px; justify-content: center; left: 12px; bottom: 12px; padding: 0; position: absolute;
+    width: 36px; z-index: 3;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .play svg { display: block; margin-left: 2px; }
+  #shopify-section-{{ section.id }} .scp-meet .body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 16px 0 0; min-width: 0; }
+  #shopify-section-{{ section.id }} .scp-meet .card--filled { background: var(--card-bg); border-radius: 16px; overflow: hidden; }
+  #shopify-section-{{ section.id }} .scp-meet .card--filled .body { padding: 16px; }
+  #shopify-section-{{ section.id }} .scp-meet .role {
+    color: var(--role-color); font-size: 14px; font-weight: 500; line-height: 1.2; margin: 0;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .character-row {
+    align-items: center; display: flex; margin-top: auto; padding-top: 16px; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .name {
+    color: var(--name-color); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 8px 0 0; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .followers {
+    align-items: center; color: var(--followers-color); display: inline-flex; font-size: 14px; font-weight: 500; gap: 8px; line-height: 1.2; max-width: 100%; min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .followers svg { display: block; flex: 0 0 auto; height: 17px; width: 17px; }
+  #shopify-section-{{ section.id }} .scp-meet .followers .character-avatar {
+    display: block; flex: 0 0 24px; width: 24px; height: 24px; aspect-ratio: 1;
+    object-fit: cover; border-radius: 50%;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .followers .character-name {
+    min-width: 0; overflow-wrap: anywhere;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .quote {
+    color: var(--quote-color); font-size: 14px; font-weight: 400; line-height: 1.4; margin: 12px 0 0; overflow-wrap: anywhere;
+  }
+  #shopify-section-{{ section.id }} .scp-meet .placeholder {width:100%; height:100%; fill:rgba(255,255,255,.16); background:#302735;}
+  #shopify-section-{{ section.id }} .scp-meet .play[aria-pressed="true"] {background:#241623;color:#fff;}
+  #shopify-section-{{ section.id }} .scp-meet .play[aria-disabled="true"] {opacity:.55;cursor:default;}
+  #shopify-section-{{ section.id }} .scp-meet .play:focus-visible,
+  #shopify-section-{{ section.id }} .scp-meet a:focus-visible {outline:2px solid #F287EC;outline-offset:3px;}
+  #shopify-section-{{ section.id }} .scp-meet .story-cta {display:flex;justify-content:center;margin-top:32px;}
+  #shopify-section-{{ section.id }} .scp-meet .story-cta .button {min-width:min(100%,180px);}
+  #shopify-section-{{ section.id }} .scp-meet .story-cta .button[disabled] {opacity:1;cursor:default;}
+  #shopify-section-{{ section.id }} .scp-meet .followers {overflow-wrap:anywhere;}
+  #shopify-section-{{ section.id }} .scp-meet .name {overflow-wrap:anywhere;}
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .scp-meet {
+      padding-block: {{ section.settings.desktop_padding_top | default: 60 }}px {{ section.settings.desktop_padding_bottom | default: 60 }}px;
+    }
+    #shopify-section-{{ section.id }} .scp-meet .header {
+      align-items: center; margin: 0 auto 48px; max-width: 820px; text-align: center;
+    }
+    #shopify-section-{{ section.id }} .scp-meet .subtitle,
+    #shopify-section-{{ section.id }} .scp-meet .title,
+    #shopify-section-{{ section.id }} .scp-meet .description,
+    #shopify-section-{{ section.id }} .scp-meet .description p {
+      text-align: center;
+    }
+    #shopify-section-{{ section.id }} .scp-meet .subtitle { font-size: var(--subtitle-size); }
+    #shopify-section-{{ section.id }} .scp-meet .title { font-size: var(--heading-size); }
+    #shopify-section-{{ section.id }} .scp-meet .title--mobile { display: none; }
+    #shopify-section-{{ section.id }} .scp-meet .title--desktop { display: block; }
+    #shopify-section-{{ section.id }} .scp-meet .description { font-size: var(--description-size); }
+    #shopify-section-{{ section.id }} .scp-meet .grid {
+      display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-right: 0; overflow: visible; padding-right: 0;
+    }
+    #shopify-section-{{ section.id }} .scp-meet .card {
+      flex: none; max-width: none; width: auto;
+    }
+    #shopify-section-{{ section.id }} .scp-meet .body { padding: 16px 0 0; }
+    #shopify-section-{{ section.id }} .scp-meet .card--filled .body { padding: 24px; }
+    #shopify-section-{{ section.id }} .scp-meet .role { font-size: 14px; }
+    #shopify-section-{{ section.id }} .scp-meet .name { font-size: 20px; }
+    #shopify-section-{{ section.id }} .scp-meet .play {width:40px;height:40px;left:12px;bottom:12px;}
+    #shopify-section-{{ section.id }} .scp-meet .story-cta {margin-top:45px;}
+    #shopify-section-{{ section.id }} .scp-meet .followers { font-size: 14px; }
+    #shopify-section-{{ section.id }} .scp-meet .quote { font-size: 14px; }
+  }
+  {% if template.suffix == 'ai-characters' %}
+    #shopify-section-{{ section.id }} .scp-meet .header {gap:0;}
+    #shopify-section-{{ section.id }} .scp-meet .subtitle {font-size:24px;font-weight:600;line-height:1.25;}
+    #shopify-section-{{ section.id }} .scp-meet .title {font-size:42px;font-weight:500;letter-spacing:-.035em;line-height:1.1;}
+    #shopify-section-{{ section.id }} .scp-meet .subtitle ~ .title {margin-top:12px;}
+    #shopify-section-{{ section.id }} .scp-meet .description {font-size:16px;line-height:1.4;margin-top:16px;}
+    @media(max-width:749px) {
+      #shopify-section-{{ section.id }} .scp-meet .subtitle {font-size:16px;}
+      #shopify-section-{{ section.id }} .scp-meet .title {font-size:24px;line-height:1.15;}
+      #shopify-section-{{ section.id }} .scp-meet .subtitle ~ .title {margin-top:10px;}
+      #shopify-section-{{ section.id }} .scp-meet .description {font-size:14px;line-height:1.4;margin-top:14px;}
+    }
+  {% endif %}
+
+  #shopify-section-{{ section.id }} .scp-meet .profile {display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:20px;max-width:860px;margin-inline:auto;background:var(--card-bg);border-radius:16px;padding:24px}
+  #shopify-section-{{ section.id }} .scp-meet .profile img {width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+  #shopify-section-{{ section.id }} .scp-meet .profile .title {margin-bottom:8px}
+  #shopify-section-{{ section.id }} .scp-meet .profile .name {margin:0 0 8px}
+  #shopify-section-{{ section.id }} .scp-meet .quote {font-size:16px}
+  #shopify-section-{{ section.id }} .scp-meet .profile .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+  #shopify-section-{{ section.id }} .scp-meet .profile audio{margin-top:16px;width:100%}
+  @media(max-width:749px){#shopify-section-{{ section.id }} .scp-meet .profile{grid-template-columns:65px minmax(0,1fr);gap:12px;padding:16px}#shopify-section-{{ section.id }} .scp-meet .profile .quote{font-size:14px}#shopify-section-{{ section.id }} .scp-meet .profile .actions{grid-column:1/-1} }
+</style>
+{% assign c = metaobject %}
+{% assign avatar = c.avatar.value | default: c.portrait.value %}
+{% assign chat = c.chat_link.value %}
+{% assign label = section.settings.open_label %}
+{% if chat != blank %}{% assign label = section.settings.chat_label | append:' ' | append:c.name.value %}{% endif %}
+{% assign destination = chat | default: section.settings.app_link | default: 'https://app.senson.ai/' %}
+{% if c.name.value != blank or request.design_mode %}
+<section class="scp-meet">
+  <div class="container inner">
+    <div class="header">
+      <p class="subtitle">{{ section.settings.subtitle | escape }}</p>
+      <h2 class="title">{{ section.settings.heading_prefix | escape }} {{ c.name.value | escape }}</h2>
+    </div>
+    <div class="profile">
+      {% if avatar != blank %}{{ avatar | image_url: width: 320 | image_tag: widths:'96,160,240,320',sizes:'(max-width:749px) 65px,112px',loading:'lazy',alt:c.name.value }}{% endif %}
+      <div class="profile-copy">
+        <h3 class="name">{{ c.name.value | escape }}</h3>
+        <p class="role">{{ c.tags.value | join: ' · ' | escape }}</p>
+        {% if c.bio.value != blank %}<p class="quote">{{ c.bio.value | escape | newline_to_br }}</p>{% endif %}
+        {% if c.quote.value != blank %}<p class="quote">{{ c.quote.value | escape }}</p>{% endif %}
+        {% if c.audio.value != blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview"></audio>{% endif %}
+        <div class="actions">
+          {% render 'button', content:label,href:destination,style:'solid' %}
+          {% if c.opening_prompt.value != blank %}
+            {% if chat != blank %}{% render 'button', content:c.opening_prompt.value,href:chat,style:'outline' %}
+            {% else %}<span class="quote">“{{ c.opening_prompt.value | escape }}”</span>{% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Meet the character",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#F7E9F8"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Eyebrow color",
+      "default": "#F287EC"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "role_color",
+      "label": "Tag color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "followers_color",
+      "label": "Link color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "desktop padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "desktop padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "mobile padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "mobile padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Eyebrow",
+      "default": "AI Characters"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Meet"
+    },
+    {
+      "type": "text",
+      "id": "chat_label",
+      "label": "Chat label",
+      "default": "Chat with"
+    },
+    {
+      "type": "text",
+      "id": "open_label",
+      "label": "App label",
+      "default": "Open SensOn"
+    },
+    {
+      "type": "url",
+      "id": "app_link",
+      "label": "App fallback URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Meet the character"
+    }
+  ]
+}
+{% endschema %}

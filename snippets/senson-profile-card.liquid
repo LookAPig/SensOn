@@ -1,0 +1,57 @@
+{% liquid
+  assign name = profile.name.value | default: block.settings.name
+  assign portrait = profile.portrait.value | default: block.settings.portrait
+  assign tags = block.settings.tags
+  assign quote = block.settings.quote
+  assign audio = block.settings.audio
+  assign chat_link = block.settings.chat_link
+  assign profile_url = profile.system.url
+  if profile != blank
+    assign tags = profile.tags.value | join: ', '
+    assign quote = profile.quote.value
+    assign audio = profile.audio.value
+    assign chat_link = profile.chat_link.value
+  endif
+%}
+          {%- assign normalized_tags = tags | replace: '，', ',' | replace: '、', ',' | replace: '；', ',' | replace: ';', ',' -%}
+          {%- assign role_tags = normalized_tags | split: ',' -%}
+          <article class="acg__card" data-acg-card data-tags="{{ normalized_tags | downcase | escape }}" {{ block.shopify_attributes }}>
+            <div class="acg__media">
+              {% if portrait != blank %}
+                {% if profile_url != blank %}<a href="{{ profile_url | escape }}" style="display:block;height:100%">{% endif %}{{ portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 20vw', class: 'acg__portrait', loading: 'lazy', alt: name }}{% if profile_url != blank %}</a>{% endif %}
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'acg__placeholder' }}
+              {% endif %}
+              {% if normalized_tags != blank or request.design_mode %}
+                <div class="acg__tag-stack">
+                  {%- for role_tag in role_tags -%}
+                    {%- assign tag_label = role_tag | strip -%}
+                    {%- if tag_label != blank -%}<span class="acg__tag" title="{{ tag_label | escape }}">{{ tag_label | escape }}</span>{%- endif -%}
+                  {%- endfor -%}
+                  {%- if normalized_tags == blank and request.design_mode -%}<span class="acg__tag">Character tags</span>{%- endif -%}
+                </div>
+              {% endif %}
+              {% if audio != blank %}
+                <button type="button" class="acg__preview" data-acg-preview aria-pressed="false" data-play-label="{{ section.settings.preview_label | escape }}" data-pause-label="{{ section.settings.pause_label | escape }}">
+                  <span aria-hidden="true" data-acg-icon>▶</span><span data-acg-label>{{ section.settings.preview_label | escape }}</span>
+                </button>
+                <audio preload="none" src="{{ audio | escape }}" data-acg-audio></audio>
+              {% elsif request.design_mode %}
+                <span class="acg__preview acg__preview--disabled" aria-disabled="true"><span aria-hidden="true">▶</span>{{ section.settings.preview_label | escape }}</span>
+              {% endif %}
+            </div>
+            <div class="acg__content">
+              <h3 class="acg__name">{% if profile_url != blank %}<a href="{{ profile_url | escape }}">{% endif %}{{ name | default: 'Character name' | escape }}{% if profile_url != blank %}</a>{% endif %}</h3>
+              {% if quote != blank %}
+                <p class="acg__quote">{{ quote | escape | newline_to_br }}</p>
+              {% elsif request.design_mode %}
+                <p class="acg__quote">Character opening line</p>
+              {% endif %}
+              {% if chat_link != blank %}
+                <a class="acg__chat" href="{{ chat_link | escape }}">{{ section.settings.chat_label | escape }}</a>
+              {% elsif profile_url != blank %}<a class="acg__chat" href="{{ profile_url | escape }}">View profile</a>
+              {% elsif request.design_mode %}
+                <span class="acg__chat acg__chat--disabled" aria-disabled="true">{{ section.settings.chat_label | escape }}</span>
+              {% endif %}
+            </div>
+          </article>

@@ -1,0 +1,68 @@
+{% assign c = metaobject %}
+{% assign hero = c.portrait.value %}
+{% assign backdrop = c.background.value %}
+{% assign story = c.story_image.value %}
+{% assign avatar = c.avatar.value %}
+{% assign app = c.chat_link.value | default: section.settings.app %}
+<div class="scp">
+  {% if backdrop %}{{ backdrop | image_url: width: 1440 | image_tag: class: 'scp-bg', alt: '' }}{% endif %}
+  <div class="container">
+    <div class="scp-row">
+      <div class="scp-photo">
+        {% if hero %}{{ hero | image_url: width: 1200 | image_tag: widths: '390,600,800,1000,1200', sizes: '(max-width:749px) 100vw, 42vw', loading:'eager', alt: c.name.value }}{% endif %}
+      </div>
+      <div class="scp-info">
+        {% if section.settings.directory != blank %}<a class="scp-label" href="{{ section.settings.directory }}">← AI Characters</a>{% else %}<p class="scp-label">AI Character</p>{% endif %}
+        <h1>{{ c.name.value | escape }}</h1>
+        <div class="scp-tags">{% for tag in c.tags.value %}<span>{{ tag | escape }}</span>{% endfor %}</div>
+        {% if c.quote.value != blank %}<p class="scp-line">{{ c.quote.value | escape }}</p>{% endif %}
+        {% if c.audio.value != blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview"></audio>{% endif %}
+        <p class="scp-copy">{{ c.bio.value | escape | newline_to_br }}</p>
+        <div class="scp-actions">
+          {% if app != blank %}<a class="scp-btn" href="{{ app | escape }}">{% if c.chat_link.value != blank %}Chat with {{ c.name.value | escape }}{% else %}Open SensOn{% endif %}</a>{% endif %}
+          {% if c.story_title.value != blank %}<a href="#featured-story">Explore the story ↓</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% if c.story_title.value != blank %}
+      <div id="featured-story" class="scp-story">
+        {% if story %}{{ story | image_url: width: 960 | image_tag: loading:'lazy', class:'scp-cover', alt: c.story_title.value }}{% endif %}
+        <div>
+          <p class="scp-label">{% if avatar %}{{ avatar | image_url: width: 100 | image_tag: loading:'lazy', alt:'' }}{% endif %}{{ c.story_genre.value | escape }}</p>
+          <h2>{{ c.story_title.value | escape }}</h2>
+          <p class="scp-copy">{{ c.story_description.value | escape | newline_to_br }}</p>
+          {% if c.story_link.value != blank %}<a class="scp-btn" href="{{ c.story_link.value | escape }}">Start story</a>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+<style>
+.scp{position:relative;isolation:isolate;background:#0d0913;color:white;overflow:hidden;padding:60px 0}
+.scp-bg{position:absolute;inset:0;width:100%;height:800px;object-fit:cover;filter:blur(54px);opacity:.26;z-index:-1;mask-image:linear-gradient(black 40%,transparent)}
+.scp-row,.scp-story{max-width:1140px;margin:auto;display:flex;gap:clamp(32px,6vw,92px);align-items:center}
+.scp-photo{width:44%;flex:none;border-radius:24px;overflow:hidden}
+.scp-photo img,.scp-cover{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 24%}
+.scp h1,.scp h2,.scp p{margin:0;font-family:inherit;color:inherit}
+.scp h1,.scp h2{font-weight:500;letter-spacing:-.035em;line-height:1.07;margin-top:12px}
+.scp h1{font-size:clamp(60px,7vw,100px)}
+.scp h2{font-size:42px}
+.scp .scp-label{font-size:16px;color:#f287ec;display:flex;gap:12px;align-items:center}
+.scp-label img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.scp-tags,.scp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.scp-tags span{padding:4px 14px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff26;font-size:14px}
+.scp .scp-line{margin-top:32px;font-size:clamp(24px,2.2vw,36px);line-height:1.2;letter-spacing:-.02em}
+.scp .scp-copy{color:#ded9e5;line-height:1.55;font-size:18px;margin-top:16px;max-width:50ch}
+.scp-actions{gap:24px;margin-top:32px}
+.scp audio{max-width:100%;margin-top:16px}
+.scp .scp-btn{display:inline-flex;justify-content:center;border-radius:40px;background:#f287ec;color:#140c19;padding:14px 32px;font-size:18px;font-weight:600}
+.scp .scp-btn:hover{background:#ffb8fb}
+.scp-story{margin-top:60px;background:#1e1826;border-radius:24px;overflow:hidden;scroll-margin-top:100px;gap:0}
+.scp-story>div{padding:clamp(24px,4vw,60px)}
+.scp-story .scp-btn{margin-top:24px}
+.scp .scp-cover{width:44%;aspect-ratio:1.4;align-self:stretch}
+@media(max-width:749px){.scp{padding:24px 0 45px}.scp-row,.scp-story{display:block}.scp-photo,.scp .scp-cover{width:100%}.scp-photo img{aspect-ratio:1/1}.scp-info{margin-top:24px}.scp h2{font-size:30px}.scp .scp-copy{font-size:16px}.scp .scp-line,.scp-actions{margin-top:24px}.scp-actions{justify-content:center;gap:16px}.scp .scp-btn{width:100%}.scp-story{margin-top:45px}}
+</style>
+{% schema %}
+{"name":"Character profile","settings":[{"type":"url","id":"directory","label":"Character directory"},{"type":"url","id":"app","label":"Fallback app link"}]}
+{% endschema %}

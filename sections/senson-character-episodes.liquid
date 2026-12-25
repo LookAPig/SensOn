@@ -1,0 +1,547 @@
+<style>
+  #shopify-section-{{ section.id }} .scp_episodes {
+    --accent: {{ section.settings.accent_color }};
+    --title: {{ section.settings.title_color }};
+    --muted: {{ section.settings.description_color }};
+    --question: {{ section.settings.question_color }};
+    --answer: {{ section.settings.answer_color }};
+    --line: {{ section.settings.divider_color }};
+    background: {{ section.settings.background_color }};
+    color: var(--title);
+    overflow: hidden;
+    padding: {{ section.settings.padding_mobile }}px 0;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes * {
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .inner {
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .eyebrow {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 10px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .section_title {
+    color: var(--title);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .section_description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 14px 0 0;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .section_description p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_list {
+    margin-top: 32px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_item:last-child {
+    border-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_summary {
+    align-items: flex-start;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    padding: 22px 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_num {
+    color: var(--accent);
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_question {
+    color: var(--question);
+    flex: 1 1 auto;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    min-width: 0;
+    padding-right: 8px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_icon {
+    color: var(--accent);
+    flex: 0 0 auto;
+    height: 16px;
+    margin-top: 4px;
+    width: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_icon svg {
+    display: block;
+    height: 16px;
+    transform: rotate(0deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_item.is_active .faq_icon svg {
+    transform: rotate(90deg);
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_panel_inner {
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_item.is_active .faq_panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_answer {
+    color: var(--answer);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 0 22px 30px;
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .faq_answer p {
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .scp_episodes {
+      padding: {{ section.settings.padding_desktop }}px 0;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .inner {
+      padding: 0 100px;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .layout {
+      align-items: start;
+      display: grid;
+      gap: 64px;
+      grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.22fr);
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .eyebrow {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .section_title {
+      font-size: 42px;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .section_description {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .faq_list {
+      margin-top: 0;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .faq_summary {
+      gap: 16px;
+      padding: 28px 0;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .faq_num,
+    #shopify-section-{{ section.id }} .scp_episodes .faq_question {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .faq_icon {
+      height: 18px;
+      width: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .faq_icon svg {
+      height: 18px;
+      width: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .scp_episodes .faq_answer {
+      font-size: 16px;
+      line-height: 1.55;
+      padding: 0 36px 28px 48px;
+    }
+  }
+    #shopify-section-{{ section.id }} .scp_episodes .eyebrow {font-size:24px!important;font-weight:600;line-height:1.25;margin:0 0 12px;}
+    #shopify-section-{{ section.id }} .scp_episodes .section_title {font-size:42px!important;font-weight:500;letter-spacing:-.035em;line-height:1.1;margin:0;}
+    #shopify-section-{{ section.id }} .scp_episodes .section_description {font-size:16px!important;line-height:1.4!important;margin:16px 0 0;}
+    @media(max-width:749px) {
+      #shopify-section-{{ section.id }} .scp_episodes .eyebrow {font-size:16px!important;margin-bottom:10px;}
+      #shopify-section-{{ section.id }} .scp_episodes .section_title {font-size:24px!important;line-height:1.15;}
+      #shopify-section-{{ section.id }} .scp_episodes .section_description {font-size:14px!important;line-height:1.4!important;margin-top:14px;}
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes{display:block}
+  #shopify-section-{{ section.id }} .scp_episodes .inner{padding-inline:var(--container-gutter,20px)}
+  #shopify-section-{{ section.id }} .scp_episodes .layout{display:block}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_list{margin:24px 0 0}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_summary{align-items:center;gap:16px}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_question{display:block}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-summary{display:block;color:var(--muted);font-size:14px;font-weight:400;line-height:1.4;margin-top:6px}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-badge{font-size:12px;white-space:nowrap;border:1px solid var(--accent);border-radius:999px;padding:4px 10px;color:var(--accent)}
+  #shopify-section-{{ section.id }} .scp_episodes dialog{border:0;padding:24px;background:#fff;color:#18131d;border-radius:16px;max-width:min(600px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 12px 60px #0005}
+  #shopify-section-{{ section.id }} .scp_episodes dialog::backdrop{background:#0009}
+  #shopify-section-{{ section.id }} .scp_episodes dialog .close{position:absolute;right:12px;top:12px;font-size:24px;width:36px;height:36px;line-height:1;border:0;border-radius:50%;background:#f7e9f8;color:#18131d;cursor:pointer}
+  #shopify-section-{{ section.id }} .scp_episodes .modal-title{font-size:28px;line-height:1.2;margin:8px 36px 16px 0;font-weight:500}
+  #shopify-section-{{ section.id }} .scp_episodes .dialog-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-line{font-size:20px;min-height:84px;padding:20px;background:#f7e9f8;border-radius:12px;margin:18px 0}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-controls{display:flex;align-items:center;gap:12px;margin-block:16px}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-controls input{flex:1;min-width:0;accent-color:#f287ec}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-controls button{width:44px;height:44px;border:0;border-radius:100%;background:#f287ec;color:#18131d;cursor:pointer;font-size:18px;flex:none}
+  #shopify-section-{{ section.id }} .scp_episodes audio{width:100%}
+  #shopify-section-{{ section.id }} .scp_episodes .ep-time{font-size:12px;white-space:nowrap}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#16101b;color:white;padding:12px max(var(--container-gutter,20px),env(safe-area-inset-left));display:flex;align-items:center;gap:12px;box-shadow:0 -2px 16px #0003}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode .sticky-copy{flex:1;min-width:0;line-height:1.2;color:white;text-align:left;cursor:pointer}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode button.toggle{width:40px;height:40px;border-radius:50%;background:#f287ec;color:#18131d;flex:none}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode a{background:#f287ec;color:#18131d;padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
+  #shopify-section-{{ section.id }} .scp_episodes .sticky-episode small{display:block;font-size:12px;opacity:.75;margin-top:4px}
+  #shopify-section-{{ section.id }} .scp_episodes [hidden]{display:none!important}
+  #shopify-section-{{ section.id }} .scp_episodes a:focus-visible,#shopify-section-{{ section.id }} .scp_episodes button:focus-visible{outline:2px solid #f287ec;outline-offset:3px}
+  @media(max-width:749px){#shopify-section-{{ section.id }} .scp_episodes .faq_summary{gap:10px;padding:16px 0}#shopify-section-{{ section.id }} .scp_episodes dialog{padding:20px}#shopify-section-{{ section.id }} .scp_episodes .modal-title{font-size:24px}#shopify-section-{{ section.id }} .scp_episodes .ep-line{font-size:18px}#shopify-section-{{ section.id }} .scp_episodes .sticky-episode a{font-size:12px}}
+</style>
+
+{% assign episodes = metaobject.episodes.value %}
+{% assign chat_url = metaobject.chat_link.value | default: section.settings.app_link | default: 'https://app.senson.ai/' %}
+{% assign chat_label = section.settings.app_label %}
+{% if metaobject.chat_link.value != blank %}{% assign chat_label = section.settings.chat_label | append: ' ' | append: metaobject.name.value %}{% endif %}
+{% if episodes != blank or request.design_mode %}
+<senson-episode-player id="character-episodes-{{ section.id }}" class="scp_episodes">
+  <div class="container inner">
+    <div class="intro">
+      {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 class="section_title" id="character-first-episode">{{ section.settings.title | escape }}</h2>
+      {% if section.settings.description != blank %}<div class="section_description">{{ section.settings.description }}</div>{% endif %}
+    </div>
+    <div class="faq_list">
+      {% for ep in episodes %}
+        <article class="faq_item">
+          <button type="button" class="faq_summary" data-episode="{{ forloop.index0 }}" aria-haspopup="dialog">
+            <span class="faq_num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="faq_question">{{ ep.title.value | escape }}<span class="ep-summary">{{ ep.summary.value | escape }}</span></span>
+            <span class="ep-badge">{% if ep.requires_account.value %}{{ section.settings.locked_label | escape }}{% else %}{{ section.settings.free_label | escape }}{% endif %}</span>
+            <span class="faq_icon" aria-hidden="true">›</span>
+          </button>
+          <template data-episode-data="{{ forloop.index0 }}" data-title="{{ ep.title.value | escape }}" data-locked="{% if ep.requires_account.value %}true{% else %}false{% endif %}" data-duration="{{ ep.duration.value | default: 20 }}" data-link="{{ ep.continue_link.value | escape }}" {% unless ep.requires_account.value %}data-audio="{{ ep.audio.value | escape }}"{% endunless %}>
+            {% unless ep.requires_account.value %}{{ ep.excerpt.value | escape | newline_to_br }}{% endunless %}
+          </template>
+        </article>
+      {% else %}
+        {% if request.design_mode %}<p>Add story episodes in this character’s Metaobject.</p>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  <dialog aria-labelledby="episode-title-{{ section.id }}">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" data-episode-kicker></p>
+    <h2 class="modal-title" id="episode-title-{{ section.id }}" data-title></h2>
+    <div data-preview>
+      <p data-mode class="section_description"></p>
+      <div class="ep-line" data-line></div>
+      <audio preload="metadata" controls hidden></audio>
+      <div class="ep-controls" data-controls><button type="button" data-play aria-label="Play">▶</button><input type="range" min="0" max="20" step="0.1" value="0" aria-label="Scene progress"><span class="ep-time" data-time>0:00</span></div>
+      <p data-no-preview hidden>{{ section.settings.unavailable_label | escape }}</p>
+      <details data-transcript><summary>{{ section.settings.transcript_label | escape }}</summary><p data-full-text style="white-space:pre-line;margin-top:12px"></p></details>
+      <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
+    </div>
+    <div data-locked-panel hidden>
+      <p>{{ section.settings.locked_description | escape }}</p>
+      <div class="dialog-cta"><a class="button" data-unlock href="{{ chat_url | escape }}">{{ section.settings.app_label | escape }}</a>{% if metaobject.chat_link.value != blank %}<a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a>{% endif %}</div>
+    </div>
+  </dialog>
+  <div class="sticky-episode" data-sticky hidden>
+    <button class="toggle" type="button" data-sticky-play aria-label="Play">▶</button>
+    <button type="button" class="sticky-copy" data-sticky-open><span data-sticky-title></span><small data-sticky-time></small></button>
+    <a href="{{ chat_url | escape }}">{{ chat_label | escape }}</a><button type="button" data-sticky-close aria-label="Dismiss player">×</button>
+  </div>
+</senson-episode-player>
+<script>
+if (!customElements.get('senson-episode-player')) {
+  customElements.define('senson-episode-player', class extends HTMLElement {
+    connectedCallback() {
+      if (this.abort) return;
+      this.abort = new AbortController();
+      const signal = this.abort.signal;
+      const $ = s => this.querySelector(s);
+      const items = [...this.querySelectorAll('[data-episode-data]')];
+      const dialog = $('dialog'), audio = $('audio'), slider = $('input[type=range]'), sticky = $('[data-sticky]');
+      if (!items.length || !dialog) return;
+      const positions = new Map();
+      let current = -1, position = 0, duration = 20, lines = [], playing = false, timer = 0, hasAudio = false, mode = '';
+      let lastTick = 0;
+      const format = n => {n = Math.max(0,Math.floor(n || 0)); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+      const render = () => {
+        if (hasAudio && Number.isFinite(audio.duration)) {position=audio.currentTime;duration=audio.duration}
+        slider.max=duration; slider.value=position;
+        $('[data-time]').textContent=format(position)+' / '+format(duration);
+        $('[data-sticky-time]').textContent='Ep. '+(current+1)+' · '+format(position)+' / '+format(duration);
+        if(lines.length) $('[data-line]').textContent=lines[Math.min(lines.length-1,Math.floor(position/Math.max(1,duration)*lines.length))];
+        for (const el of [$('[data-play]'),$('[data-sticky-play]')]) {el.textContent=playing?'Ⅱ':'▶';el.setAttribute('aria-label',playing?'Pause':'Play')}
+        if(current>=0) positions.set(current,position);
+      };
+      const stop = () => {clearInterval(timer);timer=0;playing=false;audio.pause();render()};
+      const pause = () => stop();
+      const play = () => {
+        if(current<0 || items[current].dataset.locked==='true' || (!hasAudio&&!lines.length))return;
+        if(position>=duration){position=0;if(hasAudio)audio.currentTime=0}
+        if(hasAudio){audio.play().catch(()=>{playing=false;render()});return}
+        playing=true;lastTick=performance.now();
+        clearInterval(timer);timer=setInterval(()=>{const now=performance.now();position=Math.min(duration,position+(now-lastTick)/1000);lastTick=now;if(position>=duration)stop();else render()},100);render()
+      };
+      const toggle = () => {if(playing)pause();else play()};
+      const open = (index, autoplay=false) => {
+        if(!items[index])return;
+        const same = index===current;
+        if(!same){
+          stop();
+          current=index;const ep=items[index], locked=ep.dataset.locked==='true';
+          duration=Math.max(1,Number(ep.dataset.duration)||20);position=positions.get(index)||0;
+          lines = [...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').split('\n').map(t=>t.trim()).filter(Boolean);
+          hasAudio=!locked&&!!ep.dataset.audio;
+          $('[data-title]').textContent=ep.dataset.title; $('[data-sticky-title]').textContent=ep.dataset.title;
+          $('[data-episode-kicker]').textContent={{ metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
+          $('[data-preview]').hidden=locked; $('[data-locked-panel]').hidden=!locked;
+          $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
+          $('[data-unlock]').textContent=ep.dataset.link?{{ section.settings.unlock_label | json }}:{{ section.settings.app_label | json }};
+          $('[data-mode]').textContent=hasAudio?{{ section.settings.audio_label | json }}:{{ section.settings.text_label | json }};
+          $('[data-line]').hidden=!lines.length; $('[data-controls]').hidden=hasAudio||!lines.length;
+          $('[data-no-preview]').hidden=hasAudio||lines.length>0; $('[data-transcript]').hidden=!lines.length;
+          $('[data-full-text]').textContent=lines.join('\n');
+          audio.hidden=!hasAudio;
+          if(hasAudio){audio.src=ep.dataset.audio;audio.load()}else{audio.removeAttribute('src');audio.load()}
+          $('[data-next]').hidden=index>=items.length-1;
+          if(index<items.length-1) $('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
+          sticky.hidden=locked; $('[data-sticky-play]').hidden=!hasAudio&&!lines.length;
+          render();
+        }
+        if(!dialog.open)dialog.showModal();
+        if(autoplay)play();
+        if(items[index].dataset.locked!=='true')sticky.hidden=false;
+      };
+      this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode),true),{signal}));
+      document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0,true)},{signal});
+      $('[data-next]').addEventListener('click',()=>open(current+1,true),{signal});
+      $('.close').addEventListener('click',()=>dialog.close(),{signal});
+      dialog.addEventListener('close',()=>pause(),{signal});
+      $('[data-play]').addEventListener('click',toggle,{signal});
+      $('[data-sticky-play]').addEventListener('click',toggle,{signal});
+      $('[data-sticky-open]').addEventListener('click',()=>open(current),{signal});
+      $('[data-sticky-close]').addEventListener('click',()=>{pause();sticky.hidden=true},{signal});
+      slider.addEventListener('input',()=>{position=Number(slider.value);if(hasAudio)audio.currentTime=position;render()},{signal});
+      audio.addEventListener('loadedmetadata',()=>{audio.currentTime=Math.min(positions.get(current)||0,audio.duration||0);render()},{signal});
+      audio.addEventListener('timeupdate',render,{signal});
+      audio.addEventListener('play',()=>{playing=true;render()},{signal});
+      audio.addEventListener('pause',()=>{playing=false;render()},{signal});
+      audio.addEventListener('ended',()=>{playing=false;render()},{signal});
+      this.cleanup=()=>{clearInterval(timer);audio.pause();this.abort.abort();this.abort=null};
+    }
+    disconnectedCallback(){if(this.cleanup)this.cleanup();else if(this.abort){this.abort.abort();this.abort=null}}
+  });
+}
+</script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Character episodes",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Interactive Stories"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Episodes"
+    },
+    {
+      "type": "text",
+      "id": "free_label",
+      "label": "Free label",
+      "default": "Free preview"
+    },
+    {
+      "type": "text",
+      "id": "locked_label",
+      "label": "Locked label",
+      "default": "Continue in app"
+    },
+    {
+      "type": "text",
+      "id": "locked_description",
+      "label": "Locked message",
+      "default": "Continue this episode in SensOn."
+    },
+    {
+      "type": "text",
+      "id": "app_label",
+      "label": "App fallback CTA",
+      "default": "Open SensOn"
+    },
+    {
+      "type": "text",
+      "id": "chat_label",
+      "label": "Chat CTA",
+      "default": "Chat with"
+    },
+    {
+      "type": "text",
+      "id": "unlock_label",
+      "label": "Unlock CTA",
+      "default": "Unlock next episode"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "Next CTA",
+      "default": "Next episode"
+    },
+    {
+      "type": "text",
+      "id": "text_label",
+      "label": "Text preview label",
+      "default": "Timed text preview"
+    },
+    {
+      "type": "text",
+      "id": "audio_label",
+      "label": "Audio preview label",
+      "default": "Audio preview"
+    },
+    {
+      "type": "text",
+      "id": "unavailable_label",
+      "label": "Unavailable message",
+      "default": "Preview coming soon."
+    },
+    {
+      "type": "text",
+      "id": "transcript_label",
+      "label": "Transcript label",
+      "default": "Read full excerpt"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "app_link",
+      "label": "App fallback URL"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#F287EC"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description",
+      "default": "#59535c"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Episode title",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider",
+      "default": "#E6D9E7"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop",
+      "label": "Desktop padding",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile padding",
+      "min": 15,
+      "max": 80,
+      "step": 5,
+      "default": 45
+    }
+  ],
+  "presets": [
+    {
+      "name": "Character episodes"
+    }
+  ]
+}
+{% endschema %}

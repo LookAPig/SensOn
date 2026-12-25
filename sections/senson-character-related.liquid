@@ -1,0 +1,185 @@
+{% style %}
+  #CharacterGrid-{{ section.id }} {display:block;background:var(--acg-bg);color:var(--acg-text);font-family:inherit;}
+  #CharacterGrid-{{ section.id }} .acg__inner {padding-block:60px;}
+  #CharacterGrid-{{ section.id }} .acg__header {margin:0 0 16px;scroll-margin-top:8px;outline:none;text-align:center;}
+  #CharacterGrid-{{ section.id }} .acg__eyebrow {margin:0 0 12px;font:inherit;font-size:24px;font-weight:600;line-height:1.2;color:var(--acg-accent);}
+  #CharacterGrid-{{ section.id }} .acg__heading {margin:0;font-family:inherit;font-size:42px;line-height:1.2;font-weight:500;letter-spacing:-.025em;color:inherit;}
+  #CharacterGrid-{{ section.id }} .acg__description {margin:16px 0 0;font-size:16px;line-height:1.4;color:inherit;}
+  #CharacterGrid-{{ section.id }} .acg__description p {margin:0;}
+  #CharacterGrid-{{ section.id }} .acg__filters {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
+  #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;padding:4px 12px;min-height:28px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__filter[aria-pressed="true"] {color:var(--acg-accent);background:transparent;border-color:var(--acg-accent);}
+  #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;}
+  #CharacterGrid-{{ section.id }} .acg__card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;background:var(--acg-card);}
+  #CharacterGrid-{{ section.id }} .acg__card[hidden],#CharacterGrid-{{ section.id }} .acg__empty[hidden] {display:none;}
+  #CharacterGrid-{{ section.id }} .acg__media {position:relative;aspect-ratio:4/5;overflow:hidden;background:#292432;}
+  #CharacterGrid-{{ section.id }} .acg__portrait,#CharacterGrid-{{ section.id }} .acg__placeholder {width:100%;height:100%;display:block;object-fit:cover;}
+  #CharacterGrid-{{ section.id }} .acg__placeholder {fill:rgba(255,255,255,.16);}
+  #CharacterGrid-{{ section.id }} .acg__preview {position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(12,9,16,.8);color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__content {display:flex;flex-direction:column;flex:1;padding:16px;gap:8px;}
+  #CharacterGrid-{{ section.id }} .acg__name {font-family:inherit;font-size:18px;line-height:1.2;font-weight:500;color:inherit;margin:0;overflow-wrap:anywhere;}
+  #CharacterGrid-{{ section.id }} .acg__tag-stack {position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;pointer-events:none;z-index:1;}
+  #CharacterGrid-{{ section.id }} .acg__tag {display:block;max-width:100%;padding:3px 7px;border-radius:5px;background:rgba(15,10,18,.66);color:#fff;font-size:12px;font-weight:400;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #CharacterGrid-{{ section.id }} .acg__media:has(.acg__preview) .acg__tag-stack {bottom:52px;}
+  @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__tag-stack {left:7px;right:7px;bottom:7px;gap:3px;}#CharacterGrid-{{ section.id }} .acg__tag {font-size:11px;padding:2px 5px;border-radius:4px;}#CharacterGrid-{{ section.id }} .acg__media:has(.acg__preview) .acg__tag-stack {bottom:43px;}}
+  #CharacterGrid-{{ section.id }} .acg__quote {font-size:14px;font-weight:400;line-height:1.4;margin:0;opacity:.82;overflow-wrap:anywhere;flex:1;}
+  #CharacterGrid-{{ section.id }} .acg__chat {display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;margin-top:auto;border-radius:999px;background:var(--acg-accent);color:#170b17;text-decoration:none;text-align:center;font-size:14px;line-height:1.2;font-weight:500;}
+  #CharacterGrid-{{ section.id }} .acg__preview--disabled,#CharacterGrid-{{ section.id }} .acg__chat--disabled {opacity:.6;cursor:default;}
+  #CharacterGrid-{{ section.id }} .acg__empty {font-size:14px;line-height:1.4;margin:24px 0;}
+  #CharacterGrid-{{ section.id }} .acg__grid {scroll-margin-top:calc(var(--sticky-area-height, 72px) + 16px);}
+  #CharacterGrid-{{ section.id }} .acg__pagination {display:flex;justify-content:center;align-items:center;gap:8px;margin-top:24px;}
+  #CharacterGrid-{{ section.id }} .acg__pagination[hidden] {display:none;}
+  #CharacterGrid-{{ section.id }} .acg__page-numbers {display:flex;gap:8px;align-items:center;}
+  #CharacterGrid-{{ section.id }} .acg__page-button {display:grid;place-items:center;min-width:28px;height:32px;padding:4px 6px;border:0;border-radius:0;color:inherit;background:transparent;font:inherit;font-size:14px;line-height:1;cursor:pointer;}
+  #CharacterGrid-{{ section.id }} .acg__page-arrow {font-size:19px;}
+  #CharacterGrid-{{ section.id }} .acg__page-button[aria-current="page"] {color:var(--acg-accent);font-weight:600;text-decoration:underline;text-underline-offset:5px;}
+  #CharacterGrid-{{ section.id }} .acg__page-button:disabled {opacity:.35;cursor:default;}
+  #CharacterGrid-{{ section.id }} button:focus-visible,#CharacterGrid-{{ section.id }} a:focus-visible {outline:2px solid var(--acg-accent);outline-offset:3px;}
+  @media(max-width:999px) {#CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
+  @media(max-width:749px) {
+    #CharacterGrid-{{ section.id }} .acg__inner {padding-block:45px;}
+    #CharacterGrid-{{ section.id }} .acg__header {margin-bottom:8px;text-align:left;}
+    #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:16px;margin-bottom:8px;}
+    #CharacterGrid-{{ section.id }} .acg__heading {font-size:27px;line-height:1.2;}
+    #CharacterGrid-{{ section.id }} .acg__description {font-size:14px;margin-top:12px;}
+    #CharacterGrid-{{ section.id }} .acg__filters {
+      flex-wrap:nowrap;justify-content:flex-start;max-width:100%;min-width:0;
+      overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;margin-bottom:16px;padding:5px 5px;
+    }
+    #CharacterGrid-{{ section.id }} .acg__filters::-webkit-scrollbar {display:none;}
+    #CharacterGrid-{{ section.id }} .acg__filter {flex:0 0 auto;padding:4px 10px;min-height:26px;font-size:12px;}
+    #CharacterGrid-{{ section.id }} .acg__filter:first-child {margin-inline-start:auto;}
+    #CharacterGrid-{{ section.id }} .acg__filter:last-child {margin-inline-end:auto;}
+    #CharacterGrid-{{ section.id }} .acg__grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    #CharacterGrid-{{ section.id }} .acg__card {border-radius:12px;}
+    #CharacterGrid-{{ section.id }} .acg__content {padding:12px;}
+    #CharacterGrid-{{ section.id }} .acg__name {font-size:16px;}
+    #CharacterGrid-{{ section.id }} .acg__preview {left:8px;bottom:8px;padding:8px;}
+  }
+  {% if template.suffix == 'ai-characters' %}
+    #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:24px;font-weight:600;line-height:1.25;margin:0 0 12px;}
+    #CharacterGrid-{{ section.id }} .acg__heading {font-size:42px;font-weight:500;letter-spacing:-.035em;line-height:1.1;margin:0;}
+    #CharacterGrid-{{ section.id }} .acg__description {font-size:16px;line-height:1.4;margin:16px 0 0;}
+    @media(max-width:749px) {
+      #CharacterGrid-{{ section.id }} .acg__eyebrow {font-size:16px;margin-bottom:10px;}
+      #CharacterGrid-{{ section.id }} .acg__heading {font-size:24px;line-height:1.15;}
+      #CharacterGrid-{{ section.id }} .acg__description {font-size:14px;line-height:1.4;margin-top:14px;}
+      #CharacterGrid-{{ section.id }} .acg__pagination {gap:6px;}
+      #CharacterGrid-{{ section.id }} .acg__page-numbers {gap:6px;}
+      #CharacterGrid-{{ section.id }} .acg__page-button {min-width:26px;height:30px;padding:3px 5px;}
+    }
+  {% endif %}
+
+#CharacterGrid-{{ section.id }} .acg__grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+#CharacterGrid-{{ section.id }} .acg__header{margin-bottom:24px}
+#CharacterGrid-{{ section.id }} .related-cta{text-align:center;margin-top:32px}
+@media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+{% endstyle %}
+{% assign related = metaobject.related_characters.value %}
+{% if related == blank %}{% assign related = shop.metaobjects.senson_character.values %}{% endif %}
+{% assign count = 0 %}
+{% for item in related %}{% unless item.system.handle == metaobject.system.handle %}{% assign count = count | plus: 1 %}{% endunless %}{% endfor %}
+{% if count > 0 or request.design_mode %}
+<ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
+  <div class="container acg__inner">
+    <div id="related-characters" class="acg__header">
+      {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}
+      <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="acg__grid">
+      {% assign shown = 0 %}
+      {% for entry in related %}
+        {% unless entry.system.handle == metaobject.system.handle %}
+          {% render 'senson-profile-card',profile:entry,section:section %}
+          {% assign shown = shown | plus:1 %}
+          {% if shown >= 4 %}{% break %}{% endif %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+    {% if count == 0 and request.design_mode %}<p>Link published characters in the character Metaobject.</p>{% endif %}
+    {% if section.settings.directory_link != blank %}<div class="related-cta">{% render 'button',content:section.settings.directory_label,href:section.settings.directory_link,style:'solid' %}</div>{% endif %}
+  </div>
+</ai-character-grid>
+<script>
+(()=>{const box=document.getElementById('CharacterGrid-{{ section.id }}');if(!box)return;box.querySelectorAll('[data-acg-preview]').forEach(btn=>{const audio=btn.parentElement.querySelector('audio');if(!audio)return;const update=()=>{const on=!audio.paused;btn.setAttribute('aria-pressed',String(on));btn.querySelector('[data-acg-icon]').textContent=on?'Ⅱ':'▶';btn.querySelector('[data-acg-label]').textContent=on?btn.dataset.pauseLabel:btn.dataset.playLabel};btn.addEventListener('click',()=>{if(audio.paused){box.querySelectorAll('audio').forEach(el=>{if(el!==audio)el.pause()});audio.play().catch(()=>{})}else audio.pause()});audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',update)})})()
+</script>
+{% endif %}
+{% schema %}
+{
+  "name": "Related characters",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Eyebrow",
+      "default": "AI Characters"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You Might Also Like"
+    },
+    {
+      "type": "text",
+      "id": "preview_label",
+      "label": "Preview",
+      "default": "Preview"
+    },
+    {
+      "type": "text",
+      "id": "pause_label",
+      "label": "Pause",
+      "default": "Pause"
+    },
+    {
+      "type": "text",
+      "id": "chat_label",
+      "label": "Chat",
+      "default": "Chat free"
+    },
+    {
+      "type": "text",
+      "id": "directory_label",
+      "label": "Directory CTA",
+      "default": "All characters"
+    },
+    {
+      "type": "url",
+      "id": "directory_link",
+      "label": "Character directory URL"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#0D0913"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#1B1622"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#F287EC"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related characters"
+    }
+  ]
+}
+{% endschema %}

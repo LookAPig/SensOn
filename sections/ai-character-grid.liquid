@@ -5,7 +5,8 @@
     {%- assign configured_count = configured_count | plus: 1 -%}
   {%- endif -%}
 {%- endfor -%}
-{% if configured_count > 0 or request.design_mode %}
+{% assign seen = '|' %}
+{% if configured_count > 0 or request.design_mode or shop.metaobjects.senson_character.values_count > 0 %}
 <ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
   <div class="container acg__inner">
     <div id="explore" class="acg__header" tabindex="-1">
@@ -25,49 +26,23 @@
     <div class="acg__grid" tabindex="-1">
       {% for block in section.blocks %}
         {% if request.design_mode or block.settings.name != blank and block.settings.portrait != blank %}
-          {%- assign normalized_tags = block.settings.tags | replace: '，', ',' | replace: '、', ',' | replace: '；', ',' | replace: ';', ',' -%}
-          {%- assign role_tags = normalized_tags | split: ',' -%}
-          <article class="acg__card" data-acg-card data-tags="{{ normalized_tags | downcase | escape }}" {{ block.shopify_attributes }}>
-            <div class="acg__media">
-              {% if block.settings.portrait != blank %}
-                {{ block.settings.portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 20vw', class: 'acg__portrait', loading: 'lazy', alt: block.settings.name }}
-              {% else %}
-                {{ 'image' | placeholder_svg_tag: 'acg__placeholder' }}
-              {% endif %}
-              {% if normalized_tags != blank or request.design_mode %}
-                <div class="acg__tag-stack">
-                  {%- for role_tag in role_tags -%}
-                    {%- assign tag_label = role_tag | strip -%}
-                    {%- if tag_label != blank -%}<span class="acg__tag" title="{{ tag_label | escape }}">{{ tag_label | escape }}</span>{%- endif -%}
-                  {%- endfor -%}
-                  {%- if normalized_tags == blank and request.design_mode -%}<span class="acg__tag">Character tags</span>{%- endif -%}
-                </div>
-              {% endif %}
-              {% if block.settings.audio != blank %}
-                <button type="button" class="acg__preview" data-acg-preview aria-pressed="false" data-play-label="{{ section.settings.preview_label | escape }}" data-pause-label="{{ section.settings.pause_label | escape }}">
-                  <span aria-hidden="true" data-acg-icon>▶</span><span data-acg-label>{{ section.settings.preview_label | escape }}</span>
-                </button>
-                <audio preload="none" src="{{ block.settings.audio | escape }}" data-acg-audio></audio>
-              {% elsif request.design_mode %}
-                <span class="acg__preview acg__preview--disabled" aria-disabled="true"><span aria-hidden="true">▶</span>{{ section.settings.preview_label | escape }}</span>
-              {% endif %}
-            </div>
-            <div class="acg__content">
-              <h3 class="acg__name">{{ block.settings.name | default: 'Character name' | escape }}</h3>
-              {% if block.settings.quote != blank %}
-                <p class="acg__quote">{{ block.settings.quote | escape | newline_to_br }}</p>
-              {% elsif request.design_mode %}
-                <p class="acg__quote">Character opening line</p>
-              {% endif %}
-              {% if block.settings.chat_link != blank %}
-                <a class="acg__chat" href="{{ block.settings.chat_link | escape }}">{{ section.settings.chat_label | escape }}</a>
-              {% elsif request.design_mode %}
-                <span class="acg__chat acg__chat--disabled" aria-disabled="true">{{ section.settings.chat_label | escape }}</span>
-              {% endif %}
-            </div>
-          </article>
+          {% assign slug = block.settings.name | handleize %}
+          {% assign profile = nil %}
+          {% if slug != blank %}{% assign profile = shop.metaobjects.senson_character[slug] %}{% endif %}
+          {% render 'senson-profile-card', profile: profile, block: block, section: section %}
+          {% if slug != blank %}{% assign seen = seen | append: slug | append: '|' %}{% endif %}
+
         {% endif %}
       {% endfor %}
+      {% paginate shop.metaobjects.senson_character.values by 250 %}
+        {% for entry in shop.metaobjects.senson_character.values %}
+          {% assign marker = entry.system.handle | prepend: '|' | append: '|' %}
+          {% unless seen contains marker %}
+            {% render 'senson-profile-card', profile: entry, section: section %}
+          {% endunless %}
+        {% endfor %}
+        {% if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif %}
+      {% endpaginate %}
     </div>
     <p class="acg__empty" data-acg-empty role="status" hidden>{{ section.settings.empty_label | escape }}</p>
     <nav class="acg__pagination" data-acg-pagination aria-label="{{ 'general.accessibility.pagination' | t | escape }}" data-page-label="{{ 'general.accessibility.go_to_page' | t: index: '__PAGE__' | escape }}" hidden>

@@ -1,0 +1,1243 @@
+{%- liquid
+  assign story_title = metaobject.story_title.value | default: metaobject.name.value | default: section.settings.title
+  assign character_tag = metaobject.social_handle.value | default: section.settings.tag
+  if metaobject.story_genre.value != blank
+    assign character_tag = character_tag | append: ' · ' | append: metaobject.story_genre.value
+  endif
+  assign story_description = metaobject.story_description.value | escape | newline_to_br | default: section.settings.description
+  assign primary_text = section.settings.primary_button_text
+  if metaobject.episodes.value == blank
+    assign primary_text = blank
+  endif
+  assign chat_url = metaobject.chat_link.value | default: section.settings.secondary_button_link | default: 'https://app.senson.ai/'
+  assign secondary_text = section.settings.secondary_button_text
+  if metaobject.chat_link.value == blank
+    assign secondary_text = 'Open SensOn'
+  endif
+  assign desktop_image = section.settings.desktop_image | default: metaobject.story_image.value | default: metaobject.background.value
+  assign mobile_image = section.settings.mobile_image | default: desktop_image
+  assign phone_image = section.settings.phone_image
+  assign mobile_description = section.settings.mobile_description | default: story_description
+  if mobile_description == blank
+    assign mobile_description = section.settings.description
+  endif
+  assign tag_html = section.settings.tag_html_tag | default: 'div'
+  unless tag_html == 'h1' or tag_html == 'h2' or tag_html == 'h3'
+    assign tag_html = 'div'
+  endunless
+  assign title_html = 'h1'
+  unless title_html == 'h1' or title_html == 'h2' or title_html == 'h3'
+    assign title_html = 'div'
+  endunless
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .web_intro_banner {
+    --banner-height: {{ section.settings.desktop_height }};
+    --banner-mobile-height: {{ section.settings.mobile_height }};
+    --accent-color: {{ section.settings.accent_color }};
+    --text-offset-top-desktop: {{ section.settings.desktop_text_offset_top }}%;
+    --text-offset-top-mobile: {{ section.settings.mobile_text_offset_top }}%;
+    --buttons-offset-bottom-desktop: {{ section.settings.desktop_buttons_offset_bottom }}%;
+    --buttons-offset-bottom-mobile: {{ section.settings.mobile_buttons_offset_bottom }}%;
+    --button-width-desktop: {{ section.settings.button_width_desktop }}px;
+    --button-width-mobile: {{ section.settings.button_width_mobile }}px;
+    --phone-max-width-desktop: {{ section.settings.phone_max_width_desktop }}px;
+    --phone-max-width-mobile: {{ section.settings.phone_max_width_mobile }}px;
+    --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    background: #0d0b12;
+    color: #ffffff;
+    min-height: var(--banner-height);
+    overflow: hidden;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .media,
+  #shopify-section-{{ section.id }} .web_intro_banner .image,
+  #shopify-section-{{ section.id }} .web_intro_banner .placeholder {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .media::after {
+    background: rgba(13, 11, 18, var(--overlay-opacity));
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .mobile_image {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .placeholder {
+    background:
+      radial-gradient(ellipse at 50% 40%, rgb(242 135 236 / 0.18) 0%, transparent 55%),
+      linear-gradient(180deg, #1a1224 0%, #0d0b12 100%);
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .inner {
+    display: flex;
+    flex-direction: column;
+    inset: 0;
+    min-height: inherit;
+    position: absolute;
+    width: 100%;
+    z-index: 2;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .text_block {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    left: 50%;
+    /* max-width: min(920px, calc(100% - 48px)); */
+    padding: 0 24px;
+    position: absolute;
+    text-align: center;
+    top: var(--text-offset-top-desktop);
+    transform: translateX(-50%);
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .tag {
+    color: var(--accent-color);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 14px;
+    text-transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .title {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+    text-transform: none;
+    word-wrap: break-word;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .description {
+    color: rgb(255 255 255 / 0.72);
+    font-size: 16px;
+    line-height: 1.45;
+    margin-top: 16px;
+    max-width: 720px;
+    text-transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .description p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .description_mobile {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .phone_block {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .buttons {
+    align-items: center;
+    bottom: var(--buttons-offset-bottom-desktop);
+    display: flex;
+    flex-direction: {{ section.settings.desktop_buttons_layout }};
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: auto;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    justify-content: center;
+    line-height: 1.2;
+    min-height: 48px;
+    min-width: var(--button-width-desktop);
+    padding: 12px 28px;
+    text-decoration: none;
+    text-transform: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button:hover {
+    opacity: 0.85;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button_primary {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #09020e;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button_secondary {
+    appearance: none;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+    gap: 10px;
+    padding: 6px 24px 6px 8px;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button_secondary .play_icon {
+    align-items: center;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: inline-flex;
+    flex-shrink: 0;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button_secondary .play_icon svg {
+    color: #09020e;
+    display: block;
+    height: 12px;
+    margin-left: 2px;
+    width: 12px;
+  }
+
+  #shopify-section-{{ section.id }} .web_intro_banner .button_secondary.button_secondary_plain {
+    padding: 12px 28px;
+  }
+
+  {%- liquid
+    assign video_aspect_ratio = 1.7777778
+    if section.settings.video != blank and section.settings.video.aspect_ratio != blank
+      assign video_aspect_ratio = section.settings.video.aspect_ratio
+    endif
+  -%}
+  .web_intro_banner_video_modal-{{ section.id }} {
+    --modal-body-padding-block: 0;
+    --modal-body-padding-inline: 0;
+    --modal-content-margin: 0;
+    --modal-content-width: fit-content;
+    --video-aspect-ratio: {{ video_aspect_ratio }};
+    --video-modal-width: min(1120px, calc(100vw - 96px), calc(85vh * var(--video-aspect-ratio)));
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }}::part(content) {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    grid-auto-rows: auto;
+    grid-template-columns: none;
+    height: auto;
+    margin: 0;
+    max-height: none;
+    max-width: none;
+    overflow: visible;
+    padding: 0;
+    place-self: center;
+    width: var(--video-modal-width);
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }}::part(body) {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }}::part(close-button) {
+    color: #ffffff;
+    height: 2.75rem;
+    inset-block-end: auto;
+    inset-block-start: 1.25rem;
+    inset-inline-end: 1.25rem;
+    inset-inline-start: auto;
+    position: fixed;
+    width: 2.75rem;
+    z-index: 2;
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }}::part(close-button):before {
+    background: rgb(0 0 0 / 0.55);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35), 0 2px 8px rgb(0 0 0 / 0.45);
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }}::part(close-button):hover:before {
+    background: rgb(0 0 0 / 0.75);
+    transform: scale(1.08);
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }}::part(icon) {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }} .video_wrap {
+    aspect-ratio: var(--video-aspect-ratio);
+    background: #000;
+    line-height: 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }} .video_wrap video {
+    display: block;
+    height: 100%;
+    left: 0;
+    object-fit: contain;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }} .video_wrap .video_embed {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+  }
+
+  .web_intro_banner_video_modal-{{ section.id }} .video_wrap .video_embed iframe {
+    border: 0;
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  @media screen and (max-width: 999px) {
+    .web_intro_banner_video_modal-{{ section.id }} {
+      --video-modal-width: min(960px, calc(100vw - 32px), calc(70vh * var(--video-aspect-ratio)));
+    }
+
+    .web_intro_banner_video_modal-{{ section.id }}::part(close-button) {
+      height: 2.75rem;
+      inset-block-start: 0.75rem;
+      inset-inline-end: 0.75rem;
+      width: 2.75rem;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    .web_intro_banner_video_modal-{{ section.id }}::part(content) {
+      display: flex;
+      grid-auto-flow: row;
+      grid-template-columns: none;
+      place-self: center;
+      width: var(--video-modal-width);
+    }
+  }
+
+  {%- if section.settings.show_phone_desktop and phone_image != blank -%}
+    #shopify-section-{{ section.id }} .web_intro_banner .phone_block_desktop {
+      display: block;
+      left: 50%;
+      max-width: var(--phone-max-width-desktop);
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .phone_block_desktop .phone_image {
+      display: block;
+      height: auto;
+      margin: 0 auto;
+      width: 100%;
+    }
+  {%- endif -%}
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .web_intro_banner {
+      min-height: var(--banner-mobile-height);
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .desktop_image {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .mobile_image {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .text_block {
+      /* max-width: min(360px, calc(100% - 32px)); */
+      padding: 0 16px;
+      top: var(--text-offset-top-mobile);
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .tag {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .title {
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .description_desktop {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .description_mobile {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+      margin-top: 14px;
+      max-width: 310px;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .phone_block_mobile {
+      display: block;
+      left: 50%;
+      max-width: var(--phone-max-width-mobile);
+      position: absolute;
+      top: {{ section.settings.mobile_phone_offset_top }}%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .phone_block_mobile .phone_image {
+      display: block;
+      height: auto;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .buttons {
+      bottom: var(--buttons-offset-bottom-mobile);
+      flex-direction: {{ section.settings.mobile_buttons_layout }};
+      gap: 15px;
+      width: var(--button-width-mobile);
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .button {
+      font-size: 14px;
+      min-height: 44px;
+      min-width: 0;
+      padding: 10px 20px;
+      width: 100%;
+      white-space: normal;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .button_secondary {
+      padding: 5px 18px 5px 6px;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .button_secondary .play_icon {
+      height: 30px;
+      width: 30px;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .button_secondary .play_icon svg {
+      height: 10px;
+      width: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .web_intro_banner .button_secondary.button_secondary_plain {
+      padding: 10px 20px;
+    }
+  }
+  #shopify-section-{{ section.id }} .senson-character-crumb {position:absolute;top:16px;left:var(--container-gutter,24px);font-size:14px;color:white;display:flex;align-items:center;gap:8px;z-index:4}
+  #shopify-section-{{ section.id }} .senson-character-crumb a {color:inherit;text-decoration:underline}
+  #shopify-section-{{ section.id }} .web_intro_banner .description {text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  @media(min-width:750px){#shopify-section-{{ section.id }} .web_intro_banner .text_block {align-items:flex-start;text-align:left;left:0;transform:none;padding-inline:var(--container-gutter,60px);width:min(60%,760px)}#shopify-section-{{ section.id }} .web_intro_banner .description{max-width:520px}#shopify-section-{{ section.id }} .web_intro_banner .buttons{left:var(--container-gutter,60px);transform:none;justify-content:flex-start}}
+  @media(max-width:749px){#shopify-section-{{ section.id }} .senson-character-crumb{font-size:12px;top:12px;flex-wrap:wrap;padding-right:16px}}
+
+  #shopify-section-{{ section.id }} .character-list-tools{position:absolute;right:var(--container-gutter,20px);top:12px;display:flex;gap:8px;z-index:6}
+  #shopify-section-{{ section.id }} .character-list-tools button{border:1px solid #fff8;border-radius:999px;color:white;padding:6px 10px;font:inherit;font-size:14px;background:#0d09138c;cursor:pointer}
+  #shopify-section-{{ section.id }} .character-list-tools button[aria-pressed=true]{color:#f287ec}
+  #shopify-section-{{ section.id }} .character-list-dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100vw - 32px));background:white;color:#17111b;max-height:80vh;overflow:auto}
+  #shopify-section-{{ section.id }} .character-list-dialog::backdrop{background:#0008}
+  #shopify-section-{{ section.id }} .character-list-dialog h2{font-size:24px;margin:0 0 12px}
+  #shopify-section-{{ section.id }} .character-list-dialog [data-close-list]{position:absolute;right:16px;top:12px;font-size:24px}
+  #shopify-section-{{ section.id }} .character-list-dialog li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e6d9e7}
+  #shopify-section-{{ section.id }} .character-list-dialog li button{font-size:13px;text-decoration:underline}
+  @media(max-width:749px){#shopify-section-{{ section.id }} .character-list-tools{right:12px;top:40px}#shopify-section-{{ section.id }} .character-list-tools button{font-size:12px}}
+</style>
+
+<section
+  class="web_intro_banner"
+  {% if section.settings.allow_transparent_header %}allow-transparent-header{% endif %}
+>
+  <div class="media" aria-hidden="true">
+    {%- if desktop_image != blank -%}
+      {{-
+        desktop_image
+        | image_url: width: 2400
+        | image_tag:
+          class: 'image desktop_image',
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '750, 1000, 1200, 1600, 2000, 2400'
+      -}}
+    {%- endif -%}
+
+    {%- if mobile_image != blank -%}
+      {{-
+        mobile_image
+        | image_url: width: 1000
+        | image_tag:
+          class: 'image mobile_image',
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '375, 550, 750, 1000'
+      -}}
+    {%- endif -%}
+
+    {%- if desktop_image == blank and mobile_image == blank -%}
+      <div class="placeholder"></div>
+    {%- endif -%}
+  </div>
+
+  <div class="inner">
+    <nav class="senson-character-crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url | append: '/pages/senson-app' | replace: '//', '/' }}">SensOn App</a>{% if section.settings.directory_link != blank %}<span aria-hidden="true">›</span><a href="{{ section.settings.directory_link | escape }}">AI Characters</a>{% endif %}<span aria-hidden="true">›</span><span aria-current="page">{{ metaobject.name.value | escape }}</span></nav>
+    
+    <div class="character-list-tools">
+      <button type="button" data-remember aria-pressed="false" aria-label="Save character">♡</button>
+      <button type="button" data-my-list>My list</button>
+    </div>
+    <dialog class="character-list-dialog" aria-label="My list">
+      <button type="button" data-close-list aria-label="Close">×</button><h2>My list</h2>
+      <p>Saved on this browser.</p><ul data-saved-characters></ul>
+    </dialog>
+    <script>
+      (()=>{const root=document.currentScript.parentElement,save=root.querySelector('[data-remember]'),list=root.querySelector('[data-my-list]'),dialog=root.querySelector('dialog'),ul=root.querySelector('[data-saved-characters]');if(!save||!list||!dialog)return;
+      const key='senson-character-list-v1',item={handle:{{ metaobject.system.handle | json }},name:{{ metaobject.name.value | json }},url:{{ metaobject.system.url | json }}};
+      if(!item.handle||!item.url){save.hidden=true;list.hidden=true;return}
+      function read(){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(e){return[]}}
+      function write(data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){return false}}
+      function draw(){const data=read(),saved=data.some(x=>x.handle===item.handle);save.textContent=saved?'♥':'♡';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?'Remove saved character':'Save character');ul.replaceChildren();data.forEach(x=>{if(!x||typeof x.url!=='string'||!x.url.startsWith('/'))return;const li=document.createElement('li'),a=document.createElement('a'),remove=document.createElement('button');a.href=x.url;a.textContent=x.name||x.handle;remove.textContent='Remove';remove.type='button';remove.addEventListener('click',()=>{write(read().filter(i=>i.handle!==x.handle));draw()});li.append(a,remove);ul.append(li)});if(!ul.children.length){const li=document.createElement('li');li.textContent='No characters saved yet.';ul.append(li)}}
+      save.addEventListener('click',()=>{const old=read(),exists=old.some(x=>x.handle===item.handle);write(exists?old.filter(x=>x.handle!==item.handle):[...old,item]);draw()}); list.addEventListener('click',()=>{draw();dialog.showModal()});root.querySelector('[data-close-list]').addEventListener('click',()=>dialog.close());draw();})();
+    </script>
+    <div class="text_block">
+      {%- if character_tag != blank -%}
+        <{{ tag_html }} class="tag">{{ character_tag | escape }}</{{ tag_html }}>
+      {%- endif -%}
+
+      {%- if story_title != blank -%}
+        <{{ title_html }} class="title">{{ story_title | escape | newline_to_br }}</{{ title_html }}>
+      {%- endif -%}
+
+      {%- if story_description != blank -%}
+        <div class="description description_desktop">{{ story_description }}</div>
+      {%- endif -%}
+
+      {%- if mobile_description != blank -%}
+        <div class="description description_mobile">{{ mobile_description }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if phone_image != blank -%}
+      <div class="phone_block phone_block_desktop" aria-hidden="true">
+        {{-
+          phone_image
+          | image_url: width: 800
+          | image_tag: class: 'phone_image', loading: 'lazy', sizes: '(max-width: 749px) 90vw, 320px', widths: '320, 480, 640, 800'
+        -}}
+      </div>
+
+      <div class="phone_block phone_block_mobile" aria-hidden="true">
+        {{-
+          phone_image
+          | image_url: width: 800
+          | image_tag: class: 'phone_image', loading: 'lazy', sizes: '(max-width: 749px) 90vw, 320px', widths: '320, 480, 640, 800'
+        -}}
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign primary_action = section.settings.primary_button_action | default: 'link'
+      assign secondary_action = section.settings.secondary_button_action | default: 'link'
+      assign primary_has_video = false
+      if section.settings.primary_video != blank or section.settings.primary_external_video_url != blank
+        assign primary_has_video = true
+      endif
+      assign secondary_has_video = false
+      if section.settings.video != blank or section.settings.external_video_url != blank
+        assign secondary_has_video = true
+      endif
+      assign primary_video_modal_id = 'web-intro-banner-video-primary-' | append: section.id
+      assign secondary_video_modal_id = 'web-intro-banner-video-' | append: section.id
+      assign primary_scroll_target = section.settings.primary_button_scroll_target | default: 'custom'
+      assign secondary_scroll_target = section.settings.secondary_button_scroll_target | default: 'custom'
+      assign primary_scroll_custom = section.settings.primary_button_scroll_custom | strip | remove: '#'
+      assign secondary_scroll_custom = section.settings.secondary_button_scroll_custom | strip | remove: '#'
+      assign show_video_modal = false
+      if primary_text != blank and primary_action == 'video' and primary_has_video
+        assign show_video_modal = true
+      endif
+      if secondary_text != blank and secondary_action == 'video' and secondary_has_video
+        assign show_video_modal = true
+      endif
+      assign show_scroll = false
+      if primary_text != blank and primary_action == 'scroll'
+        assign show_scroll = true
+      endif
+      if secondary_text != blank and secondary_action == 'scroll'
+        assign show_scroll = true
+      endif
+    -%}
+    {%- if primary_text != blank or secondary_text != blank -%}
+      <div class="buttons">
+        {%- if primary_text != blank -%}
+          {%- if primary_action == 'video' and primary_has_video -%}
+            <button
+              type="button"
+              class="button button_primary"
+              aria-controls="{{ primary_video_modal_id }}"
+              aria-expanded="false"
+            >
+              {{- primary_text | escape -}}
+            </button>
+          {%- elsif primary_action == 'scroll' -%}
+            <a
+              class="button button_primary"
+              href="{% if primary_scroll_target == 'custom' and primary_scroll_custom != blank %}#{{ primary_scroll_custom | escape }}{% else %}#{% endif %}"
+              data-web-intro-scroll
+              data-scroll-target="{{ primary_scroll_target }}"
+              {% if primary_scroll_target == 'custom' and primary_scroll_custom != blank %}
+                data-scroll-custom="{{ primary_scroll_custom | escape }}"
+              {% endif %}
+            >
+              {{- primary_text | escape -}}
+            </a>
+          {%- else -%}
+            <a class="button button_primary" href="#character-first-episode">
+              {{- primary_text | escape -}}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if secondary_text != blank -%}
+          {%- if secondary_action == 'video' and secondary_has_video -%}
+            <button
+              type="button"
+              class="button button_secondary"
+              aria-controls="{{ secondary_video_modal_id }}"
+              aria-expanded="false"
+            >
+              <span class="play_icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14" fill="currentColor" focusable="false">
+                  <path d="M12 7L0 14V0L12 7Z"/>
+                </svg>
+              </span>
+              {{- secondary_text | escape -}}
+            </button>
+          {%- elsif secondary_action == 'scroll' -%}
+            <a
+              class="button button_secondary button_secondary_plain"
+              href="{% if secondary_scroll_target == 'custom' and secondary_scroll_custom != blank %}#{{ secondary_scroll_custom | escape }}{% else %}#{% endif %}"
+              data-web-intro-scroll
+              data-scroll-target="{{ secondary_scroll_target }}"
+              {% if secondary_scroll_target == 'custom' and secondary_scroll_custom != blank %}
+                data-scroll-custom="{{ secondary_scroll_custom | escape }}"
+              {% endif %}
+            >
+              {{- secondary_text | escape -}}
+            </a>
+          {%- else -%}
+            <a class="button button_secondary button_secondary_plain" href="{{ chat_url | escape }}">
+              {{- secondary_text | escape -}}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if primary_text != blank and primary_action == 'video' and primary_has_video -%}
+    {% render 'web-intro-banner-video-modal',
+      modal_id: primary_video_modal_id,
+      section_id: section.id,
+      shopify_video: section.settings.primary_video,
+      external_video_url: section.settings.primary_external_video_url
+    %}
+  {%- endif -%}
+
+  {%- if secondary_text != blank and secondary_action == 'video' and secondary_has_video -%}
+    {% render 'web-intro-banner-video-modal',
+      modal_id: secondary_video_modal_id,
+      section_id: section.id,
+      shopify_video: section.settings.video,
+      external_video_url: section.settings.external_video_url
+    %}
+  {%- endif -%}
+
+  {%- if show_video_modal -%}
+    <script>
+      (function () {
+        var modals = document.querySelectorAll('.web_intro_banner_video_modal-{{ section.id }}');
+        modals.forEach(function (modal) {
+          var video = modal.querySelector('video');
+          var embed = modal.querySelector('[data-video-embed]');
+
+          modal.addEventListener('dialog:after-show', function () {
+            if (video) {
+              video.play().catch(function () {});
+            }
+            if (embed && embed.dataset.src) {
+              embed.innerHTML =
+                '<iframe src="' +
+                embed.dataset.src +
+                '" title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+            }
+          });
+
+          modal.addEventListener('dialog:after-hide', function () {
+            if (video) {
+              video.pause();
+              video.currentTime = 0;
+            }
+            if (embed) {
+              embed.innerHTML = '';
+            }
+          });
+        });
+      })();
+    </script>
+  {%- endif -%}
+
+  {%- if show_scroll -%}
+    <script>
+      (function () {
+        var sectionRoot = document.getElementById({{ section.id | prepend: 'shopify-section-' | json }});
+        if (!sectionRoot) return;
+
+        var selectorMap = {
+          'seo-show': '.shopify-section--seo-show-card',
+          'seo-icons': '.shopify-section--seo-text-icons',
+          'control': '.shopify-section--how-it-works-control',
+          'seo-choose': '.shopify-section--seo-choose-way',
+          'seo-guide': '.shopify-section--seo-guide-card',
+          'story-faq': '.shopify-section--our-story-faq',
+          'web-features': '.shopify-section--web-intro-features',
+          'web-rules': '.shopify-section--web-intro-rules',
+          'web-choose': '.shopify-section--web-intro-choose',
+          'web-hardware': '.shopify-section--web-intro-hardware',
+          'web-icons': '.shopify-section--web-intro-icon-card',
+          'web-faq': '.shopify-section--web-intro-faq',
+          'web-footer': '.shopify-section--web-introduction-footer'
+        };
+
+        function resolveCustom(value) {
+          if (!value) return null;
+          var raw = value.trim();
+          if (raw.charAt(0) === '.' || raw.charAt(0) === '[') {
+            return document.querySelector(raw);
+          }
+          var id = raw.replace(/^#/, '');
+          var byId = document.getElementById(id);
+          if (byId) return byId;
+          var safe = window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '');
+          return document.querySelector('[data-module-anchor="' + safe + '"]');
+        }
+
+        function findBelow(selector) {
+          var node = sectionRoot.nextElementSibling;
+          while (node) {
+            if (node.matches && node.matches(selector)) return node;
+            node = node.nextElementSibling;
+          }
+          return document.querySelector(selector);
+        }
+
+        function resolveScrollTarget(key, customId) {
+          if (key === 'custom') return resolveCustom(customId);
+          var selector = selectorMap[key];
+          return selector ? findBelow(selector) : null;
+        }
+
+        var scrollFrame = 0;
+
+        function stickyOffset() {
+          var styles = getComputedStyle(document.documentElement);
+          var padding = parseFloat(styles.scrollPaddingTop);
+          if (!isNaN(padding) && padding > 0) return padding;
+          var sticky = parseFloat(styles.getPropertyValue('--sticky-area-height')) || 0;
+          return sticky + 20;
+        }
+
+        function smoothScrollTo(target) {
+          var start = window.pageYOffset || document.documentElement.scrollTop || 0;
+          var maxTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          var destination = target.getBoundingClientRect().top + start - stickyOffset();
+          destination = Math.max(0, Math.min(destination, maxTop));
+          var distance = destination - start;
+          if (Math.abs(distance) < 2) return;
+
+          var duration = Math.min(1100, Math.max(550, Math.abs(distance) * 0.45));
+          var startTime = 0;
+          cancelAnimationFrame(scrollFrame);
+
+          function ease(progress) {
+            return progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+          }
+
+          function step(now) {
+            if (!startTime) startTime = now;
+            var progress = Math.min(1, (now - startTime) / duration);
+            window.scrollTo(0, start + distance * ease(progress));
+            if (progress < 1) scrollFrame = requestAnimationFrame(step);
+          }
+
+          scrollFrame = requestAnimationFrame(step);
+        }
+
+        sectionRoot.querySelectorAll('[data-web-intro-scroll]').forEach(function (button) {
+          button.addEventListener('click', function (event) {
+            event.preventDefault();
+            var target = resolveScrollTarget(button.dataset.scrollTarget, button.dataset.scrollCustom);
+            if (!target) return;
+            smoothScrollTo(target);
+          });
+        });
+      })();
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Character story banner",
+  "tag": "section",
+  "class": "shopify-section--senson-character-banner",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {"type":"url","id":"directory_link","label":"角色广场链接"},
+    {
+      "type": "checkbox",
+      "id": "allow_transparent_header",
+      "label": "启用透明页头",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "背景图片"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "电脑端背景图"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "移动端背景图",
+      "info": "未设置时使用电脑端背景图。"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "遮罩不透明度",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "电脑端高度",
+      "options": [
+        { "value": "600px", "label": "中" },
+        { "value": "720px", "label": "大" },
+        { "value": "100svh", "label": "全屏" }
+      ],
+      "default": "100svh"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "移动端高度",
+      "options": [
+        { "value": "640px", "label": "中" },
+        { "value": "710px", "label": "大" },
+        { "value": "100svh", "label": "全屏" }
+      ],
+      "default": "710px"
+    },
+    {
+      "type": "header",
+      "content": "手机展示图"
+    },
+    {
+      "type": "image_picker",
+      "id": "phone_image",
+      "label": "手机 Mockup 图片",
+      "info": "移动端默认显示；电脑端可在下方开关开启。"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone_desktop",
+      "label": "电脑端显示手机图",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "phone_max_width_desktop",
+      "label": "电脑端手机图最大宽度",
+      "min": 200,
+      "max": 480,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "phone_max_width_mobile",
+      "label": "移动端手机图最大宽度",
+      "min": 200,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "mobile_phone_offset_top",
+      "label": "移动端手机图距顶部",
+      "min": 30,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 42
+    },
+    {
+      "type": "header",
+      "content": "文案"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "强调色",
+      "default": "#f287ec"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "标签",
+      "default": "AI Companion App For Women"
+    },
+    {
+      "type": "select",
+      "id": "tag_html_tag",
+      "label": "标签 HTML",
+      "info": "用于 SEO。同一页面建议只保留一个 H1。",
+      "options": [
+        { "value": "div", "label": "DIV" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "div"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "标题",
+      "default": "listens. Remembers. Responds.",
+      "info": "支持换行。"
+    },
+    {
+      "type": "select",
+      "id": "title_html_tag",
+      "label": "标题 HTML",
+      "info": "用于 SEO。同一页面建议只保留一个 H1。",
+      "options": [
+        { "value": "div", "label": "DIV" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "div"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "描述（电脑端）",
+      "default": "<p>Meet personalized AI companions, step into immersive voice stories, and shape every interaction around your mood—privately, at your pace.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "mobile_description",
+      "label": "描述（移动端）",
+      "default": "<p>Meet personalized AI companions, step into immersive voice stories,</p>",
+      "info": "留空时使用电脑端描述。"
+    },
+    {
+      "type": "header",
+      "content": "位置"
+    },
+    {
+      "type": "range",
+      "id": "desktop_text_offset_top",
+      "label": "电脑端文案距顶部",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_offset_top",
+      "label": "移动端文案距顶部",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "desktop_buttons_offset_bottom",
+      "label": "电脑端按钮距底部",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_buttons_offset_bottom",
+      "label": "移动端按钮距底部",
+      "min": 5,
+      "max": 25,
+      "step": 1,
+      "unit": "%",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "按钮"
+    },
+    {
+      "type": "select",
+      "id": "desktop_buttons_layout",
+      "label": "电脑端按钮排列",
+      "options": [
+        { "value": "row", "label": "横向" },
+        { "value": "column", "label": "纵向" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "select",
+      "id": "mobile_buttons_layout",
+      "label": "移动端按钮排列",
+      "options": [
+        { "value": "row", "label": "横向" },
+        { "value": "column", "label": "纵向" }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "range",
+      "id": "button_width_desktop",
+      "label": "电脑端按钮最小宽度",
+      "min": 140,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "button_width_mobile",
+      "label": "移动端按钮区域宽度",
+      "min": 160,
+      "max": 360,
+      "step": 4,
+      "unit": "px",
+      "default": 240
+    },
+    {
+      "type": "header",
+      "content": "主按钮"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "主按钮文案",
+      "default": "Start your free trial"
+    },
+    {
+      "type": "select",
+      "id": "primary_button_action",
+      "label": "主按钮类型",
+      "options": [
+        { "value": "link", "label": "跳转链接" },
+        { "value": "video", "label": "打开视频" },
+        { "value": "scroll", "label": "滚动到模块" }
+      ],
+      "default": "link"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "主按钮链接",
+      "visible_if": "{{ section.settings.primary_button_action == 'link' }}"
+    },
+    {
+      "type": "video",
+      "id": "primary_video",
+      "label": "主按钮视频",
+      "info": "优先使用此视频；未设置时使用下方外部视频链接。",
+      "visible_if": "{{ section.settings.primary_button_action == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "primary_external_video_url",
+      "label": "主按钮外部视频",
+      "accept": ["youtube", "vimeo"],
+      "info": "支持 YouTube / Vimeo。",
+      "visible_if": "{{ section.settings.primary_button_action == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "primary_button_scroll_target",
+      "label": "主按钮滚动目标",
+      "info": "同一类型有多个时，滚到本横幅下面的第一个。",
+      "options": [
+        { "value": "seo-show", "label": "SEO 展示卡片" },
+        { "value": "seo-icons", "label": "SEO 图标文案" },
+        { "value": "control", "label": "How it works 控制模块" },
+        { "value": "seo-choose", "label": "SEO 选择方式" },
+        { "value": "seo-guide", "label": "SEO 指南卡片" },
+        { "value": "story-faq", "label": "FAQ（Our story）" },
+        { "value": "web-features", "label": "Web 特性条" },
+        { "value": "web-rules", "label": "Web 规则卡片" },
+        { "value": "web-choose", "label": "Web 选择卡片" },
+        { "value": "web-hardware", "label": "Web 硬件步骤" },
+        { "value": "web-icons", "label": "Web 图标卡片" },
+        { "value": "web-faq", "label": "Web FAQ" },
+        { "value": "web-footer", "label": "Web 页尾横幅" },
+        { "value": "custom", "label": "自定义锚点" }
+      ],
+      "default": "custom",
+      "visible_if": "{{ section.settings.primary_button_action == 'scroll' }}"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_scroll_custom",
+      "label": "主按钮锚点",
+      "info": "不含 #。可填元素 id、模块标识，或以 . 开头的区块 class。",
+      "visible_if": "{{ section.settings.primary_button_action == 'scroll' and section.settings.primary_button_scroll_target == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "次按钮"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "次按钮文案",
+      "default": "See how it work"
+    },
+    {
+      "type": "select",
+      "id": "secondary_button_action",
+      "label": "次按钮类型",
+      "options": [
+        { "value": "link", "label": "跳转链接" },
+        { "value": "video", "label": "打开视频" },
+        { "value": "scroll", "label": "滚动到模块" }
+      ],
+      "default": "link"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "次按钮链接",
+      "visible_if": "{{ section.settings.secondary_button_action == 'link' }}"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "次按钮视频",
+      "info": "优先使用此视频；未设置时使用下方外部视频链接。",
+      "visible_if": "{{ section.settings.secondary_button_action == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "external_video_url",
+      "label": "次按钮外部视频",
+      "accept": ["youtube", "vimeo"],
+      "info": "支持 YouTube / Vimeo。",
+      "visible_if": "{{ section.settings.secondary_button_action == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "secondary_button_scroll_target",
+      "label": "次按钮滚动目标",
+      "info": "同一类型有多个时，滚到本横幅下面的第一个。",
+      "options": [
+        { "value": "seo-show", "label": "SEO 展示卡片" },
+        { "value": "seo-icons", "label": "SEO 图标文案" },
+        { "value": "control", "label": "How it works 控制模块" },
+        { "value": "seo-choose", "label": "SEO 选择方式" },
+        { "value": "seo-guide", "label": "SEO 指南卡片" },
+        { "value": "story-faq", "label": "FAQ（Our story）" },
+        { "value": "web-features", "label": "Web 特性条" },
+        { "value": "web-rules", "label": "Web 规则卡片" },
+        { "value": "web-choose", "label": "Web 选择卡片" },
+        { "value": "web-hardware", "label": "Web 硬件步骤" },
+        { "value": "web-icons", "label": "Web 图标卡片" },
+        { "value": "web-faq", "label": "Web FAQ" },
+        { "value": "web-footer", "label": "Web 页尾横幅" },
+        { "value": "custom", "label": "自定义锚点" }
+      ],
+      "default": "custom",
+      "visible_if": "{{ section.settings.secondary_button_action == 'scroll' }}"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_scroll_custom",
+      "label": "次按钮锚点",
+      "info": "不含 #。可填元素 id、模块标识，或以 . 开头的区块 class。",
+      "visible_if": "{{ section.settings.secondary_button_action == 'scroll' and section.settings.secondary_button_scroll_target == 'custom' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Character story banner",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}
