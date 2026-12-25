@@ -223,17 +223,6 @@
   #shopify-section-{{ section.id }} .scp_episodes .faq_question{display:block}
   #shopify-section-{{ section.id }} .scp_episodes .ep-summary{display:block;color:var(--muted);font-size:14px;font-weight:400;line-height:1.4;margin-top:6px}
   #shopify-section-{{ section.id }} .scp_episodes .ep-badge{font-size:12px;white-space:nowrap;border:1px solid var(--accent);border-radius:999px;padding:4px 10px;color:var(--accent)}
-  #shopify-section-{{ section.id }} .scp_episodes dialog{border:0;padding:24px;background:#fff;color:#18131d;border-radius:16px;max-width:min(600px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 12px 60px #0005}
-  #shopify-section-{{ section.id }} .scp_episodes dialog::backdrop{background:#0009}
-  #shopify-section-{{ section.id }} .scp_episodes dialog .close{position:absolute;right:12px;top:12px;font-size:24px;width:36px;height:36px;line-height:1;border:0;border-radius:50%;background:#f7e9f8;color:#18131d;cursor:pointer}
-  #shopify-section-{{ section.id }} .scp_episodes .modal-title{font-size:28px;line-height:1.2;margin:8px 36px 16px 0;font-weight:500}
-  #shopify-section-{{ section.id }} .scp_episodes .dialog-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
-  #shopify-section-{{ section.id }} .scp_episodes .ep-line{font-size:20px;min-height:84px;padding:20px;background:#f7e9f8;border-radius:12px;margin:18px 0}
-  #shopify-section-{{ section.id }} .scp_episodes .ep-controls{display:flex;align-items:center;gap:12px;margin-block:16px}
-  #shopify-section-{{ section.id }} .scp_episodes .ep-controls input{flex:1;min-width:0;accent-color:#f287ec}
-  #shopify-section-{{ section.id }} .scp_episodes .ep-controls button{width:44px;height:44px;border:0;border-radius:100%;background:#f287ec;color:#18131d;cursor:pointer;font-size:18px;flex:none}
-  #shopify-section-{{ section.id }} .scp_episodes audio{width:100%}
-  #shopify-section-{{ section.id }} .scp_episodes .ep-time{font-size:12px;white-space:nowrap}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#16101b;color:white;padding:12px max(var(--container-gutter,20px),env(safe-area-inset-left));display:flex;align-items:center;gap:12px;box-shadow:0 -2px 16px #0003}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode .sticky-copy{flex:1;min-width:0;line-height:1.2;color:white;text-align:left;cursor:pointer}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode button.toggle{width:40px;height:40px;border-radius:50%;background:#f287ec;color:#18131d;flex:none}
@@ -241,7 +230,6 @@
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode small{display:block;font-size:12px;opacity:.75;margin-top:4px}
   #shopify-section-{{ section.id }} .scp_episodes [hidden]{display:none!important}
   #shopify-section-{{ section.id }} .scp_episodes a:focus-visible,#shopify-section-{{ section.id }} .scp_episodes button:focus-visible{outline:2px solid #f287ec;outline-offset:3px}
-  @media(max-width:749px){#shopify-section-{{ section.id }} .scp_episodes .faq_summary{gap:10px;padding:16px 0}#shopify-section-{{ section.id }} .scp_episodes dialog{padding:20px}#shopify-section-{{ section.id }} .scp_episodes .modal-title{font-size:24px}#shopify-section-{{ section.id }} .scp_episodes .ep-line{font-size:18px}#shopify-section-{{ section.id }} .scp_episodes .sticky-episode a{font-size:12px}}
 
   /* Layout only when the two independent sections are adjacent in this template. */
   @media(min-width:1000px) {
@@ -272,18 +260,60 @@
   #shopify-section-{{ section.id }} .scp_episodes .ep-badge {color:#7e2c71;border-color:#ebbee6;background:#F7E9F8;font-weight:500}
   #shopify-section-{{ section.id }} .scp_episodes .faq_summary:has(+template[data-locked="true"]) .ep-badge {border-color:#d5d0d5;background:#f6f4f6;color:#4a4149}
   #shopify-section-{{ section.id }} .scp_episodes .faq_icon {font-size:20px;line-height:1}
-  #shopify-section-{{ section.id }} .scp_episodes .dialog-cta .button {display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #F287EC;min-height:48px;min-width:min(180px,100%);padding:12px 24px;font-size:18px;line-height:1.2;font-weight:500;text-transform:none;color:#000;background:#F287EC}
-  #shopify-section-{{ section.id }} .scp_episodes .dialog-cta .button--outline {color:#B83BA7;border-color:#F287EC;background:transparent}
-  #shopify-section-{{ section.id }} .scp_episodes dialog .eyebrow {font-size:16px;line-height:1.3;font-weight:500;color:#B83BA7}
-  #shopify-section-{{ section.id }} .scp_episodes dialog .modal-title {font-size:28px;color:#000;line-height:1.2;margin:8px 36px 12px 0}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode {padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   @media(max-width:749px) {
     #shopify-section-{{ section.id }} .scp_episodes .inner {margin-inline:16px;padding-inline:0}
     #shopify-section-{{ section.id }} .scp_episodes .faq_summary {padding:16px 0}
     #shopify-section-{{ section.id }} .scp_episodes .faq_num,#shopify-section-{{ section.id }} .scp_episodes .faq_question {font-size:16px}
     #shopify-section-{{ section.id }} .scp_episodes .ep-badge {font-size:11px;padding:4px 7px}
-    #shopify-section-{{ section.id }} .scp_episodes .dialog-cta .button {min-height:44px;font-size:14px;padding:10px 20px;flex:1 1 100%}
-    #shopify-section-{{ section.id }} .scp_episodes dialog .modal-title {font-size:24px}
+  }
+
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(680px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);height:max-content;padding:0;margin:auto;border:1px solid #403445;border-radius:16px;overflow:auto;background:#141018;color:#fff;box-shadow:0 20px 90px rgba(0,0,0,.65);overscroll-behavior:contain}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog::backdrop{background:rgba(0,0,0,.74)}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;padding:52px 32px 24px;background:#100b16;overflow:hidden}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-cover{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#140f19 0%,rgba(20,15,25,.82) 26%,rgba(20,15,25,.08) 100%)}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .close{position:absolute;right:16px;top:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;color:#fff;background:#0d0913bb;cursor:pointer;z-index:1}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .close svg{width:17px;height:17px}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .eyebrow{font-size:14px;line-height:1.3;color:#F287EC;font-weight:500;margin:0 0 8px}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .modal-title{font-size:32px;color:#fff;line-height:1.15;letter-spacing:-.02em;font-weight:500;margin:0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-body{padding:0 32px 28px;margin-top:0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:13px;line-height:1.3;color:#bdb3c3}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-mode]{display:inline-flex;align-items:center;gap:7px;color:#f5d8f3;font-size:13px;margin:0;font-weight:400}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-mode]::before{content:"";width:6px;height:6px;border:1px solid #F287EC;border-radius:50%;flex:none}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-line{display:flex;align-items:center;min-height:84px;padding:20px 22px;border-radius:12px;background:#211a27;border:1px solid #3a2d41;color:#fff;font-size:20px;line-height:1.45;font-weight:400;margin:0 0 16px;overflow-wrap:anywhere}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 20px}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls [data-play]{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;color:#100b16;background:#F287EC;cursor:pointer}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls [data-play] svg{width:20px;height:20px;display:block}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress{display:flex;flex-direction:column;gap:8px;min-width:0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input{appearance:none;width:100%;height:4px;border:0;border-radius:999px;background:linear-gradient(90deg,#F287EC var(--ep-progress,0%),#52465a var(--ep-progress,0%));cursor:pointer;margin:6px 0 0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#F287EC}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-progress input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#F287EC}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-time{align-self:flex-end;font-size:12px;color:#bab0c0;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript]{border-top:1px solid #352b3b;border-bottom:1px solid #352b3b;padding:12px 0}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript] summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:14px;color:#fff;line-height:1.4}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript] summary::-webkit-details-marker{display:none}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript] summary::after{content:"+";font-size:20px;color:#F287EC;line-height:1}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-transcript][open] summary::after{content:"−"}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-full-text]{white-space:pre-line;color:#d7ceda;font-size:15px;line-height:1.65;margin:12px 0 4px}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .dialog-cta{display:flex;gap:12px;margin:24px 0 0;flex-wrap:wrap}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .dialog-cta .button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;min-height:48px;border:1px solid #F287EC;border-radius:999px;padding:12px 20px;background:#F287EC;color:#100b16;font:inherit;font-size:16px;font-weight:500;line-height:1.2;text-transform:none;text-align:center}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .dialog-cta .button--outline{background:transparent;color:#F287EC;border-color:#F287EC}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .locked-message{display:flex;align-items:flex-start;gap:14px;border:1px solid #3b2d45;border-radius:12px;background:#211a27;padding:20px;color:#eee5ef;font-size:16px;line-height:1.5}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .lock-icon{width:32px;height:32px;flex:none;color:#F287EC;margin-top:1px}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog [data-no-preview]{color:#d7ceda;font-size:14px}
+  @media(max-width:749px){
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:14px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header{min-height:156px;padding:44px 20px 20px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .close{right:12px;top:12px;width:32px;height:32px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .modal-title{font-size:26px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-body{padding:0 20px 20px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-line{font-size:16px;padding:16px;min-height:72px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls{grid-template-columns:44px minmax(0,1fr);gap:12px;margin-bottom:16px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .ep-controls [data-play]{width:44px;height:44px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .dialog-cta{gap:10px;margin-top:20px}
+    #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .dialog-cta .button{min-height:44px;font-size:14px;flex:1 1 100%;padding:10px 18px}
+    #shopify-section-{{ section.id }} .scp_episodes .sticky-episode a{font-size:12px}
   }
 </style>
 
@@ -317,22 +347,34 @@
       {% endfor %}
     </div>
   </div>
-  <dialog aria-labelledby="episode-title-{{ section.id }}">
-    <button class="close" type="button" aria-label="Close">×</button>
-    <p class="eyebrow" data-episode-kicker></p>
-    <h2 class="modal-title" id="episode-title-{{ section.id }}" data-title></h2>
-    <div data-preview>
-      <p data-mode class="section_description"></p>
-      <div class="ep-line" data-line></div>
-      <audio preload="metadata" controls hidden></audio>
-      <div class="ep-controls" data-controls><button type="button" data-play aria-label="Play">▶</button><input type="range" min="0" max="20" step="0.1" value="0" aria-label="Scene progress"><span class="ep-time" data-time>0:00</span></div>
-      <p data-no-preview hidden>{{ section.settings.unavailable_label | escape }}</p>
-      <details data-transcript><summary>{{ section.settings.transcript_label | escape }}</summary><p data-full-text style="white-space:pre-line;margin-top:12px"></p></details>
-      <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
+  {% assign modal_cover = metaobject.story_image.value | default: metaobject.background.value %}
+  <dialog class="senson-episode-dialog" aria-labelledby="episode-title-{{ section.id }}">
+    <div class="player-header">
+      {% if modal_cover != blank %}{{ modal_cover | image_url: width: 1360 | image_tag: class:'player-cover',widths:'480,720,960,1360',sizes:'(max-width:749px) 95vw,680px',loading:'lazy',alt:'' }}{% endif %}
+      <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <p class="eyebrow" data-episode-kicker></p>
+      <h2 class="modal-title" id="episode-title-{{ section.id }}" data-title></h2>
     </div>
-    <div data-locked-panel hidden>
-      <p>{{ section.settings.locked_description | escape }}</p>
-      <div class="dialog-cta"><a class="button" data-unlock href="{{ chat_url | escape }}">{{ section.settings.app_label | escape }}</a>{% if metaobject.chat_link.value != blank %}<a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a>{% endif %}</div>
+    <div class="player-body">
+      <div data-preview>
+        <div class="player-meta"><p data-mode></p><span data-line-count hidden></span></div>
+        <div class="ep-line" data-line></div>
+        <audio preload="metadata" hidden></audio>
+        <div class="ep-controls" data-controls>
+          <button type="button" data-play aria-label="Play" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-play-icon><path d="M8 4.5v15l12-7.5z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-pause-icon hidden><path d="M6 5h4.5v14H6zm7.5 0H18v14h-4.5z"/></svg>
+          </button>
+          <div class="ep-progress"><input type="range" min="0" max="20" step="0.1" value="0" aria-label="Scene progress"><span class="ep-time" data-time>0:00 / 0:20</span></div>
+        </div>
+        <p data-no-preview hidden>{{ section.settings.unavailable_label | escape }}</p>
+        <details data-transcript><summary>{{ section.settings.transcript_label | escape }}</summary><p data-full-text></p></details>
+        <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
+      </div>
+      <div data-locked-panel hidden>
+        <div class="locked-message"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>{{ section.settings.locked_description | escape }}</p></div>
+        <div class="dialog-cta"><a class="button" data-unlock href="{{ chat_url | escape }}">{{ section.settings.app_label | escape }}</a>{% if metaobject.chat_link.value != blank %}<a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a>{% endif %}</div>
+      </div>
     </div>
   </dialog>
   <div class="sticky-episode" data-sticky hidden>
@@ -358,11 +400,11 @@ if (!customElements.get('senson-episode-player')) {
       const format = n => {n = Math.max(0,Math.floor(n || 0)); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
       const render = () => {
         if (hasAudio && Number.isFinite(audio.duration)) {position=audio.currentTime;duration=audio.duration}
-        slider.max=duration; slider.value=position;
+        slider.max=duration; slider.value=position; slider.style.setProperty('--ep-progress',Math.max(0,Math.min(100,position/Math.max(duration,1)*100))+'%');
         $('[data-time]').textContent=format(position)+' / '+format(duration);
         $('[data-sticky-time]').textContent='Ep. '+(current+1)+' · '+format(position)+' / '+format(duration);
-        if(lines.length) $('[data-line]').textContent=lines[Math.min(lines.length-1,Math.floor(position/Math.max(1,duration)*lines.length))];
-        for (const el of [$('[data-play]'),$('[data-sticky-play]')]) {el.textContent=playing?'Ⅱ':'▶';el.setAttribute('aria-label',playing?'Pause':'Play')}
+        if(lines.length){const lineIndex=Math.min(lines.length-1,Math.floor(position/Math.max(1,duration)*lines.length));$('[data-line]').textContent=lines[lineIndex];$('[data-line-count]').textContent='Line '+(lineIndex+1)+' of '+lines.length;}else{$('[data-line-count]').textContent='';}
+        for (const el of [$('[data-play]'),$('[data-sticky-play]')]) {let p=el.querySelector('[data-play-icon]'),q=el.querySelector('[data-pause-icon]');if(p&&q){p.hidden=playing;q.hidden=!playing;el.setAttribute('aria-pressed',String(playing))}else el.textContent=playing?'Ⅱ':'▶';el.setAttribute('aria-label',playing?'Pause':'Play')}
         if(current>=0) positions.set(current,position);
       };
       const stop = () => {clearInterval(timer);timer=0;playing=false;audio.pause();render()};
@@ -390,10 +432,10 @@ if (!customElements.get('senson-episode-player')) {
           $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
           $('[data-unlock]').textContent=ep.dataset.link?{{ section.settings.unlock_label | json }}:{{ section.settings.app_label | json }};
           $('[data-mode]').textContent=hasAudio?{{ section.settings.audio_label | json }}:{{ section.settings.text_label | json }};
-          $('[data-line]').hidden=!lines.length; $('[data-controls]').hidden=hasAudio||!lines.length;
+          $('[data-line]').hidden=!lines.length; $('[data-line-count]').hidden=!lines.length; $('[data-controls]').hidden=!hasAudio&&!lines.length;
           $('[data-no-preview]').hidden=hasAudio||lines.length>0; $('[data-transcript]').hidden=!lines.length;
           $('[data-full-text]').textContent=lines.join('\n');
-          audio.hidden=!hasAudio;
+          audio.hidden=true;
           if(hasAudio){audio.src=ep.dataset.audio;audio.load()}else{audio.removeAttribute('src');audio.load()}
           $('[data-next]').hidden=index>=items.length-1;
           if(index<items.length-1) $('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
@@ -419,6 +461,7 @@ if (!customElements.get('senson-episode-player')) {
       audio.addEventListener('play',()=>{playing=true;render()},{signal});
       audio.addEventListener('pause',()=>{playing=false;render()},{signal});
       audio.addEventListener('ended',()=>{playing=false;render()},{signal});
+      audio.addEventListener('error',()=>{if(!hasAudio)return;hasAudio=false;stop();$('[data-mode]').textContent=lines.length?{{ section.settings.text_label | json }}:{{ section.settings.unavailable_label | json }};$('[data-controls]').hidden=!lines.length;$('[data-no-preview]').hidden=!!lines.length;$('[data-sticky-play]').hidden=!lines.length;},{signal});
       this.cleanup=()=>{clearInterval(timer);audio.pause();this.abort.abort();this.abort=null};
     }
     disconnectedCallback(){if(this.cleanup)this.cleanup();else if(this.abort){this.abort.abort();this.abort=null}}
