@@ -275,7 +275,7 @@
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#140f19 0%,rgba(20,15,25,.82) 26%,rgba(20,15,25,.08) 100%)}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .close{position:absolute;right:16px;top:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;color:#fff;background:#0d0913bb;cursor:pointer;z-index:1}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .close svg{width:17px;height:17px}
-  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .eyebrow{font-size:14px;line-height:1.3;color:#F287EC;font-weight:500;margin:0 0 8px}
+  #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .eyebrow{font-size:14px!important;line-height:1.3;color:#F287EC;font-weight:500;margin:0 0 8px}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .modal-title{font-size:32px;color:#fff;line-height:1.15;letter-spacing:-.02em;font-weight:500;margin:0}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-body{padding:0 32px 28px;margin-top:0}
   #shopify-section-{{ section.id }} .scp_episodes .senson-episode-dialog .player-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:13px;line-height:1.3;color:#bdb3c3}
@@ -350,7 +350,7 @@
   {% assign modal_cover = metaobject.story_image.value | default: metaobject.background.value %}
   <dialog class="senson-episode-dialog" aria-labelledby="episode-title-{{ section.id }}">
     <div class="player-header">
-      {% if modal_cover != blank %}{{ modal_cover | image_url: width: 1360 | image_tag: class:'player-cover',widths:'480,720,960,1360',sizes:'(max-width:749px) 95vw,680px',loading:'lazy',alt:'' }}{% endif %}
+      {% if modal_cover != blank %}{{ modal_cover | image_url: width: 1360 | image_tag: class:'player-cover',widths:'480,720,960,1360',sizes:'(max-width:749px) 95vw,680px',loading:'eager',alt:'' }}{% endif %}
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <p class="eyebrow" data-episode-kicker></p>
       <h2 class="modal-title" id="episode-title-{{ section.id }}" data-title></h2>
@@ -404,7 +404,7 @@ if (!customElements.get('senson-episode-player')) {
         $('[data-time]').textContent=format(position)+' / '+format(duration);
         $('[data-sticky-time]').textContent='Ep. '+(current+1)+' · '+format(position)+' / '+format(duration);
         if(lines.length){const lineIndex=Math.min(lines.length-1,Math.floor(position/Math.max(1,duration)*lines.length));$('[data-line]').textContent=lines[lineIndex];$('[data-line-count]').textContent='Line '+(lineIndex+1)+' of '+lines.length;}else{$('[data-line-count]').textContent='';}
-        for (const el of [$('[data-play]'),$('[data-sticky-play]')]) {let p=el.querySelector('[data-play-icon]'),q=el.querySelector('[data-pause-icon]');if(p&&q){p.hidden=playing;q.hidden=!playing;el.setAttribute('aria-pressed',String(playing))}else el.textContent=playing?'Ⅱ':'▶';el.setAttribute('aria-label',playing?'Pause':'Play')}
+        for (const el of [$('[data-play]'),$('[data-sticky-play]')]) {let p=el.querySelector('[data-play-icon]'),q=el.querySelector('[data-pause-icon]');if(p&&q){p.toggleAttribute('hidden',playing);q.toggleAttribute('hidden',!playing);el.setAttribute('aria-pressed',String(playing))}else el.textContent=playing?'Ⅱ':'▶';el.setAttribute('aria-label',playing?'Pause':'Play')}
         if(current>=0) positions.set(current,position);
       };
       const stop = () => {clearInterval(timer);timer=0;playing=false;audio.pause();render()};
