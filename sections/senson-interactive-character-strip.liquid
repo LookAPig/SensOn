@@ -25,11 +25,16 @@
 {% endunless %}{% endif %}
 {% endfor %}{% endif %}
 {% for block in section.blocks %}{% if shown >= section.settings.display_count %}{% break %}{% endif %}
-{% assign slug=block.settings.name | handleize | prepend:'|' | append:'|' %}
-{% unless seen contains slug %}{% if block.settings.name != blank and block.settings.portrait != blank %}
-{% if block.settings.profile_link != blank %}<a class="is-character-tile" href="{{ block.settings.profile_link }}" {{ block.shopify_attributes }}>{{ block.settings.portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ block.settings.name | escape }}</span></a>
-{% elsif block.settings.story_key != blank %}<button class="is-character-tile" type="button" data-is-character="{{ block.settings.story_key | handleize }}" {{ block.shopify_attributes }}>{{ block.settings.portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ block.settings.name | escape }}</span></button>
-{% else %}<a class="is-character-tile" href="{{ section.settings.fallback_app_link | default:'https://app.senson.ai/' }}" {{ block.shopify_attributes }}>{{ block.settings.portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ block.settings.name | escape }}</span></a>{% endif %}
+{% assign profile_key = block.settings.name | handleize %}
+{% assign profile = shop.metaobjects.senson_character[profile_key] %}
+{% assign manual_name = profile.name.value | default: block.settings.name %}
+{% assign manual_portrait = profile.avatar.value | default: profile.portrait.value | default: block.settings.portrait %}
+{% assign manual_link = profile.system.url | default: block.settings.profile_link %}
+{% assign slug=manual_name | handleize | prepend:'|' | append:'|' %}
+{% unless seen contains slug %}{% if manual_name != blank and manual_portrait != blank %}
+{% if manual_link != blank %}<a class="is-character-tile" href="{{ manual_link }}" {{ block.shopify_attributes }}>{{ manual_portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ manual_name | escape }}</span></a>
+{% elsif block.settings.story_key != blank %}<button class="is-character-tile" type="button" data-is-character="{{ block.settings.story_key | handleize }}" {{ block.shopify_attributes }}>{{ manual_portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ manual_name | escape }}</span></button>
+{% else %}<a class="is-character-tile" href="{{ section.settings.fallback_app_link | default:'https://app.senson.ai/' }}" {{ block.shopify_attributes }}>{{ manual_portrait | image_url:width:300 | image_tag:loading:'lazy',widths:'100,200,300',sizes:'112px',alt:'' }}<span>{{ manual_name | escape }}</span></a>{% endif %}
 {% assign shown=shown | plus:1 %}{% assign seen=seen | append:slug %}
 {% endif %}{% endunless %}{% endfor %}
 </div>

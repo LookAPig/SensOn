@@ -25,6 +25,11 @@
       <div class="ac-banner__stage">
         {% for block in section.blocks %}
           {%- liquid
+            assign character_key = block.settings.name | handleize
+            assign profile = shop.metaobjects.senson_character[character_key]
+            assign card_name = profile.name.value | default: block.settings.name
+            assign card_image = profile.portrait.value | default: profile.avatar.value | default: block.settings.image
+            assign card_link = profile.system.url | default: block.settings.character_link
             assign initial_role = 'hidden'
             if section.blocks.size == 1 or forloop.index0 == 1
               assign initial_role = '0'
@@ -35,14 +40,14 @@
             endif
           -%}
           <article class="story-character" data-story-role="{{ initial_role }}" {{ block.shopify_attributes }}>
-            {% if block.settings.image != blank %}
-              {{ block.settings.image | image_url: width: 900 | image_tag: widths: '240,360,480,720,900', sizes: '(max-width: 749px) 55vw, 30vw', loading: 'lazy', class: 'ac-banner__portrait', alt: block.settings.name }}
+            {% if card_image != blank %}
+              {{ card_image | image_url: width: 900 | image_tag: widths: '240,360,480,720,900', sizes: '(max-width: 749px) 55vw, 30vw', loading: 'lazy', class: 'ac-banner__portrait', alt: card_name }}
             {% else %}
               {{ 'image' | placeholder_svg_tag: 'ac-banner__placeholder' }}
             {% endif %}
-            <div class="ac-banner__name">{{ block.settings.name | escape }}</div>
-            {% if block.settings.character_link != blank %}
-              <a class="ac-banner__card-link" href="{{ block.settings.character_link | escape }}" aria-label="{{ block.settings.name | escape }}"></a>
+            <div class="ac-banner__name">{{ card_name | escape }}</div>
+            {% if card_link != blank %}
+              <a class="ac-banner__card-link" href="{{ card_link | escape }}" aria-label="{{ card_name | escape }}"></a>
             {% endif %}
           </article>
         {% endfor %}
@@ -68,8 +73,8 @@
   #AICharacters-{{ section.id }} .ac-banner__background { position:absolute; inset:0; z-index:0; pointer-events:none; }
   #AICharacters-{{ section.id }} .ac-banner__background picture, #AICharacters-{{ section.id }} .ac-banner__background img { display:block; width:100%; height:100%; object-fit:cover; }
   #AICharacters-{{ section.id }} .ac-banner__background::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,var(--ac-overlay)); }
-  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); grid-template-areas:"copy visual" "actions visual"; grid-template-rows:auto minmax(min-content,1fr); column-gap:clamp(24px,4vw,70px); row-gap:24px; align-items:center; align-content:stretch; min-height:100vh; min-height:100svh; padding-block:12vh 10vh; padding-block:12svh 10svh; box-sizing:border-box; }
-  #AICharacters-{{ section.id }} .ac-banner__copy { grid-area:copy; min-width:0; align-self:start; }
+  #AICharacters-{{ section.id }} .ac-banner__inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr); grid-template-areas:"copy visual" "actions visual"; grid-template-rows:auto auto; column-gap:clamp(24px,4vw,70px); row-gap:24px; align-items:center; align-content:center; min-height:100vh; min-height:100svh; padding-block:12vh 10vh; padding-block:12svh 10svh; box-sizing:border-box; }
+  #AICharacters-{{ section.id }} .ac-banner__copy { grid-area:copy; min-width:0; align-self:end; }
   #AICharacters-{{ section.id }} .ac-banner__tag { margin:0 0 14px; font-size:24px; line-height:1.2; color:var(--ac-accent); font-weight:600; }
   #AICharacters-{{ section.id }} .ac-banner__title { margin:0; font-size:clamp(36px,3.8vw,54px); font-weight:500; line-height:1.12; letter-spacing:-.025em; color:#fff; overflow-wrap:break-word; }
   #AICharacters-{{ section.id }} .ac-banner__description { font-size:16px; line-height:1.45; color:rgba(255,255,255,.76); max-width:520px; margin-top:16px; }
@@ -95,9 +100,9 @@
   #AICharacters-{{ section.id }} .story-character:has(.ac-banner__card-link:hover) { border-color:var(--ac-accent); }
   #AICharacters-{{ section.id }} a:focus-visible, #AICharacters-{{ section.id }} button:focus-visible { outline:2px solid var(--ac-accent); outline-offset:4px; }
   @media(max-width:749px) {
-    #AICharacters-{{ section.id }} .ac-banner__inner { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "visual" "actions"; grid-template-rows:auto minmax(min-content,1fr) auto; padding-block:10vh 8vh; padding-block:10svh 8svh; gap:18px; }
+    #AICharacters-{{ section.id }} .ac-banner__inner { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "visual" "actions"; grid-template-rows:auto minmax(min-content,1fr) auto; padding-block:10vh 8vh; padding-block:10svh 8svh; gap:18px; align-content:stretch; }
     #AICharacters-{{ section.id }} .ac-banner__tag { font-size:14px; margin-bottom:12px; }
-    #AICharacters-{{ section.id }} .ac-banner__copy {text-align:center;}
+    #AICharacters-{{ section.id }} .ac-banner__copy {text-align:center;align-self:start;}
     #AICharacters-{{ section.id }} .ac-banner__description {margin-inline:auto;max-width:310px;}
     #AICharacters-{{ section.id }} .ac-banner__title { font-size:clamp(28px,8vw,38px); margin-bottom:0; }
     #AICharacters-{{ section.id }} .ac-banner__description { font-size:14px; line-height:1.35; margin-top:14px; }

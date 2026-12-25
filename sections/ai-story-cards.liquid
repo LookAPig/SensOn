@@ -3,7 +3,11 @@
   assign heading = section.settings.heading
   assign configured_count = 0
   for block in section.blocks
-    if block.settings.name != blank and block.settings.image != blank
+    assign lookup_key = block.settings.story_handle | default: block.settings.name | handleize
+    assign entry = shop.metaobjects.senson_interactive_story[lookup_key]
+    assign lookup_name = entry.title.value | default: block.settings.name
+    assign lookup_cover = entry.cover.value | default: block.settings.image
+    if lookup_name != blank and lookup_cover != blank
       assign configured_count = configured_count | plus: 1
     endif
   endfor
@@ -191,46 +195,54 @@
 
     <div class="grid">
       {% for block in section.blocks %}
-        {% if request.design_mode or block.settings.name != blank and block.settings.image != blank %}
-          {% assign story_key = block.settings.story_handle | default: block.settings.name | handleize %}
-          {% assign story = shop.metaobjects.senson_interactive_story[story_key] %}
+        {% assign story_key = block.settings.story_handle | default: block.settings.name | handleize %}
+        {% assign story = shop.metaobjects.senson_interactive_story[story_key] %}
+        {% assign card_name = story.title.value | default: block.settings.name %}
+        {% assign card_image = story.cover.value | default: block.settings.image %}
+        {% assign card_genre = story.label.value | default: story.genre.value | default: block.settings.genre %}
+        {% assign card_summary = story.summary.value | default: block.settings.description %}
+        {% assign profile = story.character.value %}
+        {% assign card_character = profile.name.value | default: story.character_name.value | default: block.settings.character %}
+        {% assign card_avatar = profile.avatar.value | default: story.character_avatar.value | default: profile.portrait.value | default: block.settings.character_avatar %}
+        {% assign card_profile = profile.system.url | default: story.profile_link.value | default: block.settings.character_link %}
+        {% if request.design_mode or card_name != blank and card_image != blank %}
           {% assign preview_excerpt = story.excerpt.value | default: block.settings.excerpt %}
           {% assign preview_audio = story.audio.value | default: block.settings.audio %}
           {% assign preview_duration = story.duration.value | default: block.settings.duration | default: 30 %}
           {% assign preview_continue = story.continue_link.value | default: block.settings.continue_link %}
-          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" data-is-card data-key="{{ story_key }}" data-name="{{ block.settings.name | escape }}" data-genre="{{ block.settings.genre | escape }}" data-cover="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width:1200 }}{% endif %}" data-excerpt="{{ preview_excerpt | escape }}" data-audio="{{ preview_audio | escape }}" data-duration="{{ preview_duration }}" data-continue="{{ preview_continue | escape }}" data-character="{{ block.settings.character | escape }}" data-avatar="{% if block.settings.character_avatar != blank %}{{ block.settings.character_avatar | image_url: width:240 }}{% endif %}" data-profile="{{ block.settings.character_link | escape }}" {{ block.shopify_attributes }}>
+          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" data-is-card data-key="{{ story_key }}" data-name="{{ card_name | escape }}" data-genre="{{ card_genre | escape }}" data-cover="{% if card_image != blank %}{{ card_image | image_url: width:1200 }}{% endif %}" data-excerpt="{{ preview_excerpt | escape }}" data-audio="{{ preview_audio | escape }}" data-duration="{{ preview_duration }}" data-continue="{{ preview_continue | escape }}" data-character="{{ card_character | escape }}" data-avatar="{% if card_avatar != blank %}{{ card_avatar | image_url: width:240 }}{% endif %}" data-profile="{{ card_profile | escape }}" {{ block.shopify_attributes }}>
             <div class="media">
               <div class="poster">
-                {% if block.settings.image != blank %}
-                  {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width:750px) 33vw, 85vw', alt: block.settings.name }}
+                {% if card_image != blank %}
+                  {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width:750px) 33vw, 85vw', alt: card_name }}
                 {% else %}
                   {{ 'image' | placeholder_svg_tag: 'placeholder' }}
                 {% endif %}
               </div>
               {% if preview_audio != blank or preview_excerpt != blank %}
-                <button class="play" type="button" data-is-preview="{{ story_key }}" aria-label="{{ section.settings.play_label | escape }}: {{ block.settings.name | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+                <button class="play" type="button" data-is-preview="{{ story_key }}" aria-label="{{ section.settings.play_label | escape }}: {{ card_name | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
               {% elsif request.design_mode %}<span class="play" aria-disabled="true">▶</span>{% endif %}
-              <button type="button" class="story-save" data-is-save="{{ story_key }}" aria-pressed="false" aria-label="Save {{ block.settings.name | escape }}">♡</button>
+              <button type="button" class="story-save" data-is-save="{{ story_key }}" aria-pressed="false" aria-label="Save {{ card_name | escape }}">♡</button>
             </div>
             <div class="body">
-              {% if block.settings.genre != blank %}<p class="role">{{ block.settings.genre | escape }}</p>{% elsif request.design_mode %}<p class="role">Genre · Episodes</p>{% endif %}
-              <h3 class="name">{{ block.settings.name | default: 'Story title' | escape }}</h3>
-              {% if block.settings.description != blank %}<p class="quote">{{ block.settings.description | escape | newline_to_br }}</p>{% elsif request.design_mode %}<p class="quote">Story introduction</p>{% endif %}
-              {% if block.settings.character != blank or block.settings.character_avatar != blank or request.design_mode %}
+              {% if card_genre != blank %}<p class="role">{{ card_genre | escape }}</p>{% elsif request.design_mode %}<p class="role">Genre · Episodes</p>{% endif %}
+              <h3 class="name">{{ card_name | default: 'Story title' | escape }}</h3>
+              {% if card_summary != blank %}<p class="quote">{{ card_summary | escape | newline_to_br }}</p>{% elsif request.design_mode %}<p class="quote">Story introduction</p>{% endif %}
+              {% if card_character != blank or card_avatar != blank or request.design_mode %}
               <div class="character-row">
-                {% if block.settings.character != blank or block.settings.character_avatar != blank %}
+                {% if card_character != blank or card_avatar != blank %}
                   {%- capture character_content -%}
-                    {%- if block.settings.character_avatar != blank -%}
-                      {{ block.settings.character_avatar | image_url: width: 96 | image_tag: loading: 'lazy', widths: '24,48,72,96', sizes: '24px', class: 'character-avatar', alt: '' }}
+                    {%- if card_avatar != blank -%}
+                      {{ card_avatar | image_url: width: 96 | image_tag: loading: 'lazy', widths: '24,48,72,96', sizes: '24px', class: 'character-avatar', alt: '' }}
                     {%- endif -%}
-                    {%- if block.settings.character != blank -%}
-                      <span class="character-name">{{ block.settings.character | escape }}</span>
+                    {%- if card_character != blank -%}
+                      <span class="character-name">{{ card_character | escape }}</span>
                     {%- endif -%}
                   {%- endcapture -%}
-                  {% if block.settings.character_link != blank %}
-                    <a class="followers" href="{{ block.settings.character_link | escape }}"{% if block.settings.character == blank %} aria-label="Related character"{% endif %}>{{ character_content }}</a>
+                  {% if card_profile != blank %}
+                    <a class="followers" href="{{ card_profile | escape }}"{% if card_character == blank %} aria-label="Related character"{% endif %}>{{ character_content }}</a>
                   {% else %}
-                    <span class="followers"{% if block.settings.character == blank %} role="img" aria-label="Related character"{% endif %}>{{ character_content }}</span>
+                    <span class="followers"{% if card_character == blank %} role="img" aria-label="Related character"{% endif %}>{{ character_content }}</span>
                   {% endif %}
                 {% elsif request.design_mode %}<span class="followers">Character</span>{% endif %}
               </div>

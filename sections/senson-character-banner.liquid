@@ -4,14 +4,17 @@
   if metaobject.story_genre.value != blank
     assign character_tag = character_tag | append: ' · ' | append: metaobject.story_genre.value
   endif
-  assign story_description = metaobject.story_description.value | escape | newline_to_br | default: section.settings.description
+  assign story_description = section.settings.description
+  if metaobject.story_description.value != blank
+    assign story_description = metaobject.story_description.value | escape | newline_to_br
+  endif
   assign primary_text = section.settings.primary_button_text
   assign chat_url = metaobject.chat_link.value | default: section.settings.secondary_button_link | default: 'https://app.senson.ai/'
   assign secondary_text = section.settings.secondary_button_text
   if metaobject.chat_link.value == blank
     assign secondary_text = 'senson_content.open_senson' | t
   endif
-  assign desktop_image = section.settings.desktop_image | default: metaobject.story_image.value | default: metaobject.background.value
+  assign desktop_image = metaobject.story_image.value | default: metaobject.background.value | default: section.settings.desktop_image
   assign mobile_image = section.settings.mobile_image | default: desktop_image
   assign phone_image = section.settings.phone_image
   assign mobile_description = section.settings.mobile_description | default: story_description

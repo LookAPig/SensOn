@@ -1,20 +1,23 @@
 {% liquid
-  if story != blank
-    assign name=story.title.value
-    assign cover=story.cover.value
-    assign mobile_cover=story.cover_mobile.value | default:cover
-    assign mood=story.genre.value
-    assign description=story.summary.value
-    assign profile=story.character.value
-    assign character=profile.name.value | default:story.character_name.value
-  else
-    assign name=block.settings.name
-    assign cover=block.settings.image
-    assign mobile_cover=block.settings.image_mobile | default:cover
-    assign mood=block.settings.mood
-    assign description=block.settings.description
-    assign character=block.settings.character
+  if story == blank and block != blank
+    assign lookup_key = block.settings.story_handle | default: block.settings.name | handleize
+    assign story = shop.metaobjects.senson_interactive_story[lookup_key]
+  elsif block == blank and story != blank
+    for candidate in section.blocks
+      assign lookup_key = candidate.settings.story_handle | default: candidate.settings.name | handleize
+      if lookup_key == story.system.handle
+        assign block = candidate
+        break
+      endif
+    endfor
   endif
+  assign name = story.title.value | default: block.settings.name
+  assign cover = story.cover.value | default: block.settings.image
+  assign mobile_cover = story.cover_mobile.value | default: block.settings.image_mobile | default: cover
+  assign mood = story.genre.value | default: block.settings.mood
+  assign description = story.summary.value | default: block.settings.description
+  assign profile = story.character.value
+  assign character = profile.name.value | default: story.character_name.value | default: block.settings.character
   assign key = story.system.handle | default: block.settings.story_handle | default: name | handleize
 %}
 <div class="is-hero" data-is-feature-slide{% if index != 0 %} hidden{% endif %} {{ block.shopify_attributes }}>

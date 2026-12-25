@@ -1,4 +1,13 @@
 {% liquid
+  if block == blank and profile != blank
+    for candidate in section.blocks
+      assign candidate_key = candidate.settings.name | handleize
+      if candidate_key == profile.system.handle
+        assign block = candidate
+        break
+      endif
+    endfor
+  endif
   assign name = profile.name.value | default: block.settings.name
   assign portrait = profile.portrait.value | default: block.settings.portrait
   assign tags = block.settings.tags
@@ -7,10 +16,10 @@
   assign chat_link = block.settings.chat_link
   assign profile_url = profile.system.url | default: block.settings.profile_link
   if profile != blank
-    assign tags = profile.tags.value | join: ', '
-    assign quote = profile.quote.value
-    assign audio = profile.audio.value
-    assign chat_link = profile.chat_link.value
+    assign tags = profile.tags.value | join: ", " | default: block.settings.tags
+    assign quote = profile.quote.value | default: block.settings.quote
+    assign audio = profile.audio.value | default: block.settings.audio
+    assign chat_link = profile.chat_link.value | default: block.settings.chat_link
   endif
 %}
           {%- assign normalized_tags = tags | replace: '，', ',' | replace: '、', ',' | replace: '；', ',' | replace: ';', ',' -%}

@@ -118,7 +118,9 @@
       {% assign name_key = block.settings.name | handleize | prepend: '|' | append: '|' %}
       {% if block.settings.name != blank and block.settings.portrait != blank %}
         {% unless seen contains name_key %}
-          {% render 'senson-related-profile-card', block: block, section: section %}
+          {% assign manual_handle = block.settings.name | handleize %}
+          {% assign manual_profile = shop.metaobjects.senson_character[manual_handle] %}
+          {% render 'senson-related-profile-card', profile: manual_profile, block: block, section: section %}
           {% assign shown = shown | plus: 1 %}
           {% assign seen = seen | append: name_key %}
           {% if shown >= display_count %}{% break %}{% endif %}

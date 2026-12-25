@@ -1,35 +1,34 @@
 {% liquid
-  if story != blank
-    assign name = story.title.value
-    assign cover = story.cover.value
-    assign mobile_cover = story.cover_mobile.value | default:cover
-    assign mood = story.genre.value
-    assign genre = story.label.value | default: mood
-    assign description = story.summary.value
-    assign profile = story.character.value
-    assign character = profile.name.value | default: story.character_name.value
-    assign avatar = profile.avatar.value | default: story.character_avatar.value | default: profile.portrait.value
-    assign excerpt = story.excerpt.value
-    assign audio = story.audio.value
-    assign duration = story.duration.value
-    assign continue_link = story.continue_link.value
-    assign character_link = profile.system.url | default: story.profile_link.value
-  else
-    assign name = block.settings.name
-    assign cover = block.settings.image
-    assign mobile_cover = block.settings.image_mobile | default:cover
-    assign mood = block.settings.mood | default: block.settings.genre | split: '·' | first | strip
-    assign genre = block.settings.genre
-    assign description = block.settings.description
-    assign character = block.settings.character
-    assign avatar = block.settings.character_avatar
-    assign excerpt = block.settings.excerpt
-    assign audio = block.settings.audio
-    assign duration = block.settings.duration
-    assign continue_link = block.settings.continue_link
-    assign character_link = block.settings.character_link
-    assign story_link = block.settings.story_link
+  if story == blank and block != blank
+    assign lookup_key = block.settings.story_handle | default: block.settings.name | handleize
+    assign story = shop.metaobjects.senson_interactive_story[lookup_key]
+  elsif block == blank and story != blank
+    for candidate in section.blocks
+      assign lookup_key = candidate.settings.story_handle | default: candidate.settings.name | handleize
+      if lookup_key == story.system.handle
+        assign block = candidate
+        break
+      endif
+    endfor
   endif
+  assign name = story.title.value | default: block.settings.name
+  assign cover = story.cover.value | default: block.settings.image
+  assign mobile_cover = story.cover_mobile.value | default: block.settings.image_mobile | default: cover
+  assign mood = story.genre.value | default: block.settings.mood
+  if mood == blank
+    assign mood = block.settings.genre | split: '·' | first | strip
+  endif
+  assign genre = story.label.value | default: block.settings.genre | default: mood
+  assign description = story.summary.value | default: block.settings.description
+  assign profile = story.character.value
+  assign character = profile.name.value | default: story.character_name.value | default: block.settings.character
+  assign avatar = profile.avatar.value | default: story.character_avatar.value | default: profile.portrait.value | default: block.settings.character_avatar
+  assign excerpt = story.excerpt.value | default: block.settings.excerpt
+  assign audio = story.audio.value | default: block.settings.audio
+  assign duration = story.duration.value | default: block.settings.duration
+  assign continue_link = story.continue_link.value | default: block.settings.continue_link
+  assign character_link = profile.system.url | default: story.profile_link.value | default: block.settings.character_link
+  assign story_link = block.settings.story_link
   assign key = story.system.handle | default: block.settings.story_handle | default: name | handleize
 %}
 <article class="card card--filled" data-is-card data-key="{{ key }}" data-mood="{{ mood | strip | downcase | escape }}" data-name="{{ name | escape }}" data-cover="{% if cover != blank %}{{ cover | image_url: width: 1200 }}{% endif %}" data-mobile-cover="{% if mobile_cover != blank %}{{ mobile_cover | image_url:width:900 }}{% endif %}" data-character="{{ character | escape }}" data-avatar="{% if avatar != blank %}{{ avatar | image_url: width: 240 }}{% endif %}" data-genre="{{ genre | escape }}" data-excerpt="{{ excerpt | escape }}" data-audio="{{ audio | escape }}" data-duration="{{ duration | default: 30 }}" data-continue="{{ continue_link | escape }}" data-profile="{{ character_link | escape }}" data-story-link="{{ story_link | escape }}" {{ block.shopify_attributes }}>
