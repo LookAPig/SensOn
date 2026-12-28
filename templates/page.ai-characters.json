@@ -325,27 +325,27 @@
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/01-discover.webp",
-            "subtitle": "Discover",
-            "title": "Pick a Character",
-            "description": "<p>Explore different personalities, discover their stories, and preview their opening lines to find someone who sparks your curiosity.</p>"
+            "subtitle": "Voice",
+            "title": "Voices You Can Feel",
+            "description": "<p>Hear the emotion behind every word, revisit the memories you’ve made, and create a connection that feels uniquely yours.</p>"
           }
         },
         "step_T4m9w9": {
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/02-preview.webp",
-            "subtitle": "Preview",
-            "title": "Try a Scene",
-            "description": "<p>Step into a story with a free excerpt and experience its atmosphere, emotion, and possibilities before starting a conversation.</p>"
+            "subtitle": "Memory",
+            "title": "Memories You Can Share",
+            "description": "<p>Your favorite nickname, your little secrets, and the moments you’ve shared. Meet a character who can remember what matters to you.</p>"
           }
         },
         "step_H9rGRe": {
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/03-interact.webp",
-            "subtitle": "Interact",
-            "title": "Say Something",
-            "description": "<p>Choose an opening message and continue in SensOn. Speak or type to shape the conversation and see where the story takes you.</p>"
+            "subtitle": "Interaction",
+            "title": "Stories You Can Shape",
+            "description": "<p>Say what you feel, follow your curiosity, or take an unexpected turn. Your choices shape the story as it unfolds.</p>"
           }
         }
       },
@@ -357,8 +357,8 @@
       "name": "How it works swiper",
       "settings": {
         "subtitle": "The SensOn Experience",
-        "title": "How It Works",
-        "description": "<p>From discovering a character to starting your first conversation, explore a world of interactive stories at your own pace.</p>",
+        "title": "More Than a Conversation",
+        "description": "<p>Hear the emotion behind every word, revisit the memories you’ve made, and create a connection that feels uniquely yours.</p>",
         "accent_color": "#f287ec",
         "desktop_padding_top": 72,
         "desktop_padding_bottom": 80,
