@@ -241,7 +241,8 @@ dialog:has(.storyReveal) #close{top:10px;right:13px;width:34px;height:34px;backg
 
 
 .resultHead{padding-top:12px}.resultHead h2{margin:6px auto 10px;font-size:clamp(25px,7.2vw,32px)}
-.pickList{display:grid;gap:10px;margin:16px 0 4px;max-height:48dvh;overflow:auto;overscroll-behavior:contain;padding:1px}
+.pickList{display:grid;gap:10px;margin:16px 0 4px;max-height:48dvh;overflow:auto;overscroll-behavior:contain;padding:1px;scrollbar-width:none}
+.pickList::-webkit-scrollbar,dialog::-webkit-scrollbar{display:none}
 .pickRow{border-radius:17px;background:#ffffff0b;box-shadow:inset 0 0 0 1px #fbcde51c;overflow:hidden}
 .pickRow:first-child{background:linear-gradient(117deg,#683959,#392443);box-shadow:inset 0 0 0 1px #ee9fca73}
 .pickLink{display:flex;align-items:stretch;text-align:left;min-height:86px}
@@ -354,4 +355,5 @@ dialog:has(.storyMenu) #close{top:14px;right:14px;width:36px;height:36px}
 .railAuto{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff29;background:#ffffff08;opacity:.6;flex:none}
 .railAuto svg{width:15px;height:15px}.railAuto:hover,.railAuto:focus-visible{opacity:1}
 .railAuto[hidden]{display:none}
+.railAuto:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;opacity:0}
 @media(max-width:850px){.railShell .castTools .pageArrow{width:34px;height:34px;opacity:.46}.railShell .castTools .prev{left:3px}.railShell .castTools .next{right:3px}.railAuto{width:29px;height:29px}}

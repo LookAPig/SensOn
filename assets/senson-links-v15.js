@@ -169,7 +169,7 @@ function queueRail(){
 }
 // Repeat the same ten cards on each side; recycle the scroll offset without a visible seam.
 const railWrap=rail.parentElement, autoButton=$('.railAuto');
-let cycle=0,railHover=false,railPointer=false,railAutoPaused=false,railVisible=true,railResumeAt=0,autoLast=0,autoCarry=0,autoFrame=0;
+let cycle=0,railPointer=false,railAutoPaused=false,railVisible=true,railResumeAt=0,autoLast=0,autoCarry=0,autoFrame=0;
 function railCycle(){const a=rail.children[0],b=rail.children[10];return a&&b?b.offsetLeft-a.offsetLeft:0}
 function syncRail(){
  const next=railCycle();if(!next)return;
@@ -182,7 +182,7 @@ function wrapRail(){
  if(x<cycle*.25){rail.scrollLeft=x+cycle}
  else if(x>cycle*1.75){rail.scrollLeft=x-cycle}
 }
-function delayRail(ms=5500){railResumeAt=performance.now()+ms;autoCarry=0}
+function delayRail(ms=2500){railResumeAt=performance.now()+ms;autoCarry=0}
 function scrolling(){
  wrapRail();
  if(manual&&touchRail.matches&&!visibleCards().includes(manual)){suppress=null;manual=null}
@@ -205,15 +205,13 @@ function updateAutoButton(){
 function autoRail(t){
  autoFrame=requestAnimationFrame(autoRail);
  const dt=Math.min(60,autoLast?t-autoLast:0);autoLast=t;
- const focused=railWrap.contains(document.activeElement)||document.activeElement===autoButton;
- if(reducedMotion.matches||railAutoPaused||railHover||railPointer||focused||dialog.open||document.hidden||!railVisible||manual||t<railResumeAt){autoCarry=0;return}
+ const focused=(railWrap.contains(document.activeElement)||document.activeElement===autoButton)&&document.activeElement.matches(':focus-visible');
+ if(reducedMotion.matches||railAutoPaused||railPointer||focused||dialog.open||document.hidden||!railVisible||manual||t<railResumeAt){autoCarry=0;return}
  autoCarry+=dt*.022;
  const shift=Math.floor(autoCarry);if(!shift)return;
  autoCarry-=shift;rail.scrollLeft+=shift;wrapRail()
 }
 autoButton.addEventListener('click',()=>{railAutoPaused=!railAutoPaused;delayRail(railAutoPaused?0:450);updateAutoButton();if(!railAutoPaused)autoButton.blur()});
-railWrap.addEventListener('mouseenter',()=>{railHover=true});
-railWrap.addEventListener('mouseleave',()=>{railHover=false;delayRail(1000)});
 rail.addEventListener('pointerdown',()=>{railPointer=true;delayRail()},{passive:true});
 window.addEventListener('pointerup',()=>{if(railPointer){railPointer=false;delayRail()}},{passive:true});
 window.addEventListener('pointercancel',()=>{if(railPointer){railPointer=false;delayRail()}},{passive:true});
