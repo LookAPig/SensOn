@@ -1,7 +1,7 @@
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const paths={
- left:'M19 12H4m6-6-6 6 6 6',
+ left:'M19 12H4m6-6-6 6 6 6',chevronLeft:'M15 5 8 12l7 7',chevronRight:'M9 5l7 7-7 7',
  out:'M5 19 19 5M6 5h13v13',arrow:'M3 12h18m-7-7 7 7-7 7', close:'M5 5l14 14M19 5 5 19',
  heart:'M12 21C9 18 2 14 2 8a5.3 5.3 0 0 1 10-2 5.3 5.3 0 0 1 10 2c0 6-7 10-10 13Z',
  stars:'M10 2Q11 11 19 12Q11 13 10 22Q9 13 1 12Q9 11 10 2M19 0Q19 5 24 5Q19 6 19 11Q18 6 14 5Q18 5 19 0M20 16Q20 19 23 19Q20 19 20 23Q19 19 16 19Q19 19 20 16',
@@ -491,19 +491,16 @@ let activeStory=0;
 const titleLines=[['After','Hours','#ffb3bf'],['The Crooked','Bow','#ffd29c'],['On Thin','Ice','#bfdeff'],['The Last','Train','#ffd3aa'],['The Last','Memory','#d5c4ff']];
 function storyMenu(){
  panel(`<div class="miniGame storyMenu" aria-roledescription="carousel" aria-label="Short films">
- <h2 id="title">Choose Your Story</h2>
+ <h2 id="title">Choose Your Story</h2><button class="storyAuto" aria-label="Pause automatic story rotation" aria-pressed="false"></button>
  <div class="storyStage">${films.map((f,i)=>{
  const [one,two,tint]=titleLines[i];
  return `<button class="posterBtn" style="--tint:${tint}" data-num="${i}">
  <img src="${f.poster}" alt="" draggable="false">
  <span class="credit"><small>${f.genre}</small><strong>${one}<em>${two}</em></strong><b>${f.p.name}</b></span></button>`
- }).join('')}</div>
- <div class="storyNav"><button class="goBack" aria-label="Previous story">${svg('left')}</button>
- <div class="pinSet">${films.map((f,i)=>`<button class="pin" aria-label="Show ${f.title}" data-num="${i}"></button>`).join('')}</div>
- <button class="goNext" aria-label="Next story">${svg('arrow')}</button></div>
+ }).join('')}<button class="storyEdge goBack" aria-label="Previous story">${svg('chevronLeft')}</button><button class="storyEdge goNext" aria-label="Next story">${svg('chevronRight')}</button></div>
  <button class="pill solid watchNow"></button><span class="srOnly" role="status" aria-live="polite"></span></div>`)
- const menu=$('.storyMenu'),stage=$('.storyStage'),posters=$$('.posterBtn'),pins=$$('.storyNav .pin'),watch=$('.watchNow'),total=films.length;
- function show(i){
+ const menu=$('.storyMenu'),stage=$('.storyStage'),posters=$$('.posterBtn'),watch=$('.watchNow'),total=films.length;
+ function show(i,announce=true){
   stage.scrollLeft=0;menu.scrollTop=0;
   activeStory=(i+total)%total;
   const f=films[activeStory],label=seen.has(activeStory)?'Replay':'Watch now';
@@ -514,20 +511,36 @@ function storyMenu(){
    btn.style.setProperty('--rel',rel);
    btn.setAttribute('aria-label',(rel?'Select ':'Play ')+films[n].title+' with '+films[n].p.name);
    btn.setAttribute('aria-hidden',String(Math.abs(rel)>1));
-   btn.tabIndex=rel===0?0:-1;
-   pins[n].setAttribute('aria-current',String(n===activeStory))
+   btn.tabIndex=rel===0?0:-1
   });
   watch.innerHTML=iconPlay+label+'<span>0:10</span>';
   watch.setAttribute('aria-label',label+' · '+f.title);
-  menu.querySelector('[role=status]').textContent=f.title+' with '+f.p.name+', '+(activeStory+1)+' of '+total
+  if(announce)menu.querySelector('[role=status]').textContent=f.title+' with '+f.p.name+', '+(activeStory+1)+' of '+total
  }
  show(activeStory);
  stage.onscroll=()=>{if(stage.scrollLeft)stage.scrollLeft=0};
- const step=d=>show(activeStory+d);
- watch.onclick=()=>filmPlayer(activeStory);
+ let autoStoryTimer=0,storyPaused=false;
+ const storyAuto=menu.querySelector('.storyAuto');
+ function updateStoryAuto(){
+  storyAuto.innerHTML=storyPaused?iconPlay:iconPause;
+  storyAuto.setAttribute('aria-label',storyPaused?'Start automatic story rotation':'Pause automatic story rotation');
+  storyAuto.setAttribute('aria-pressed',String(storyPaused))
+ }
+ function scheduleStory(ms=4500){
+  clearTimeout(autoStoryTimer);
+  if(!menu.isConnected||!dialog.open||storyPaused||reducedMotion.matches)return;
+  autoStoryTimer=setTimeout(()=>{
+   if(!menu.isConnected||!dialog.open)return;
+   if(!document.hidden&&!gesture&&!watch.matches(':hover')&&!(stage.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')))show(activeStory+1,false);
+   scheduleStory()
+  },ms)
+ }
+ updateStoryAuto();
+ storyAuto.onclick=()=>{storyPaused=!storyPaused;updateStoryAuto();scheduleStory()};
+ const step=d=>{show(activeStory+d);scheduleStory(6500)};
+ watch.onclick=()=>{clearTimeout(autoStoryTimer);filmPlayer(activeStory)};
  menu.querySelector('.goBack').onclick=()=>step(-1);
  menu.querySelector('.goNext').onclick=()=>step(1);
- pins.forEach((b,i)=>b.onclick=()=>show(i));
  const arrows=e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.metaKey)return;
   e.preventDefault();step(e.key==='ArrowRight'?1:-1);
@@ -537,8 +550,8 @@ function storyMenu(){
  menu.querySelector('.watchNow').focus({preventScroll:true});
  let gesture=null,block=false;
  stage.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  block=false;
+  if(!e.isPrimary||e.button!==0||e.target.closest('.storyEdge'))return;
+  scheduleStory(6500);block=false;
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,from:performance.now()}
  };
  stage.onpointermove=e=>{
@@ -553,7 +566,7 @@ function storyMenu(){
   const distance=Math.max(-1,Math.min(1,dx/posters[0].offsetWidth));
   posters.forEach(b=>{
    const x=Number(b.dataset.rel)+distance,abs=Math.abs(x);
-   b.style.transform='translateX('+(x*93)+'%) scale('+(1-Math.min(abs,1.5)*.15)+')';
+   b.style.transform='translateX('+(x*80)+'%) scale('+(1-Math.min(abs,1.5)*.15)+')';
    b.style.opacity=String(Math.max(0,1-abs*.18-Math.max(0,abs-1)*.7));
    b.style.zIndex=abs<.5?'3':abs<1.5?'2':'1'
   })
@@ -569,14 +582,15 @@ function storyMenu(){
  stage.onclick=e=>{
   if(block&&e.detail!==0){block=false;return}
   const b=e.target.closest('.posterBtn');if(!b)return;
-  const i=Number(b.dataset.num);if(i===activeStory)filmPlayer(i);else show(i)
+  const i=Number(b.dataset.num);if(i===activeStory){clearTimeout(autoStoryTimer);filmPlayer(i)}else{show(i);scheduleStory(6500)}
  };
  let wheelTime=0;
  stage.addEventListener('wheel',e=>{
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||Math.abs(e.deltaX)<3)return;
   e.preventDefault();
   const now=performance.now();if(now-wheelTime>190)step(Math.sign(e.deltaX));wheelTime=now
- },{passive:false})
+ },{passive:false});
+ scheduleStory()
 }
 function clock(t){return '0:'+String(Math.max(0,Math.floor(t))).padStart(2,'0')}
 let subsOn=true;

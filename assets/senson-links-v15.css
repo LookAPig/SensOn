@@ -317,7 +317,7 @@ dialog:has(.storyMenu) #close{top:14px;right:14px;width:36px;height:36px}
 .posterBtn:after{border:1px solid #ffe5e65e;background:#0e06144a;transition:background .4s}
 .posterBtn[data-rel="0"]{z-index:3;transform:translateX(0) scale(1);opacity:1;box-shadow:0 12px 36px #08040ac4}
 .posterBtn[data-rel="0"]:after{background:transparent}
-.posterBtn[data-rel="-1"],.posterBtn[data-rel="1"]{opacity:.82;z-index:2;transform:translateX(calc(var(--rel) * 93%)) scale(.85)}
+.posterBtn[data-rel="-1"],.posterBtn[data-rel="1"]{opacity:.82;z-index:2;transform:translateX(calc(var(--rel) * 80%)) scale(.85)}
 .posterBtn[data-rel="-2"]{transform:translateX(-170%) scale(.78)}
 .posterBtn[data-rel="-2"],.posterBtn[data-rel="2"]{transition:none;pointer-events:none}
 .storyStage.dragging .posterBtn{transition:none}
@@ -327,17 +327,11 @@ dialog:has(.storyMenu) #close{top:14px;right:14px;width:36px;height:36px}
 .credit strong{font:500 13.6cqw/1.03 PF,Georgia,serif;letter-spacing:-.045em}
 .credit em{display:block;font:italic 500 15cqw/1.06 PF,Georgia,serif;color:var(--tint);letter-spacing:-.055em}
 .credit b{font-size:4.6cqw;font-weight:500;color:#f6e7ed;letter-spacing:.04em}
-.storyNav{display:flex;justify-content:center;align-items:center;gap:9px;height:52px}
-.storyNav button{display:grid;place-items:center;height:42px;width:42px;border-radius:50%;color:#ffe2ee}
-.storyNav button:hover{background:#ffffff12}
-.storyNav .pin{width:21px}
-.storyNav .pin:before{content:'';background:#ffefff55;width:6px;height:6px;border-radius:12px;transition:width .35s,background .35s}
-.storyNav .pin[aria-current=true]:before{width:19px;background:#ffb3d3}
 .pinSet{display:flex}
-.panel .watchNow{width:min(82%,338px);min-height:48px;margin:0 auto;gap:9px;font-size:16px}
+.panel .watchNow{width:min(82%,338px);min-height:48px;margin:14px auto 0;gap:9px;font-size:16px}
 .watchNow svg{width:18px;stroke:none}.watchNow span{font-size:12px;letter-spacing:.03em;border-left:1px solid #59123647;padding-left:12px;margin-left:3px}
-@media(max-height:680px){.panel .storyMenu{padding:15px 0;--poster:min(61vw,34dvh)}.panel .storyMenu h2{margin-bottom:13px}.storyNav{height:43px}.panel .watchNow{min-height:43px}dialog:has(.storyMenu) #close{top:10px;right:9px;width:32px;height:32px}}
-@media(max-height:480px) and (orientation:landscape){dialog:has(.storyMenu){width:min(95vw,660px)}.panel .storyMenu{display:grid;grid-template-columns:57% 43%;grid-template-rows:1fr auto 1fr;align-items:center;--poster:46dvh;padding:4dvh 0}.storyStage{grid-area:1/1/4/2}.panel .storyMenu h2{align-self:end;margin:0 8px}.storyNav{grid-area:2/2;gap:1px}.panel .watchNow{align-self:start;padding:0 10px}}
+@media(max-height:680px){.panel .storyMenu{padding:15px 0;--poster:min(61vw,34dvh)}.panel .storyMenu h2{margin-bottom:13px}.panel .watchNow{min-height:43px}dialog:has(.storyMenu) #close{top:10px;right:9px;width:32px;height:32px}}
+@media(max-height:480px) and (orientation:landscape){dialog:has(.storyMenu){width:min(95vw,660px)}.panel .storyMenu{display:grid;grid-template-columns:57% 43%;grid-template-rows:1fr auto 1fr;align-items:center;--poster:46dvh;padding:4dvh 0}.storyStage{grid-area:1/1/4/2}.panel .storyMenu h2{align-self:end;margin:0 8px}.panel .watchNow{align-self:start;padding:0 10px}}
 .card[data-id="4"] .face img{object-position:50% 5%}
 .storyFromCast{display:flex;gap:9px;align-items:center;justify-content:center;border-radius:14px;background:#ffffff0d;color:#ffd2e9;min-height:45px;width:100%;font-size:14px;margin:12px auto 0}
 .storyFromCast svg{width:14px;fill:currentColor}
@@ -357,3 +351,35 @@ dialog:has(.storyMenu) #close{top:14px;right:14px;width:36px;height:36px}
 .railAuto[hidden]{display:none}
 .railAuto:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;opacity:0}
 @media(max-width:850px){.railShell .castTools .pageArrow{width:34px;height:34px;opacity:.46}.railShell .castTools .prev{left:3px}.railShell .castTools .next{right:3px}.railAuto{width:29px;height:29px}}
+
+/* Story selector: overlapping cards, edge chevrons and a compact CTA gap. */
+.storyStage .storyEdge{position:absolute;top:50%;transform:translateY(-50%);z-index:5;display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffe0ef45;border-radius:50%;background:#140a22a0;color:#fff;opacity:.65;backdrop-filter:blur(5px);transition:opacity .2s,background-color .2s}
+.storyStage .goBack{left:8px}.storyStage .goNext{right:8px}
+.storyStage .storyEdge:hover,.storyStage .storyEdge:focus-visible{opacity:1;background:#130b20e8}
+.storyStage .storyEdge svg,.railShell .pageArrow svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.storyAuto{position:absolute;top:16px;left:12px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:50%;color:#fff;background:#130b20a0;z-index:6}
+.storyAuto svg{width:14px;height:14px}
+.storyAuto:not(:focus-visible){width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;opacity:0;border:0;padding:0}
+@media(max-width:600px){.storyStage .storyEdge{width:34px;height:34px;opacity:.56}.storyStage .goBack{left:5px}.storyStage .goNext{right:5px}.panel .watchNow{margin-top:12px}}
+@media(max-height:480px) and (orientation:landscape){.panel .watchNow{margin:8px auto 0}}
+
+/* Focused, low-amplitude motion for the two game entrances and key CTAs. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes gamesArrival{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+ @keyframes gamesFanBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+ @keyframes gamesFilmBreathe{0%,100%{transform:translateY(-50%) rotate(10deg) scale(1)}50%{transform:translateY(-50%) rotate(7deg) scale(1.04)}}
+ @keyframes gamesCtaGlow{0%,100%{box-shadow:0 0 0 0 #ffd4e600}50%{box-shadow:0 0 14px 2px #ffd4e642}}
+ .bill{animation:gamesArrival .4s cubic-bezier(.16,1,.3,1) backwards}
+ .filmBill{animation-delay:.07s}
+ .bill .entry,.storyMenu .watchNow,.storyReveal .pill.solid,.pickRow:first-child .pickInfo b{animation:gamesCtaGlow 3.3s ease-in-out 2}
+ .filmBill .entry{animation-delay:.9s}
+ .bill .entry,.storyMenu .watchNow,.storyReveal .pill,.links a,header .web{transition:transform .14s cubic-bezier(.16,1,.3,1),filter .18s cubic-bezier(.16,1,.3,1)}
+ .bill:active .entry,.storyMenu .watchNow:active,.storyReveal .pill:active,.links a:active,header .web:active{transform:scale(.97)}
+ .bill:active .entry,.storyMenu .watchNow:active,.storyReveal .pill:active{animation-play-state:paused}
+ .railShell .pageArrow:active,.storyStage .storyEdge:active{transform:translateY(-50%) scale(.93)}
+ @media(hover:none),(pointer:coarse){
+  .fanArt{animation:gamesFanBreathe 6.6s ease-in-out infinite}
+  .filmArt{animation:gamesFilmBreathe 7.2s .7s ease-in-out infinite}
+  body:has(dialog[open]) .fanArt,body:has(dialog[open]) .filmArt,body:has(dialog[open]) .bill .entry{animation-play-state:paused}
+ }
+}
