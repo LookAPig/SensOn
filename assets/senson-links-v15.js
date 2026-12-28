@@ -299,7 +299,7 @@ function profile(i){
  };
  const v=$('.clip video'),b=$('.motionBtn');
  b.onclick=()=>{if(v===motion&&!v.paused)stopMotion();else playMotion(v,i,true)};
- if(!reducedMotion.matches)playMotion(v,i)
+ if(!reducedMotion.matches){v.preload="auto";v.autoplay=true;v.setAttribute("autoplay","");playMotion(v,i)}
 }
 document.addEventListener('click',event=>{
  const b=event.target.closest('[data-act]');if(!b)return;
