@@ -277,20 +277,24 @@ function silence(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMotion();player.pause()}else queueRail()});
 function profile(i){
  const p=cast[i],filmIndex=films.findIndex(f=>f.p.name===p.name);
- panel(`<div class="portrait clip"><img src="${p.image}" alt=""><video muted playsinline webkit-playsinline loop preload="none"></video><button class="circle motionBtn" aria-label="Play character clip">${iconPlay}</button></div>
- <div class="small">${p.tag}</div><h2 id="title">${p.name}</h2><p>${p.story}</p>
-
- ${filmIndex<0?'':`<button class="storyFromCast" data-act="openFilm" data-i="${filmIndex}">${iconPlay} Watch ${films[filmIndex].title} <time>0:10</time></button>`}
- ${p.sound?'<button class="voicePreview">'+svg('voice')+'<span>Hear '+short(p)+'</span></button>':''}
- ${cta(p,'profile')}`);
+ const hasStory=filmIndex>=0,hasVoice=Boolean(p.sound);
+ panel(`<div class="characterProfile">
+ <div class="portrait clip profileMedia"><img src="${p.image}" alt="${p.name}"><video muted playsinline webkit-playsinline loop preload="none"></video><button class="circle motionBtn" aria-label="Play character clip">${iconPlay}</button></div>
+ <div class="profileInfo">
+ <div class="profileIdentity"><div class="small">${p.tag}</div><h2 id="title">${p.name}</h2></div><p class="profileDescription">${p.story}</p>
+ ${hasStory||hasVoice?`<div class="profileActions ${hasStory&&hasVoice?'twoActions':'oneAction'}">
+ ${hasStory?`<button class="storyFromCast" data-act="openFilm" data-i="${filmIndex}" aria-label="Watch ${films[filmIndex].title}">${iconPlay}<span class="profileActionName"><span class="storyDesktop">${films[filmIndex].title}</span><span class="storyMobile">Watch Story</span></span><time>0:10</time></button>`:''}
+ ${hasVoice?`<button class="voicePreview" aria-label="Hear ${short(p)}">${svg('voice')}<span class="profileActionName">Hear ${short(p)}</span><small>Voice preview</small></button>`:''}
+ </div>`:''}
+ <div class="profilePrimary">${cta(p,'profile')}</div></div></div>`);
  const listen=$('.voicePreview');
  if(listen)listen.onclick=()=>{
   if(!player.paused){player.pause();return}
   const label=listen.querySelector('span');
   player.onerror=()=>label.textContent='Retry voice';
-  player.onplaying=()=>label.textContent='Pause voice';
-  player.onpause=player.onended=()=>label.textContent='Hear '+short(p);
-  if(!player.hasAttribute('src')||player.error)player.src=mediaURL(p.sound.split('/').pop());
+  player.onplaying=()=>{label.textContent='Pause voice';listen.setAttribute('aria-label','Pause voice')};
+  player.onpause=player.onended=()=>{label.textContent='Hear '+short(p);listen.setAttribute('aria-label','Hear '+short(p))};
+  if(!player.hasAttribute('src')||player.error)player.src=p.sound;
   player.play().catch(()=>{if(listen.isConnected)label.textContent='Retry voice'})
  };
  const v=$('.clip video'),b=$('.motionBtn');
@@ -539,6 +543,7 @@ function storyMenu(){
  storyAuto.onclick=()=>{storyPaused=!storyPaused;updateStoryAuto();scheduleStory()};
  const step=d=>{show(activeStory+d);scheduleStory(6500)};
  watch.onclick=()=>{clearTimeout(autoStoryTimer);filmPlayer(activeStory)};
+ watch.addEventListener("pointerdown",()=>scheduleStory(6500),{passive:true})
  menu.querySelector('.goBack').onclick=()=>step(-1);
  menu.querySelector('.goNext').onclick=()=>step(1);
  const arrows=e=>{
