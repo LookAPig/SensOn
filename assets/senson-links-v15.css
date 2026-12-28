@@ -190,7 +190,7 @@ dialog:has(.storyReveal) #close{top:10px;right:13px;width:34px;height:34px;backg
 .previewKey:after{content:'';position:absolute;inset:-5px}
 .previewKey svg,.motionBtn svg{width:17px;height:17px}
 .previewKey.live{background:#1b0c229e;color:#ffd2e9;border-color:#ffbadd}
-@media(min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.card:not(:hover):not(:focus-within):not(.needsTap) .previewKey{opacity:0}}
+@media(hover:hover) and (pointer:fine){.previewKey{transition:background .2s,transform .2s}.card:hover .previewKey{background:#160b24b8}.previewKey:hover{transform:scale(1.09)}}
 #rail .card{scroll-snap-align:center}
 @media(min-width:851px){#rail .card{scroll-snap-align:start}}
 @media(max-width:850px){.rail{scroll-padding-inline:0}.face:hover img{transform:none}}
