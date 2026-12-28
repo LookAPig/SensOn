@@ -83,7 +83,7 @@
           "type": "countdown",
           "settings": {
             "class_name": "pdp-off-show",
-            "text": "<strong>XMAS SPECIAL</strong>",
+            "text": "<strong>NEW YEAR SPECIAL</strong>",
             "background": "#ffffff",
             "text_color": "#000000",
             "expiration_date": "",
@@ -1076,7 +1076,7 @@
       "settings": {
         "product": "senson-s1-wellness-companion",
         "product_handle": "senson-s1-wellness-companion",
-        "badge_text": "Christmas Bouquet Price",
+        "badge_text": "New Year Special",
         "button_text": "Shop Now",
         "button_url": ""
       }
