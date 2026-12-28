@@ -7,6 +7,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+{%- if settings.favicon -%}<link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}"><link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">{%- endif -%}
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17091c"><link rel="canonical" href="{{ canonical_url | escape }}">
 <title>{{ page.title | escape }} · {{ shop.name | escape }}</title>
 {{ content_for_header }}
