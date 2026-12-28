@@ -273,27 +273,6 @@
   }
 </style>
 
-{% assign manual_count = 0 %}{% assign character_key = metaobject.system.handle | handleize %}
-{% for block in section.blocks %}{% assign owner = block.settings.character_handle | handleize %}{% if owner == character_key and block.settings.title != blank %}{% assign manual_count = manual_count | plus: 1 %}{% endif %}{% endfor %}
-{% assign chat_url = metaobject.chat_link.value | default: section.settings.app_link | default: 'https://app.senson.ai/' %}
-{% assign chat_label = section.settings.app_label %}
-{% if metaobject.chat_link.value != blank %}{% assign chat_label = section.settings.chat_label | append: ' ' | append: metaobject.name.value %}{% endif %}
-{% if manual_count > 0 or request.design_mode %}
-<senson-episode-player id="character-episodes-{{ section.id }}" class="scp_episodes">
-  <div class="container inner">
-    <div class="intro">
-      {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
-      <h2 class="section_title" id="character-first-episode">{{ section.settings.title | escape }}</h2>
-      {% if section.settings.description != blank %}<div class="section_description">{{ section.settings.description }}</div>{% endif %}
-    </div>
-    <div class="faq_list">
-      {% assign episode_index = 0 %}
-        {% for block in section.blocks %}{% assign owner = block.settings.character_handle | handleize %}{% if owner == character_key and block.settings.title != blank %}
-          {% render 'senson-episode-row', title: block.settings.title, summary: block.settings.summary, excerpt: block.settings.excerpt, audio: block.settings.audio, duration: block.settings.duration, locked: block.settings.requires_account, link: block.settings.continue_link, index: episode_index, section: section, block: block %}
-          {% assign episode_index = episode_index | plus: 1 %}{% endif %}{% endfor %}
-      {% if manual_count == 0 and request.design_mode %}<p>Add Episode blocks and assign the character handle.</p>{% endif %}
-    </div>
-  </div>
 {%- liquid
   assign main_story = metaobject.main_story.value
   if main_story == blank
@@ -307,6 +286,68 @@
     endfor
   endif
 -%}
+{% assign manual_count = 0 %}{% assign character_key = metaobject.system.handle | handleize %}
+{% for block in section.blocks %}{% assign owner = block.settings.character_handle | handleize %}{% if owner == character_key and block.settings.title != blank %}{% assign manual_count = manual_count | plus: 1 %}{% endif %}{% endfor %}
+{% assign chat_url = metaobject.chat_link.value | default: section.settings.app_link | default: 'https://app.senson.ai/' %}
+{% assign chat_label = section.settings.app_label %}
+{% if metaobject.chat_link.value != blank %}{% assign chat_label = section.settings.chat_label | append: ' ' | append: metaobject.name.value %}{% endif %}
+{% if main_story != blank or manual_count > 0 or request.design_mode %}
+<senson-episode-player id="character-episodes-{{ section.id }}" class="scp_episodes">
+  <div class="container inner">
+    <div class="intro">
+      {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 class="section_title" id="character-first-episode">{{ section.settings.title | escape }}</h2>
+      {% if section.settings.description != blank %}<div class="section_description">{{ section.settings.description }}</div>{% endif %}
+    </div>
+    <div class="faq_list">
+      {% if main_story != blank or manual_count > 0 %}
+        {% for episode_index in (0..2) %}
+          {%- liquid
+            assign manual = nil
+            assign match_index = 0
+            for candidate_block in section.blocks
+              assign owner = candidate_block.settings.character_handle | handleize
+              if owner == character_key and candidate_block.settings.title != blank
+                if match_index == episode_index
+                  assign manual = candidate_block
+                  break
+                endif
+                assign match_index = match_index | plus: 1
+              endif
+            endfor
+            assign episode_number = episode_index | plus: 1
+            assign generic_title = 'senson_content.episode_generic' | t: number: episode_number
+            assign ep_title = manual.settings.title | default: generic_title
+            assign ep_summary = manual.settings.summary
+            assign ep_excerpt = manual.settings.excerpt
+            assign ep_audio = manual.settings.audio
+            assign ep_duration = manual.settings.duration | default: 20
+            assign ep_link = manual.settings.continue_link | default: main_story.continue_link.value
+            assign ep_locked = false
+            case episode_index
+              when 0
+                assign ep_title = main_story.episode_one_title.value | default: ep_title
+                assign ep_excerpt = main_story.excerpt.value | default: ep_excerpt
+                assign ep_audio = main_story.audio.value | default: ep_audio
+                assign ep_duration = main_story.duration.value | default: ep_duration
+              when 1
+                assign ep_title = main_story.episode_two_title.value | default: ep_title
+                assign ep_excerpt = main_story.episode_two_excerpt.value | default: ep_excerpt
+                assign ep_audio = main_story.episode_two_audio.value | default: ep_audio
+                assign ep_duration = main_story.episode_two_duration.value | default: ep_duration
+              when 2
+                assign ep_title = main_story.episode_three_title.value | default: ep_title
+                assign ep_link = main_story.continue_link.value | default: ep_link
+                assign ep_excerpt = nil
+                assign ep_audio = nil
+                assign ep_locked = true
+            endcase
+          -%}
+          {% render 'senson-episode-row', title: ep_title, summary: ep_summary, excerpt: ep_excerpt, audio: ep_audio, duration: ep_duration, locked: ep_locked, link: ep_link, index: episode_index, section: section, block: manual %}
+        {% endfor %}
+      {% elsif request.design_mode %}<p>Add a main story or fallback Episode blocks.</p>{% endif %}
+    </div>
+  </div>
   {% assign modal_cover = main_story.cover.value | default: metaobject.story_image.value | default: metaobject.background.value %}
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
   <dialog class="senson-episode-dialog senson-player-dialog" aria-labelledby="episode-title-{{ section.id }}">
@@ -317,6 +358,7 @@
       <h2 class="modal-title" id="episode-title-{{ section.id }}" data-title></h2>
     </div>
     <div class="player-body">
+      <div class="is-episode-list" data-detail-episode-list role="group" aria-label="{{ 'senson_content.episodes' | t | escape }}"></div>
       <div data-preview>
         <div class="player-meta"><p data-mode></p><span data-line-count hidden></span></div>
         <div class="ep-line" data-line></div>
@@ -333,7 +375,7 @@
         <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
       </div>
       <div data-locked-panel hidden>
-        <div class="locked-message"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>{{ section.settings.locked_description | escape }}</p></div>
+        <div class="locked-message"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>{{ 'senson_content.register_continue' | t | escape }}</p></div>
         <div class="dialog-cta"><a class="button" data-unlock href="{{ chat_url | escape }}">{{ section.settings.app_label | escape }}</a>{% if metaobject.chat_link.value != blank %}<a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a>{% endif %}</div>
       </div>
     </div>
@@ -381,6 +423,7 @@ if (!customElements.get('senson-episode-player')) {
       const open = (index, autoplay=false) => {
         if(!items[index])return;
         const same = index===current;
+        this.querySelectorAll("[data-detail-episode]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.detailEpisode)===index)));
         if(!same){
           stop();
           current=index;const ep=items[index], locked=ep.dataset.locked==='true';
@@ -391,7 +434,7 @@ if (!customElements.get('senson-episode-player')) {
           $('[data-episode-kicker]').textContent={{ main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
           $('[data-preview]').hidden=locked; $('[data-locked-panel]').hidden=!locked;
           $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
-          $('[data-unlock]').textContent=ep.dataset.link?{{ section.settings.unlock_label | json }}:{{ section.settings.app_label | json }};
+          $('[data-unlock]').textContent={{ 'senson_content.unlock_episode_three' | t | json }};
           $('[data-mode]').textContent=hasAudio?{{ section.settings.audio_label | json }}:{{ section.settings.text_label | json }};
           $('[data-line]').hidden=!lines.length; $('[data-line-count]').hidden=!lines.length; $('[data-controls]').hidden=!hasAudio&&!lines.length;
           $('[data-no-preview]').hidden=hasAudio||lines.length>0; $('[data-transcript]').hidden=!lines.length;
@@ -407,6 +450,15 @@ if (!customElements.get('senson-episode-player')) {
         if(autoplay)play();
         if(items[index].dataset.locked!=='true')sticky.hidden=false;
       };
+      const episodeNav=$('[data-detail-episode-list]');
+      episodeNav.replaceChildren();
+      items.forEach((ep,i)=>{
+        const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');
+        const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');
+        const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;
+        const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+{{ 'senson_content.episode_locked' | t | json }}:{{ 'senson_content.free_preview' | t | json }};
+        btn.append(number,title,state);btn.addEventListener('click',()=>open(i,true),{signal});episodeNav.append(btn);
+      });
       this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode),true),{signal}));
       document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0,true)},{signal});
       $('[data-next]').addEventListener('click',()=>open(current+1,true),{signal});

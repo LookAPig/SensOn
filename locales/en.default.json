@@ -709,6 +709,7 @@
     "episodes": "Episodes",
     "unlock_episode_three": "Unlock Episode 3",
     "register_continue": "Create an account to continue this story in SensOn.",
-    "episode_locked": "Locked"
+    "episode_locked": "Locked",
+    "episode_generic": "Episode {{number}}"
   }
 }

@@ -36,16 +36,18 @@ customElements.define('interactive-story-library', class extends HTMLElement {
  openPreview(key){
   const c=this.byKey.get(key);if(!c)return;const d=c.dataset;
   this.open('preview',d.name,d.genre,matchMedia('(max-width:749px)').matches&&d.mobileCover?d.mobileCover:d.cover);
-  this.current=c;this.episodes=[{title:d.ep1Title||d.name,excerpt:d.excerpt,audio:d.audio,duration:d.duration,locked:false}];
-  if(d.ep2Title&&d.ep3Title){
-   this.episodes.push({title:d.ep2Title,excerpt:d.ep2Excerpt,audio:d.ep2Audio,duration:d.ep2Duration,locked:false},{title:d.ep3Title,locked:true,link:d.ep3Link});
+  this.current=c;
+  const episodeName=n=>this.text('episode_generic','Episode __NUMBER__').replace('__NUMBER__',String(n));
+  this.episodes=[{title:d.ep1Title||episodeName(1),excerpt:d.excerpt,audio:d.audio,duration:d.duration,locked:false}];
+  if(d.key!=='opening-line'){
+   this.episodes.push({title:d.ep2Title||episodeName(2),excerpt:d.ep2Excerpt,audio:d.ep2Audio,duration:d.ep2Duration,locked:false},{title:d.ep3Title||episodeName(3),locked:true,link:d.ep3Link});
   }
   const list=this.q('[data-is-episode-list]');list.hidden=this.episodes.length<2;list.replaceChildren();
   if(this.episodes.length>1)this.episodes.forEach((ep,i)=>{
    const btn=document.createElement('button');btn.type='button';btn.dataset.isEpisode=String(i);btn.setAttribute('aria-pressed','false');
    const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');
    const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.title;
-   const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):this.text('free_preview','Free preview');
+   const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):(ep.excerpt||ep.audio)?this.text('free_preview','Free preview'):this.text('unavailable','Preview unavailable');
    btn.append(number,title,state);list.append(btn);
   });
   const character=this.q('[data-is-open-character]');character.hidden=!d.character;
@@ -65,7 +67,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   this.q('[data-is-controls]').hidden=!playable;this.q('[data-is-details]').hidden=ep.locked||!this.lines.length;this.q('[data-is-details]').open=false;
   this.q('[data-is-transcript]').textContent=this.lines.join('\n');
   this.q('[data-is-status]').textContent=ep.locked?this.text('episode_locked','Locked'):this.hasAudio?this.text('audio_preview','Audio preview'):this.lines.length?this.text('text_preview','Timed text preview'):this.text('unavailable','Preview unavailable');
-  this.q('[data-is-line]').textContent=ep.locked?this.text('register_continue','Create an account to continue this story in SensOn.'):this.lines[0]||this.current.querySelector('[data-is-summary]')?.textContent||this.text('unavailable','Preview unavailable');
+  this.q('[data-is-line]').textContent=ep.locked?this.text('register_continue','Create an account to continue this story in SensOn.'):this.lines[0]||(this.hasAudio?this.current.querySelector('[data-is-summary]')?.textContent||this.text('audio_preview','Audio preview'):this.text('unavailable','Preview unavailable'));
   const a=this.q('[data-is-continue]');
   a.href=ep.locked?(ep.link||d.continue||'https://app.senson.ai/'):(d.storyLink||d.continue||'https://app.senson.ai/');
   a.textContent=ep.locked?this.text('unlock_episode_three','Unlock Episode 3'):d.storyLink?this.text('explore_story','Explore the story'):d.continue?this.text('continue_story','Continue the story'):this.text('open_senson','Open SensOn');

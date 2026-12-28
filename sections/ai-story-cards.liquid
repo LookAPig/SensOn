@@ -210,7 +210,7 @@
           {% assign preview_audio = story.audio.value | default: block.settings.audio %}
           {% assign preview_duration = story.duration.value | default: block.settings.duration | default: 30 %}
           {% assign preview_continue = story.continue_link.value | default: block.settings.continue_link %}
-          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" data-is-card {% render 'senson-story-episode-attributes', block: block %} data-key="{{ story_key }}" data-name="{{ card_name | escape }}" data-genre="{{ card_genre | escape }}" data-cover="{% if card_image != blank %}{{ card_image | image_url: width:1200 }}{% endif %}" data-excerpt="{{ preview_excerpt | escape }}" data-audio="{{ preview_audio | escape }}" data-duration="{{ preview_duration }}" data-continue="{{ preview_continue | escape }}" data-character="{{ card_character | escape }}" data-avatar="{% if card_avatar != blank %}{{ card_avatar | image_url: width:240 }}{% endif %}" data-profile="{{ card_profile | escape }}" {{ block.shopify_attributes }}>
+          <article class="card{% if section.settings.show_card_background %} card--filled{% endif %}" data-is-card {% render 'senson-story-episode-attributes', story: story, block: block %} data-key="{{ story_key }}" data-name="{{ card_name | escape }}" data-genre="{{ card_genre | escape }}" data-cover="{% if card_image != blank %}{{ card_image | image_url: width:1200 }}{% endif %}" data-excerpt="{{ preview_excerpt | escape }}" data-audio="{{ preview_audio | escape }}" data-duration="{{ preview_duration }}" data-continue="{{ preview_continue | escape }}" data-character="{{ card_character | escape }}" data-avatar="{% if card_avatar != blank %}{{ card_avatar | image_url: width:240 }}{% endif %}" data-profile="{{ card_profile | escape }}" {{ block.shopify_attributes }}>
             <div class="media">
               <div class="poster">
                 {% if card_image != blank %}
@@ -219,7 +219,7 @@
                   {{ 'image' | placeholder_svg_tag: 'placeholder' }}
                 {% endif %}
               </div>
-              {% if preview_audio != blank or preview_excerpt != blank %}
+              {% if card_name != blank %}
                 <button class="play" type="button" data-is-preview="{{ story_key }}" aria-label="{{ section.settings.play_label | escape }}: {{ card_name | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
               {% elsif request.design_mode %}<span class="play" aria-disabled="true">▶</span>{% endif %}
               <button type="button" class="story-save" data-is-save="{{ story_key }}" aria-pressed="false" aria-label="Save {{ card_name | escape }}">♡</button>

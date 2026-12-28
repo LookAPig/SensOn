@@ -685,6 +685,7 @@
     "episodes": "에피소드",
     "unlock_episode_three": "3화 잠금 해제",
     "register_continue": "계정을 만들고 SensOn에서 이야기의 다음 화를 만나보세요.",
-    "episode_locked": "잠김"
+    "episode_locked": "잠김",
+    "episode_generic": "{{number}}화"
   }
 }
