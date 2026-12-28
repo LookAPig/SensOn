@@ -124,7 +124,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         },
         "character_mqEcqx": {
@@ -135,7 +136,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         },
         "character_cxWewb": {
@@ -145,7 +147,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         },
         "character_Eg3kRB": {
@@ -155,7 +158,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         },
         "character_CxWJPk": {
@@ -165,7 +169,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         },
         "character_RaWV6W": {
@@ -175,7 +180,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         },
         "character_gdDHNq": {
@@ -185,7 +191,8 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": ""
+            "chat_link": "",
+            "profile_link": ""
           }
         }
       },
@@ -295,7 +302,7 @@
         "description_color": "#000000",
         "all_stories_label": "All stories",
         "all_stories_link": "/pages/interactive-stories",
-        "all_stories_background": "#F287EC",
+        "all_stories_background": "#f287ec",
         "all_stories_text_color": "#ffffff",
         "play_label": "Play preview",
         "pause_label": "Pause preview",
@@ -371,13 +378,6 @@
             "answer": "<p>SensOn is a private AI companion experience built around interactive fantasy, voice and choice. Browse characters, guide the conversation and return to companions that remember your preferences.</p>"
           }
         },
-        "faq_YgUHyH": {
-          "type": "faq",
-          "settings": {
-            "question": "What Kind of Stories Can I Explore With AI Characters?",
-            "answer": "<p>Discover a range of experiences, from slow-burn romance and everyday encounters to fantasy and mystery. Each character brings their own personality, backstory, and way of connecting with you.</p>"
-          }
-        },
         "faq_MxQYyz": {
           "type": "faq",
           "settings": {
@@ -390,13 +390,6 @@
           "settings": {
             "question": "Can I Choose How the Story Unfolds?",
             "answer": "<p>Yes. Each story begins with a setting and an opening scenario, but your words, choices, and responses influence how the interaction develops. You can guide the conversation in the direction that feels right for you.</p>"
-          }
-        },
-        "faq_RETcww": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I Chat With AI Characters by Text or Voice?",
-            "answer": "<p>Yes. SensOn supports both text and voice interactions, allowing you to choose how you connect with your AI companions based on your mood and preferences.</p>"
           }
         },
         "faq_WEf3R9": {
@@ -423,10 +416,8 @@
       },
       "block_order": [
         "faq_dCWCj7",
-        "faq_YgUHyH",
         "faq_MxQYyz",
         "faq_jxtDFf",
-        "faq_RETcww",
         "faq_WEf3R9",
         "faq_8KreNB",
         "faq_we4KGp"
@@ -449,6 +440,7 @@
     },
     "how_it_work_banner_P6By9c": {
       "type": "how-it-work-banner",
+      "disabled": true,
       "name": "How it works banner",
       "settings": {
         "allow_transparent_header": true,
@@ -472,18 +464,6 @@
         "secondary_button_link": "https://apps.apple.com/us/app/senson/id6755462239",
         "secondary_button_scroll_target": "control-1",
         "secondary_button_scroll_custom": ""
-      },
-      "disabled": true
-    },
-    "sticky_bar_npmUjc": {
-      "type": "sticky-bar",
-      "name": "Sticky Bar",
-      "settings": {
-        "product": "senson-s1-wellness-companion",
-        "product_handle": "senson-s1-wellness-companion",
-        "badge_text": "Limited Time Price",
-        "button_text": "Shop Now",
-        "button_url": ""
       }
     },
     "content_footer": {
@@ -507,6 +487,17 @@
         "mobile_height": "710px",
         "padding_desktop": 96,
         "padding_mobile": 64
+      }
+    },
+    "sticky_bar_npmUjc": {
+      "type": "sticky-bar",
+      "name": "Sticky Bar",
+      "settings": {
+        "product": "senson-s1-wellness-companion",
+        "product_handle": "senson-s1-wellness-companion",
+        "badge_text": "Limited Time Price",
+        "button_text": "Shop Now",
+        "button_url": ""
       }
     }
   },
