@@ -464,7 +464,7 @@ function showMatch(id){
  <div class="pairSky" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✦</i><i>✧</i></div>
  <div class="pairLabel">SensOn AI · ${historyVotes.length} / 10</div>
  <h2 id="title">It’s a <em>Match!</em></h2>
- <div class="portraitRing"><img alt="${p.name}" src="${p.image}"><b>${svg('heart')}</b></div>
+ <a class="portraitRing" target="_blank" rel="noopener" aria-label="Chat with ${p.name}" href="${linkFor(p,'swipe_match')}"><img alt="${p.name}" src="${p.image}"><b>${svg('heart')}</b></a>
  <strong>${p.name}</strong><p>${openers[id]}</p>
  <a target="_blank" rel="noopener" class="pill solid" href="${linkFor(p,'swipe_match')}">${svg('chat')} Chat with ${short(p)}</a>
  <button data-act="continueSwipe" class="continueSwipe">Keep swiping</button></div>`)

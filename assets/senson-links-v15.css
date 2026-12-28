@@ -525,11 +525,12 @@ dialog:has(.swipeStage) .intro{padding-left:5px}
 .panel .swipeStage{width:min(100%,370px,46dvh);height:auto;margin:13px auto 0}
 .swipeStage:before{display:none}
 .swipeSheet{background:#17101e;border-radius:0}
-.swipeSheet>img,.swipeSheet>.hiddenFace{mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
-.swipeSheet:after{background:linear-gradient(0deg,#17101e 0%,#17101ed9 12%,#17101e57 34%,transparent 60%),linear-gradient(180deg,#17101e 0%,transparent 15%),linear-gradient(90deg,#17101e 0%,transparent 12%,transparent 88%,#17101e 100%);box-shadow:none}
+.swipeSheet:after{background:linear-gradient(0deg,#17101e 0%,#17101ed9 12%,#17101e57 34%,transparent 60%),linear-gradient(180deg,#17101e 0,transparent 20px),linear-gradient(90deg,#17101e 0,transparent 14px,transparent calc(100% - 14px),#17101e 100%);box-shadow:none}
 .swipeStage .statusRow{position:absolute;z-index:3;top:12px;left:55px;right:12px;min-height:35px;margin:0;padding:0 9px;gap:9px;background:#160d1e5c;border-radius:20px;color:#fff;pointer-events:none}
 .swipeStage .statusRow .pips{gap:4px}
 .swipeStage .statusRow span{white-space:nowrap;font-size:12px;font-weight:600}
 .swipeStage .pips i{background:#ffffff47;height:3px}
 .swipeStage .pips .yes{background:#ff92c8}.swipeStage .pips .no{background:#9e94c7}.swipeStage .pips .now{background:#fff}
 @media(max-width:360px),(max-height:650px){.swipeStage .statusRow{top:10px;left:49px;right:10px;min-height:32px;gap:6px;padding-inline:7px}}
+.connection a.portraitRing{display:block;text-decoration:none;cursor:pointer}
+@media(hover:hover) and (pointer:fine){.connection a.portraitRing:hover{filter:brightness(1.09)}}
