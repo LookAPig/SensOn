@@ -83,8 +83,9 @@ const iconPause='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16
 let motion=null,scrollRaf=0,waitForCard=0,queued=null,manual=null,suppress=null,requestNo=0;
 const touchRail=matchMedia('(hover:none), (pointer:coarse), (max-width:850px)');
 const listCards=()=>Array.from(rail.children).filter(e=>!e.hidden);
-rail.innerHTML=[0,1,2,3,4,5,6,7,8,9].map(id=>{
- const p=cast[id];return '<article class="card" data-id="'+id+'"><button class="face" data-act="profile" data-i="'+id+'"><img src="'+p.image+'" alt=""><video muted playsinline webkit-playsinline loop preload="none" aria-hidden="true"></video><span class="caption"><strong>'+p.name+'</strong><span>'+p.tag+'</span></span></button><button type="button" class="previewKey" aria-label="Play '+p.name+' preview">'+iconPlay+'</button></article>'
+rail.innerHTML=Array.from({length:30},(_,i)=>i).map(i=>{
+ const id=i%10, duplicate=i<10||i>=20;
+ const p=cast[id];return '<article class="card" data-id="'+id+'"'+(duplicate?' aria-hidden="true"':'')+'><button '+(duplicate?'tabindex="-1" ':'')+'class="face" data-act="profile" data-i="'+id+'"><img src="'+p.image+'" alt=""><video muted playsinline webkit-playsinline loop preload="none" aria-hidden="true"></video><span class="caption"><strong>'+p.name+'</strong><span>'+p.tag+'</span></span></button><button type="button" '+(duplicate?'tabindex="-1" ':'')+'class="previewKey" aria-label="Play '+p.name+' preview">'+iconPlay+'</button></article>'
 }).join('');
 function cancelWait(){
  clearTimeout(waitForCard);waitForCard=0;queued=null
@@ -146,7 +147,7 @@ function visibleCards(){
 }
 function updateRail(){
  scrollRaf=0;
- $('.prev').disabled=rail.scrollLeft<2;$('.next').disabled=rail.scrollLeft+rail.clientWidth+2>=rail.scrollWidth;
+ $('.prev').disabled=false;$('.next').disabled=false;
  if(dialog.open||document.hidden){cancelWait();return}
  const shown=visibleCards(),candidate=shown[0]||null;
  if(manual&&shown.includes(manual))return;
@@ -166,16 +167,87 @@ function updateRail(){
 function queueRail(){
  if(!scrollRaf)scrollRaf=requestAnimationFrame(updateRail)
 }
+// Repeat the same ten cards on each side; recycle the scroll offset without a visible seam.
+const railWrap=rail.parentElement, autoButton=$('.railAuto');
+let cycle=0,railHover=false,railPointer=false,railAutoPaused=false,railVisible=true,railResumeAt=0,autoLast=0,autoCarry=0,autoFrame=0;
+function railCycle(){const a=rail.children[0],b=rail.children[10];return a&&b?b.offsetLeft-a.offsetLeft:0}
+function syncRail(){
+ const next=railCycle();if(!next)return;
+ const ratio=cycle?rail.scrollLeft/cycle:1;
+ cycle=next;rail.scrollLeft=ratio*cycle;
+}
+function wrapRail(){
+ if(!cycle)return;
+ const x=rail.scrollLeft;
+ if(x<cycle*.25){rail.scrollLeft=x+cycle}
+ else if(x>cycle*1.75){rail.scrollLeft=x-cycle}
+}
+function delayRail(ms=5500){railResumeAt=performance.now()+ms;autoCarry=0}
 function scrolling(){
- cancelWait();
- if(manual&&touchRail.matches){suppress=null;manual=null}
+ wrapRail();
+ if(manual&&touchRail.matches&&!visibleCards().includes(manual)){suppress=null;manual=null}
  queueRail()
 }
 function movePage(by){
  const cards=listCards(),a=cards[0],b=cards[1];if(!b)return;
  const step=b.getBoundingClientRect().left-a.getBoundingClientRect().left;
- rail.scrollBy({left:by*step*Math.max(1,Math.round(rail.clientWidth/step)),behavior:reducedMotion.matches?'instant':'smooth'})
+ delayRail();
+ // Move one visible card per click; both directions remain available.
+ rail.scrollBy({left:by*step,behavior:reducedMotion.matches?'instant':'smooth'})
 }
+function updateAutoButton(){
+ const paused=railAutoPaused||reducedMotion.matches;
+ autoButton.innerHTML=paused?iconPlay:iconPause;
+ autoButton.setAttribute('aria-label',paused?'Start automatic scrolling':'Pause automatic scrolling');
+ autoButton.setAttribute('aria-pressed',String(paused));
+ autoButton.hidden=reducedMotion.matches
+}
+function autoRail(t){
+ autoFrame=requestAnimationFrame(autoRail);
+ const dt=Math.min(60,autoLast?t-autoLast:0);autoLast=t;
+ const focused=railWrap.contains(document.activeElement)||document.activeElement===autoButton;
+ if(reducedMotion.matches||railAutoPaused||railHover||railPointer||focused||dialog.open||document.hidden||!railVisible||manual||t<railResumeAt){autoCarry=0;return}
+ autoCarry+=dt*.022;
+ const shift=Math.floor(autoCarry);if(!shift)return;
+ autoCarry-=shift;rail.scrollLeft+=shift;wrapRail()
+}
+autoButton.addEventListener('click',()=>{railAutoPaused=!railAutoPaused;delayRail(railAutoPaused?0:450);updateAutoButton();if(!railAutoPaused)autoButton.blur()});
+railWrap.addEventListener('mouseenter',()=>{railHover=true});
+railWrap.addEventListener('mouseleave',()=>{railHover=false;delayRail(1000)});
+rail.addEventListener('pointerdown',()=>{railPointer=true;delayRail()},{passive:true});
+window.addEventListener('pointerup',()=>{if(railPointer){railPointer=false;delayRail()}},{passive:true});
+window.addEventListener('pointercancel',()=>{if(railPointer){railPointer=false;delayRail()}},{passive:true});
+// Mouse dragging complements native touch and trackpad scrolling.
+let railDrag=null,blockRailClick=false;
+rail.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||e.button!==0)return;
+ railDrag={id:e.pointerId,x:e.clientX,last:e.clientX,active:false};
+});
+rail.addEventListener('pointermove',e=>{
+ if(!railDrag||e.pointerId!==railDrag.id)return;
+ if(!railDrag.active&&Math.abs(e.clientX-railDrag.x)>7){
+  railDrag.active=true;rail.setPointerCapture(e.pointerId);rail.classList.add('railDragging');
+ }
+ if(railDrag.active){e.preventDefault();rail.scrollLeft-=e.clientX-railDrag.last;wrapRail()}
+ railDrag.last=e.clientX;
+});
+function finishRailDrag(){
+ if(!railDrag)return;
+ if(railDrag.active){blockRailClick=true;setTimeout(()=>{blockRailClick=false},0)}
+ rail.classList.remove('railDragging');railDrag=null;
+}
+rail.addEventListener('pointerup',finishRailDrag);
+rail.addEventListener('pointercancel',finishRailDrag);
+rail.addEventListener('lostpointercapture',finishRailDrag);
+window.addEventListener('pointerup',finishRailDrag);
+rail.addEventListener('click',e=>{if(blockRailClick){e.stopImmediatePropagation();e.preventDefault()}},true);
+rail.addEventListener('dragstart',e=>e.preventDefault());
+rail.addEventListener('wheel',()=>delayRail(),{passive:true});
+railWrap.addEventListener('focusout',()=>delayRail());
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{railVisible=e[0]?.isIntersecting??true},{threshold:.15}).observe(rail);
+if('ResizeObserver' in window)new ResizeObserver(syncRail).observe(rail);
+reducedMotion.addEventListener?.('change',updateAutoButton);
+updateAutoButton();syncRail();delayRail(1200);autoFrame=requestAnimationFrame(autoRail);
 for(const card of rail.children){
  const video=card.querySelector('video'),id=+card.dataset.id,key=card.querySelector('.previewKey');
  key.onclick=()=>{
