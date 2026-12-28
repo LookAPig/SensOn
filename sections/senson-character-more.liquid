@@ -284,7 +284,8 @@
         {% render 'senson-character-story-row', character:c, section:section, card_key:'more-story', card_title:c.more_story_title.value, card_image:related_image, card_summary:c.more_story_description.value, card_excerpt:more_excerpt, card_audio:c.more_story_audio.value, card_duration:c.more_story_duration.value, card_link:c.more_story_link.value %}
       {% endif %}
       {% if c.quote.value != blank %}
-      <article class="card card--filled" data-is-card data-key="opening-line" data-name="{{ opening_title | escape }}" data-genre="{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if opening_image != blank %}{{ opening_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ c.quote.value | escape }}" data-audio="{{ c.audio.value | escape }}" data-duration="5" data-continue="{{ c.chat_link.value | escape }}">
+      {% capture opening_video %}{% render 'senson-video-src', video: c.preview_video.value, manual_video: nil, url: c.audio.value %}{% endcapture %}{% assign opening_video = opening_video | strip %}
+      <article class="card card--filled" data-is-card data-key="opening-line" data-name="{{ opening_title | escape }}" data-genre="{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}" data-cover="{% if opening_image != blank %}{{ opening_image | image_url:width:1000 }}{% endif %}" data-excerpt="{{ c.quote.value | escape }}" data-video="{{ opening_video | escape }}" data-duration="5" data-continue="{{ c.chat_link.value | escape }}">
         {% if opening_image != blank %}
           <div class="media mini-media">
             {{ opening_image | image_url: width: 720 | image_tag: loading:'lazy', widths:'160,240,360,480,720', sizes:'(max-width:749px) 112px, 220px', alt:c.name.value }}
@@ -295,10 +296,9 @@
           <p class="role">{{ section.settings.opening_label | escape }} · {{ c.name.value | escape }}</p>
           <h3 class="name"><button class="more-preview-title" type="button" data-is-preview="opening-line">{{ opening_title | escape }}</button></h3>
           <p class="quote" data-is-summary>{{ c.quote.value | escape }}</p>
-          {% if c.audio.value != blank and opening_image == blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview" style="margin-top:12px;width:100%"></audio>{% endif %}
           {% if c.chat_link.value != blank %}<div class="mini-action">{% render 'button',content:section.settings.chat_button_label,href:c.chat_link.value,style:'outline',text_color:section.settings.outline_text_color,class:'mini-cta' %}</div>{% endif %}
         </div>
-        <button class="more-row-play" type="button" data-is-preview="opening-line" aria-label="Play opening line"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M3 10v4m4-8v12m5-14v16m5-13v10m4-7v4"/></svg></button>
+        <button class="more-row-play" type="button" data-is-preview="opening-line" aria-label="Watch character preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       </article>
       {% endif %}
     </div>

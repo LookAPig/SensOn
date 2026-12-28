@@ -204,7 +204,7 @@
       </div>
       <div class="profile-copy">
         {% if c.bio.value != blank %}<p class="quote">{{ c.bio.value | escape | newline_to_br }}</p>{% endif %}
-        {% if c.audio.value != blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview"></audio>{% endif %}
+        {% capture profile_video %}{% render 'senson-video-src', video: c.preview_video.value, manual_video: nil, url: c.audio.value %}{% endcapture %}{% assign profile_video = profile_video | strip %}{% if profile_video != blank %}<video controls playsinline preload="none" src="{{ profile_video | escape }}" aria-label="{{ 'senson_content.video_preview' | t | escape }}" style="width:100%;max-height:360px;object-fit:contain;margin-top:16px"></video>{% endif %}
         {% if c.opening_prompt.value != blank and chat == blank %}<p class="prompt">“{{ c.opening_prompt.value | escape }}”</p>{% endif %}
         <div class="actions">
           {% render 'button',content:label,href:destination,style:'solid',background:section.settings.cta_background,text_color:section.settings.cta_text_color,class:'character-primary' %}

@@ -7,13 +7,12 @@
 </div><div class="is-dialog-body">
 <div data-is-preview-panel>
 <div class="is-episode-list" data-is-episode-list role="group" aria-label="{{ 'senson_content.episodes' | t | escape }}" hidden></div>
-<p data-is-status></p><div class="is-reader" data-is-line></div>
-<div class="is-playline" data-is-controls><button class="is-play" type="button" data-is-toggle aria-label="{{ 'senson_content.play' | t | escape }}" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-play-icon><path d="M8 5v14l11-7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-is-pause-icon hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><input type="range" min="0" max="1000" value="0" data-is-progress aria-label="{{ 'senson_content.preview_progress' | t | escape }}"><span class="is-time" data-is-time>0:00 / 0:00</span></div>
+<div class="short-video-stage"><img data-is-video-poster alt="" class="short-video-poster" hidden><video class="senson-short-video" data-is-player controls playsinline preload="none" hidden></video><div class="short-video-notice" data-is-video-notice></div></div><p data-is-status></p><div class="is-reader" data-is-line></div>
 <details class="is-excerpt" data-is-details><summary>{{ 'senson_content.read_excerpt' | t }}</summary><p data-is-transcript style="white-space:pre-line"></p></details>
 <button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
 <a class="is-continue" data-is-continue href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a>
 </div>
 <div data-is-list-panel hidden><p>{{ 'senson_content.saved_browser' | t }}</p><div class="is-saved-list" data-is-saved-list></div></div>
 <div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a></div>
-</div><audio data-is-player preload="metadata"></audio>
+</div>
 </dialog>

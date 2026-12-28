@@ -321,6 +321,8 @@
             assign ep_summary = manual.settings.summary
             assign ep_excerpt = manual.settings.excerpt
             assign ep_audio = manual.settings.audio
+            assign ep_video = nil
+            assign manual_video = manual.settings.video
             assign ep_duration = manual.settings.duration | default: 20
             assign ep_link = manual.settings.continue_link | default: main_story.continue_link.value
             assign ep_locked = false
@@ -329,28 +331,33 @@
                 assign ep_title = main_story.episode_one_title.value | default: ep_title
                 assign ep_excerpt = main_story.excerpt.value | default: ep_excerpt
                 assign ep_audio = main_story.audio.value | default: ep_audio
+                assign ep_video = main_story.episode_one_video.value
                 assign ep_duration = main_story.duration.value | default: ep_duration
               when 1
                 assign ep_title = main_story.episode_two_title.value | default: ep_title
                 assign ep_excerpt = main_story.episode_two_excerpt.value | default: ep_excerpt
                 assign ep_audio = main_story.episode_two_audio.value | default: ep_audio
+                assign ep_video = main_story.episode_two_video.value
                 assign ep_duration = main_story.episode_two_duration.value | default: ep_duration
               when 2
                 assign ep_title = main_story.episode_three_title.value | default: ep_title
                 assign ep_link = main_story.continue_link.value | default: ep_link
                 assign ep_excerpt = nil
                 assign ep_audio = nil
+                assign ep_video = nil
+                assign manual_video = nil
                 assign ep_locked = true
             endcase
           -%}
-          {% render 'senson-episode-row', title: ep_title, summary: ep_summary, excerpt: ep_excerpt, audio: ep_audio, duration: ep_duration, locked: ep_locked, link: ep_link, index: episode_index, section: section, block: manual %}
+          {% capture ep_video_url %}{% render 'senson-video-src', video: ep_video, manual_video: manual_video, url: ep_audio %}{% endcapture %}{% assign ep_video_url = ep_video_url | strip %}
+          {% render 'senson-episode-row', title: ep_title, summary: ep_summary, excerpt: ep_excerpt, video: ep_video_url, duration: ep_duration, locked: ep_locked, link: ep_link, index: episode_index, section: section, block: manual %}
         {% endfor %}
       {% elsif request.design_mode %}<p>Add a main story or fallback Episode blocks.</p>{% endif %}
     </div>
   </div>
-  {% assign modal_cover = main_story.cover.value | default: metaobject.story_image.value | default: metaobject.background.value %}
+  {% assign modal_cover = main_story.cover_mobile.value | default: main_story.cover.value | default: metaobject.story_image.value | default: metaobject.background.value %}
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
-  <dialog class="senson-episode-dialog senson-player-dialog" aria-labelledby="episode-title-{{ section.id }}">
+  <dialog class="senson-episode-dialog senson-player-dialog short-drama-dialog" aria-labelledby="episode-title-{{ section.id }}">
     <div class="player-header">
       {% if modal_cover != blank %}{{ modal_cover | image_url: width: 1360 | image_tag: class:'player-cover',widths:'480,720,960,1360',sizes:'(max-width:749px) 95vw,680px',loading:'eager',alt:'' }}{% endif %}
       <button class="close" type="button" aria-label="{{ 'senson_content.close' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -358,19 +365,12 @@
       <h2 class="modal-title" id="episode-title-{{ section.id }}" data-title></h2>
     </div>
     <div class="player-body">
+      <div class="short-video-stage">{% if modal_cover != blank %}{{ modal_cover | image_url:width:900 | image_tag: class:'short-video-poster', alt:'', loading:'lazy' }}{% endif %}<video class="senson-short-video" controls playsinline preload="none" hidden {% if modal_cover != blank %}poster="{{ modal_cover | image_url:width:900 }}"{% endif %}></video><div class="short-video-notice" data-video-notice></div></div>
       <div class="is-episode-list" data-detail-episode-list role="group" aria-label="{{ 'senson_content.episodes' | t | escape }}"></div>
       <div data-preview>
         <div class="player-meta"><p data-mode></p><span data-line-count hidden></span></div>
         <div class="ep-line" data-line></div>
-        <audio preload="metadata" hidden></audio>
-        <div class="ep-controls" data-controls>
-          <button type="button" data-play aria-label="{{ 'senson_content.play' | t | escape }}" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-play-icon><path d="M8 4.5v15l12-7.5z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-pause-icon hidden><path d="M6 5h4.5v14H6zm7.5 0H18v14h-4.5z"/></svg>
-          </button>
-          <div class="ep-progress"><input type="range" min="0" max="20" step="0.1" value="0" aria-label="{{ 'senson_content.preview_progress' | t | escape }}"><span class="ep-time" data-time>0:00 / 0:20</span></div>
-        </div>
-        <p data-no-preview hidden>{{ section.settings.unavailable_label | escape }}</p>
+        <p data-no-preview hidden>{{ 'senson_content.video_unavailable' | t | escape }}</p>
         <details data-transcript><summary>{{ section.settings.transcript_label | escape }}</summary><p data-full-text></p></details>
         <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
       </div>
@@ -395,87 +395,43 @@ if (!customElements.get('senson-episode-player')) {
       const signal = this.abort.signal;
       const $ = s => this.querySelector(s);
       const items = [...this.querySelectorAll('[data-episode-data]')];
-      const dialog = $('dialog'), audio = $('audio'), slider = $('input[type=range]'), sticky = $('[data-sticky]');
-      if (!items.length || !dialog) return;
-      const positions = new Map();
-      let current = -1, position = 0, duration = 20, lines = [], playing = false, timer = 0, hasAudio = false, mode = '';
-      let lastTick = 0;
-      const format = n => {n = Math.max(0,Math.floor(n || 0)); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
-      const render = () => {
-        if (hasAudio && Number.isFinite(audio.duration)) {position=audio.currentTime;duration=audio.duration}
-        slider.max=duration; slider.value=position; slider.style.setProperty('--ep-progress',Math.max(0,Math.min(100,position/Math.max(duration,1)*100))+'%');
-        $('[data-time]').textContent=format(position)+' / '+format(duration);
-        $('[data-sticky-time]').textContent='Ep. '+(current+1)+' · '+format(position)+' / '+format(duration);
-        if(lines.length){const lineIndex=Math.min(lines.length-1,Math.floor(position/Math.max(1,duration)*lines.length));$('[data-line]').textContent=lines[lineIndex];$('[data-line-count]').textContent='Line '+(lineIndex+1)+' of '+lines.length;}else{$('[data-line-count]').textContent='';}
-        for (const el of [$('[data-play]'),$('[data-sticky-play]')]) {let p=el.querySelector('[data-play-icon]'),q=el.querySelector('[data-pause-icon]');if(p&&q){p.toggleAttribute('hidden',playing);q.toggleAttribute('hidden',!playing);el.setAttribute('aria-pressed',String(playing))}else el.textContent=playing?'Ⅱ':'▶';el.setAttribute('aria-label',playing?'Pause':'Play')}
-        if(current>=0) positions.set(current,position);
-      };
-      const stop = () => {clearInterval(timer);timer=0;playing=false;audio.pause();render()};
-      const pause = () => stop();
-      const play = () => {
-        if(current<0 || items[current].dataset.locked==='true' || (!hasAudio&&!lines.length))return;
-        if(position>=duration){position=0;if(hasAudio)audio.currentTime=0}
-        if(hasAudio){audio.play().catch(()=>{playing=false;render()});return}
-        playing=true;lastTick=performance.now();
-        clearInterval(timer);timer=setInterval(()=>{const now=performance.now();position=Math.min(duration,position+(now-lastTick)/1000);lastTick=now;if(position>=duration)stop();else render()},100);render()
-      };
-      const toggle = () => {if(playing)pause();else play()};
-      const open = (index, autoplay=false) => {
+      const dialog = $('dialog'), video = $('video'), sticky = $('[data-sticky]');
+      if (!items.length || !dialog || !video) return;
+      let current=-1,trigger=null;
+      const availableLabel={{ 'senson_content.video_preview' | t | json }}, unavailableLabel={{ 'senson_content.video_unavailable' | t | json }}, lockedLabel={{ 'senson_content.episode_locked' | t | json }};
+      const open=(index)=>{
         if(!items[index])return;
-        const same = index===current;
-        this.querySelectorAll("[data-detail-episode]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.detailEpisode)===index)));
-        if(!same){
-          stop();
-          current=index;const ep=items[index], locked=ep.dataset.locked==='true';
-          duration=Math.max(1,Number(ep.dataset.duration)||20);position=positions.get(index)||0;
-          lines = [...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').split('\n').map(t=>t.trim()).filter(Boolean);
-          hasAudio=!locked&&!!ep.dataset.audio;
-          dialog.querySelector('[data-title]').textContent=ep.dataset.title; $('[data-sticky-title]').textContent=ep.dataset.title;
-          $('[data-episode-kicker]').textContent={{ main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
-          $('[data-preview]').hidden=locked; $('[data-locked-panel]').hidden=!locked;
-          $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
-          $('[data-unlock]').textContent={{ 'senson_content.unlock_episode_three' | t | json }};
-          $('[data-mode]').textContent=hasAudio?{{ section.settings.audio_label | json }}:{{ section.settings.text_label | json }};
-          $('[data-line]').hidden=!lines.length; $('[data-line-count]').hidden=!lines.length; $('[data-controls]').hidden=!hasAudio&&!lines.length;
-          $('[data-no-preview]').hidden=hasAudio||lines.length>0; $('[data-transcript]').hidden=!lines.length;
-          $('[data-full-text]').textContent=lines.join('\n');
-          audio.hidden=true;
-          if(hasAudio){audio.src=ep.dataset.audio;audio.load()}else{audio.removeAttribute('src');audio.load()}
-          $('[data-next]').hidden=index>=items.length-1;
-          if(index<items.length-1) $('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
-          sticky.hidden=locked; $('[data-sticky-play]').hidden=!hasAudio&&!lines.length;
-          render();
-        }
+        if(!dialog.open)trigger=document.activeElement;
+        video.pause();video.removeAttribute('src');current=index;
+        const ep=items[index], locked=ep.dataset.locked==='true', playable=!locked&&!!ep.dataset.video;
+        this.querySelectorAll('[data-detail-episode]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.detailEpisode)===index)));
+        $('[data-title]').textContent=ep.dataset.title; 
+        $('[data-episode-kicker]').textContent={{ main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
+        $('[data-preview]').hidden=locked;$('[data-locked-panel]').hidden=!locked;
+        $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
+        $('[data-unlock]').textContent={{ 'senson_content.unlock_episode_three' | t | json }};
+        $('[data-mode]').textContent=playable?availableLabel:unavailableLabel;
+        const lines=[...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
+        $('[data-transcript]').hidden=!lines||locked;$('[data-transcript]').open=false;$('[data-full-text]').textContent=lines;
+        $('[data-line]').hidden=playable||!lines;$('[data-line]').textContent=lines.split('\n')[0]||'';
+        $('[data-no-preview]').hidden=playable||!!lines;
+        $('[data-next]').hidden=index>=items.length-1;
+        if(index<items.length-1)$('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
+        video.hidden=!playable;const poster=$('.short-video-poster');if(poster)poster.hidden=playable;
+        const notice=$('[data-video-notice]');notice.hidden=playable;notice.textContent=locked?'🔒 '+lockedLabel:unavailableLabel;
+        if(playable)video.src=ep.dataset.video;video.load();sticky.hidden=true;
         if(!dialog.open)dialog.showModal();
-        if(autoplay)play();
-        if(items[index].dataset.locked!=='true')sticky.hidden=false;
       };
-      const episodeNav=$('[data-detail-episode-list]');
-      episodeNav.replaceChildren();
-      items.forEach((ep,i)=>{
-        const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');
-        const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');
-        const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;
-        const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+{{ 'senson_content.episode_locked' | t | json }}:{{ 'senson_content.free_preview' | t | json }};
-        btn.append(number,title,state);btn.addEventListener('click',()=>open(i,true),{signal});episodeNav.append(btn);
-      });
-      this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode),true),{signal}));
-      document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0,true)},{signal});
-      $('[data-next]').addEventListener('click',()=>open(current+1,true),{signal});
+      const episodeNav=$('[data-detail-episode-list]');episodeNav.replaceChildren();
+      items.forEach((ep,i)=>{const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+lockedLabel:ep.dataset.video?{{ 'senson_content.free_preview' | t | json }}:unavailableLabel;btn.append(number,title,state);btn.addEventListener('click',()=>open(i),{signal});episodeNav.append(btn)});
+      this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode)),{signal}));
+      document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0)},{signal});
+      $('[data-next]').addEventListener('click',()=>open(current+1),{signal});
       $('.close').addEventListener('click',()=>dialog.close(),{signal});
-      dialog.addEventListener('close',()=>pause(),{signal});
-      $('[data-play]').addEventListener('click',toggle,{signal});
-      $('[data-sticky-play]').addEventListener('click',toggle,{signal});
-      $('[data-sticky-open]').addEventListener('click',()=>open(current),{signal});
-      $('[data-sticky-close]').addEventListener('click',()=>{pause();sticky.hidden=true},{signal});
-      slider.addEventListener('input',()=>{position=Number(slider.value);if(hasAudio)audio.currentTime=position;render()},{signal});
-      audio.addEventListener('loadedmetadata',()=>{audio.currentTime=Math.min(positions.get(current)||0,audio.duration||0);render()},{signal});
-      audio.addEventListener('timeupdate',render,{signal});
-      audio.addEventListener('play',()=>{playing=true;render()},{signal});
-      audio.addEventListener('pause',()=>{playing=false;render()},{signal});
-      audio.addEventListener('ended',()=>{playing=false;render()},{signal});
-      audio.addEventListener('error',()=>{if(!hasAudio)return;hasAudio=false;stop();$('[data-mode]').textContent=lines.length?{{ section.settings.text_label | json }}:{{ section.settings.unavailable_label | json }};$('[data-controls]').hidden=!lines.length;$('[data-no-preview]').hidden=!!lines.length;$('[data-sticky-play]').hidden=!lines.length;},{signal});
-      this.cleanup=()=>{clearInterval(timer);audio.pause();this.abort.abort();this.abort=null};
+      dialog.addEventListener('close',()=>{video.pause();sticky.hidden=true;if(trigger?.isConnected)trigger.focus()},{signal});
+      video.addEventListener('error',()=>{if(!video.getAttribute('src'))return;video.hidden=true;const poster=$('.short-video-poster');if(poster)poster.hidden=false;$('[data-video-notice]').hidden=false;$('[data-video-notice]').textContent=unavailableLabel;$('[data-mode]').textContent=unavailableLabel;},{signal});
+      video.addEventListener('play',()=>document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()}),{signal});
+      this.cleanup=()=>{video.pause();this.abort.abort();this.abort=null};
     }
     disconnectedCallback(){if(this.cleanup)this.cleanup();else if(this.abort){this.abort.abort();this.abort=null}}
   });
@@ -552,8 +508,8 @@ if (!customElements.get('senson-episode-player')) {
     {
       "type": "text",
       "id": "audio_label",
-      "label": "Audio preview label",
-      "default": "Audio preview"
+      "label": "Video preview label",
+      "default": "Free video preview"
     },
     {
       "type": "text",
@@ -669,10 +625,11 @@ if (!customElements.get('senson-episode-player')) {
           "id": "excerpt",
           "label": "Text preview (one line per paragraph)"
         },
+        {"type":"video","id":"video","label":"Episode video"},
         {
           "type": "url",
           "id": "audio",
-          "label": "Audio preview URL"
+          "label": "Video URL (optional)"
         },
         {
           "type": "range",

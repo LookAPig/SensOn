@@ -664,6 +664,8 @@
     }
   },
   "senson_content": {
+    "video_preview": "Free video preview",
+    "video_unavailable": "Video coming soon",
     "my_list": "My list",
     "characters": "Characters",
     "stories": "Stories",

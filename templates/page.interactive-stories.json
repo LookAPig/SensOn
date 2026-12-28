@@ -14,7 +14,7 @@
       "settings": {
         "title": "Interactive Stories",
         "eyebrow": "Editor's pick",
-        "preview_label": "Play preview",
+        "preview_label": "Watch preview",
         "save_label": "Save",
         "list_label": "My list",
         "browse_label": "Browse all stories",
@@ -44,7 +44,7 @@
           "settings": {
             "name": "The Last Train",
             "image": "shopify://shop_images/02-The-Last-Train-1917x815.webp",
-            "genre": "Slow burn · Free excerpt",
+            "genre": "Slow burn · 3 episodes",
             "mood": "Slow burn",
             "character": "Alex",
             "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
@@ -61,7 +61,7 @@
           "settings": {
             "name": "Until September",
             "image": "shopify://shop_images/03-Until-September-1917x815.webp",
-            "genre": "Romance · Free excerpt",
+            "genre": "Romance · 3 episodes",
             "mood": "Romance",
             "character": "Kai",
             "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
@@ -107,7 +107,7 @@
         "categories": "Romance, Slow burn, Mystery, Sci-fi, Fantasy",
         "all_label": "All",
         "empty_label": "No stories match this mood yet.",
-        "preview_label": "Play preview"
+        "preview_label": "Watch preview"
       },
       "blocks": {
         "dinner_with_cal": {
@@ -140,7 +140,7 @@
           "settings": {
             "name": "The Last Train",
             "image": "shopify://shop_images/02-The-Last-Train.webp",
-            "genre": "Slow burn · Free excerpt",
+            "genre": "Slow burn · 3 episodes",
             "mood": "Slow burn",
             "character": "Alex",
             "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
@@ -157,7 +157,7 @@
           "settings": {
             "name": "Until September",
             "image": "shopify://shop_images/03-Until-September.webp",
-            "genre": "Romance · Free excerpt",
+            "genre": "Romance · 3 episodes",
             "mood": "Romance",
             "character": "Kai",
             "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
@@ -292,8 +292,8 @@
         "q2": {
           "type": "faq",
           "settings": {
-            "question": "Which stories can I preview?",
-            "answer": "<p>Browse by mood and choose a story with a text or audio preview. Available excerpts can be enjoyed on this page; additional content and access depend on the story and your account.</p>"
+            "question": "Which stories can I watch for free?",
+            "answer": "<p>Choose a short drama by mood. Watch the first two available episodes for free, then create an account to continue to Episode 3 in SensOn.</p>"
           }
         },
         "q3": {
@@ -320,7 +320,7 @@
         "accent_color": "#f287ec",
         "tag": "Your Mood. Your Fantasy. Your Rhythm.",
         "title": "Ready To Meet The Fantasy That Meets You Back?",
-        "description": "<p>Start exploring personalized AI companions and interactive voice stories today.</p>",
+        "description": "<p>Start exploring personalized AI companions and interactive stories today.</p>",
         "button_text": "Start Free Trial",
         "button_link": "https://app.senson.ai/?utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction",
         "button_border_color": "#f287ec",

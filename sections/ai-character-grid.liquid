@@ -129,6 +129,9 @@
       #CharacterGrid-{{ section.id }} .acg__page-button {min-width:26px;height:30px;padding:3px 5px;}
     }
   {% endif %}
+
+#CharacterGrid-{{ section.id }} .acg__preview{z-index:2}#CharacterGrid-{{ section.id }} .acg__media:has(video[data-acg-video]) .acg__tag-stack{z-index:3}
+#CharacterGrid-{{ section.id }} .acg__filter[hidden]{display:none!important}
 {% endstyle %}
 <script>
 if (!customElements.get('ai-character-grid')) {
@@ -139,8 +142,9 @@ if (!customElements.get('ai-character-grid')) {
       const opts = {signal:this.controller.signal};
       const filters = [...this.querySelectorAll('[data-acg-filter]')];
       const cards = [...this.querySelectorAll('[data-acg-card]')];
+      filters.forEach(btn=>{const key=btn.dataset.acgFilter;if(key==='all')return;const count=cards.filter(c=>c.dataset.tags.split(',').map(t=>t.trim().toLowerCase()).includes(key)).length;btn.hidden=count<2;});
       const empty = this.querySelector('[data-acg-empty]');
-      const audios = [...this.querySelectorAll('[data-acg-audio]')];
+      const audios = [...this.querySelectorAll('[data-acg-video]')];
       const pagination = this.querySelector('[data-acg-pagination]');
       const numbers = this.querySelector('[data-acg-pages]');
       const prev = this.querySelector('[data-acg-prev]');
@@ -155,7 +159,7 @@ if (!customElements.get('ai-character-grid')) {
         const matched = getMatches(), size = getSize(), pageCount = Math.ceil(matched.length / size);
         page = Math.min(Math.max(1,page),Math.max(1,pageCount));
         const visible = new Set(matched.slice((page-1)*size,page*size));
-        cards.forEach(card=>{card.hidden=!visible.has(card);if(card.hidden)card.querySelector('audio')?.pause();});
+        cards.forEach(card=>{card.hidden=!visible.has(card);if(card.hidden)card.querySelector('video')?.pause();});
         if(empty)empty.hidden=matched.length>0;
         if(pagination)pagination.hidden=pageCount<=1;
         if(prev)prev.disabled=page<=1;
@@ -192,7 +196,7 @@ if (!customElements.get('ai-character-grid')) {
         const btn=audio.parentElement.querySelector('[data-acg-preview]');
         const label=btn.querySelector('[data-acg-label]');
         const icon=btn.querySelector('[data-acg-icon]');
-        const sync=()=>{const active=!audio.paused&&!audio.ended;btn.setAttribute('aria-pressed',String(active));label.textContent=active?btn.dataset.pauseLabel:btn.dataset.playLabel;icon.textContent=active?'Ⅱ':'▶';};
+        const sync=()=>{const active=!audio.paused&&!audio.ended;audio.style.visibility=active?'visible':'hidden';btn.setAttribute('aria-pressed',String(active));label.textContent=active?btn.dataset.pauseLabel:btn.dataset.playLabel;icon.textContent=active?'Ⅱ':'▶';};
         btn.addEventListener('click',async()=>{
           if(!audio.paused){audio.pause();return;}
           audios.forEach(other=>{if(other!==audio)other.pause();});
@@ -202,7 +206,7 @@ if (!customElements.get('ai-character-grid')) {
       });
       this.addEventListener('shopify:block:select',e=>applyFilter('all',e.target.closest?.('[data-acg-card]')),opts);
     }
-    disconnectedCallback(){this.querySelectorAll('audio').forEach(a=>a.pause());this.controller?.abort();this.controller=null;}
+    disconnectedCallback(){this.querySelectorAll('video').forEach(a=>a.pause());this.controller?.abort();this.controller=null;}
   });
 }
 </script>
@@ -316,11 +320,12 @@ if (!customElements.get('ai-character-grid')) {
           "id": "quote",
           "label": "Opening line"
         },
+        {"type":"video","id":"video","label":"Preview video"},
         {
           "type": "url",
           "id": "audio",
-          "label": "Voice preview URL",
-          "info": "Direct URL to an audio file (MP3, WAV or OGG). Leave empty to hide Preview."
+          "label": "Video URL (optional)",
+          "info": "Optional MP4/WebM link."
         },
         {
           "type": "url",

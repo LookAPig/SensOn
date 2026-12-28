@@ -34,7 +34,7 @@
         <h1>{{ c.name.value | escape }}</h1>
         <div class="scp-tags">{% for tag in c.tags.value %}<span>{{ tag | escape }}</span>{% endfor %}</div>
         {% if c.quote.value != blank %}<p class="scp-line">{{ c.quote.value | escape }}</p>{% endif %}
-        {% if c.audio.value != blank %}<audio controls preload="none" src="{{ c.audio.value | escape }}" aria-label="Voice preview"></audio>{% endif %}
+        {% capture profile_video %}{% render 'senson-video-src', video: c.preview_video.value, manual_video: nil, url: c.audio.value %}{% endcapture %}{% assign profile_video = profile_video | strip %}{% if profile_video != blank %}<video controls playsinline preload="none" src="{{ profile_video | escape }}" aria-label="{{ 'senson_content.video_preview' | t | escape }}" style="width:100%;max-height:360px;object-fit:contain;margin-top:16px"></video>{% endif %}
         <p class="scp-copy">{{ c.bio.value | escape | newline_to_br }}</p>
         <div class="scp-actions">
           {% if app != blank %}<a class="scp-btn" href="{{ app | escape }}">{% if c.chat_link.value != blank %}Chat with {{ c.name.value | escape }}{% else %}Open SensOn{% endif %}</a>{% endif %}

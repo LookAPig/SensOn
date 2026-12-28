@@ -1,0 +1,12 @@
+{%- liquid
+ assign clip = video | default: manual_video
+ assign mp4 = clip.sources | where: 'format', 'mp4' | first
+ if mp4 != blank
+   echo mp4.url
+ elsif url != blank
+   assign path = url | split: '?' | first | downcase
+   if path contains '.mp4' or path contains '.webm' or path contains '.mov' or path contains '.m4v'
+     echo url
+   endif
+ endif
+-%}

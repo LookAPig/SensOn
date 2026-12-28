@@ -1,7 +1,9 @@
+{% assign ep1_url = story.audio.value | default: block.settings.audio %}{% assign ep2_url = story.episode_two_audio.value | default: block.settings.episode_two_audio %}{% capture ep1_video %}{% render 'senson-video-src', video: story.episode_one_video.value, manual_video: block.settings.video, url: ep1_url %}{% endcapture %}{% assign ep1_video = ep1_video | strip %}
+{% capture ep2_video %}{% render 'senson-video-src', video: story.episode_two_video.value, manual_video: block.settings.episode_two_video, url: ep2_url %}{% endcapture %}{% assign ep2_video = ep2_video | strip %}
  data-ep1-title="{{ story.episode_one_title.value | default: block.settings.episode_one_title | escape }}"
  data-ep2-title="{{ story.episode_two_title.value | default: block.settings.episode_two_title | escape }}"
  data-ep2-excerpt="{{ story.episode_two_excerpt.value | default: block.settings.episode_two_excerpt | escape }}"
- data-ep2-audio="{{ story.episode_two_audio.value | default: block.settings.episode_two_audio | escape }}"
+ data-video="{{ ep1_video | escape }}" data-ep2-video="{{ ep2_video | escape }}"
  data-ep2-duration="{{ story.episode_two_duration.value | default: block.settings.episode_two_duration | default: 20 }}"
  data-ep3-title="{{ story.episode_three_title.value | default: block.settings.episode_three_title | escape }}"
  data-ep3-link="{{ story.continue_link.value | default: block.settings.episode_three_link | escape }}"

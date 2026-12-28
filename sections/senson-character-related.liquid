@@ -80,6 +80,8 @@
 #CharacterGrid-{{ section.id }} .acg__heading{font-size:42px;line-height:1.1;letter-spacing:-.035em}
 #CharacterGrid-{{ section.id }} .related-cta .button{border-radius:999px;min-height:48px;background:var(--acg-accent);border-color:var(--acg-accent);color:#000;font-size:18px;font-weight:500;text-transform:none}
 @media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__inner{margin-inline:16px}#CharacterGrid-{{ section.id }} .acg__heading{font-size:24px;line-height:1.15}#CharacterGrid-{{ section.id }} .related-cta .button{min-height:44px;font-size:14px}}
+
+#CharacterGrid-{{ section.id }} .acg__preview{z-index:2}#CharacterGrid-{{ section.id }} .acg__media:has(video[data-acg-video]) .acg__tag-stack{z-index:3}
 {% endstyle %}
 {% assign display_count = section.settings.display_count | default: 4 %}
 {% assign current_handle = metaobject.system.handle | default: '' %}
@@ -142,7 +144,7 @@
   </div>
 </ai-character-grid>
 <script>
-(()=>{const box=document.getElementById('CharacterGrid-{{ section.id }}');if(!box)return;box.querySelectorAll('[data-acg-preview]').forEach(btn=>{const audio=btn.parentElement.querySelector('audio');if(!audio)return;const update=()=>{const on=!audio.paused;btn.setAttribute('aria-pressed',String(on));btn.querySelector('[data-acg-icon]').textContent=on?'Ⅱ':'▶';btn.querySelector('[data-acg-label]').textContent=on?btn.dataset.pauseLabel:btn.dataset.playLabel};btn.addEventListener('click',()=>{if(audio.paused){box.querySelectorAll('audio').forEach(el=>{if(el!==audio)el.pause()});audio.play().catch(()=>{})}else audio.pause()});audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',update)})})()
+(()=>{const box=document.getElementById('CharacterGrid-{{ section.id }}');if(!box)return;box.querySelectorAll('[data-acg-preview]').forEach(btn=>{const audio=btn.parentElement.querySelector('video');if(!audio)return;const update=()=>{const on=!audio.paused;audio.style.visibility=on?'visible':'hidden';btn.setAttribute('aria-pressed',String(on));btn.querySelector('[data-acg-icon]').textContent=on?'Ⅱ':'▶';btn.querySelector('[data-acg-label]').textContent=on?btn.dataset.pauseLabel:btn.dataset.playLabel};btn.addEventListener('click',()=>{if(audio.paused){box.querySelectorAll('video').forEach(el=>{if(el!==audio)el.pause()});audio.play().catch(()=>{})}else audio.pause()});audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',update)})})()
 </script>
 {% endif %}
 {% schema %}
@@ -273,10 +275,11 @@
           "id": "quote",
           "label": "Opening line"
         },
+        {"type":"video","id":"video","label":"Preview video"},
         {
           "type": "url",
           "id": "audio",
-          "label": "Voice preview URL"
+          "label": "Video URL (optional)"
         },
         {
           "type": "url",

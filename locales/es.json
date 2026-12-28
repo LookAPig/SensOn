@@ -651,6 +651,8 @@
     }
   },
   "senson_content": {
+    "video_preview": "Vista previa gratuita",
+    "video_unavailable": "Vídeo próximamente",
     "my_list": "Mi lista",
     "characters": "Personajes",
     "stories": "Historias",

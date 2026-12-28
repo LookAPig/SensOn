@@ -22,6 +22,7 @@
     assign chat_link = profile.chat_link.value | default: block.settings.chat_link
   endif
 %}
+          {% capture preview_video %}{% render 'senson-video-src', video: profile.preview_video.value, manual_video: block.settings.video, url: audio %}{% endcapture %}{% assign preview_video = preview_video | strip %}
           {%- assign normalized_tags = tags | replace: '，', ',' | replace: '、', ',' | replace: '；', ',' | replace: ';', ',' -%}
           {%- assign role_tags = normalized_tags | split: ',' -%}
           <article class="acg__card" data-acg-card data-tags="{{ normalized_tags | downcase | escape }}" {{ block.shopify_attributes }}>
@@ -40,11 +41,11 @@
                   {%- if normalized_tags == blank and request.design_mode -%}<span class="acg__tag">Character tags</span>{%- endif -%}
                 </div>
               {% endif %}
-              {% if audio != blank %}
+              {% if preview_video != blank %}
                 <button type="button" class="acg__preview" data-acg-preview aria-pressed="false" data-play-label="{{ section.settings.preview_label | escape }}" data-pause-label="{{ section.settings.pause_label | escape }}">
                   <span aria-hidden="true" data-acg-icon>▶</span><span data-acg-label>{{ section.settings.preview_label | escape }}</span>
                 </button>
-                <audio preload="none" src="{{ audio | escape }}" data-acg-audio></audio>
+                <video playsinline preload="none" src="{{ preview_video | escape }}" data-acg-video style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;visibility:hidden;pointer-events:none"></video>
               {% elsif request.design_mode %}
                 <span class="acg__preview acg__preview--disabled" aria-disabled="true"><span aria-hidden="true">▶</span>{{ section.settings.preview_label | escape }}</span>
               {% endif %}
