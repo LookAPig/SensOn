@@ -428,11 +428,45 @@ dialog:has(.characterProfile){width:min(94vw,470px);max-height:94dvh;background:
  .profileActions .storyFromCast,.profileActions .voicePreview{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;padding:12px 13px;min-height:46px;gap:9px;text-align:left;font-size:15px}
  .profileActions .storyFromCast time{margin-left:auto;flex:0 0 auto;font-size:13px}
  .profileActions .profileActionName{text-align:left}
- .profileActions .voicePreview{background:transparent;padding:9px 0;min-height:40px}
- .profileActions .voicePreview small{display:none}
+ .profileActions .voicePreview{padding:12px 13px;min-height:46px}
+ .profileActions .voicePreview small{margin-left:auto;flex:0 0 auto;font-size:13px}
  .profileActions .storyDesktop{display:inline}
  .profileActions .storyMobile{display:none}
  .profilePrimary .pill{margin-top:14px;min-height:52px;font-size:16px}
  .profilePrimary .lookup{justify-content:flex-start}
  .panel:has(.characterProfile)>.error:not(:empty){text-align:left;padding:0 24px 14px}
 }
+
+/* Portrait swipe deck: actions sit above the image rather than in a second card. */
+dialog:has(.swipeStage){border:0;width:min(94vw,404px,calc(44dvh + 36px));max-height:95dvh;background:#17101e;box-shadow:0 22px 95px #0009}
+dialog:has(.swipeStage) .miniGame{padding:18px 16px 15px}
+dialog:has(.swipeStage) #close{border:0;background:#ffffff0d;width:36px;height:36px}
+dialog:has(.swipeStage) .intro h2{font-size:clamp(22px,5.6vw,26px)}
+dialog:has(.swipeStage) .intro p{font-size:13px}
+.panel .swipeStage{width:min(100%,350px,44dvh);max-width:none;height:auto;aspect-ratio:.684;margin:17px auto 0}
+.swipeStage:before{inset:-5px 7px 5px;opacity:.28;border-radius:20px}
+.swipeSheet{border-radius:18px;box-shadow:none}
+.swipeSheet:after{background:linear-gradient(0deg,#0b0716fa,#0b0716ac 26%,#0b07162b 53%,transparent 74%);box-shadow:none}
+.swipeSheet .identity{left:16px;right:16px;bottom:79px}
+.swipeSheet .identity strong{font-size:clamp(25px,7vw,34px)}
+.swipeSheet .identity span{font-size:clamp(12px,3vw,14px)}
+.swipeSheet .hiddenFace{padding-bottom:63px}
+.hiddenFace:before{border:0}
+.swipeControls{position:absolute;z-index:4;inset:auto 9px 13px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,13px);margin:0}
+.swipeControls .swipeAction{width:43px;height:43px;flex:0 0 auto;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#241c2bbe;color:#f0e5f5;backdrop-filter:blur(8px);box-shadow:0 3px 13px #0004;transition:transform .2s,background .2s,box-shadow .2s}
+.swipeControls .swipePass,.swipeControls .swipeTake{width:55px;height:55px;background:#2b203cc9}
+.swipeControls .swipePass{color:#fff}
+.swipeControls .swipeTake{background:linear-gradient(135deg,#fbc9e6,#f391c8);color:#30122b}
+.swipeControls .swipeChat{color:#c5e2ff;text-decoration:none}
+.swipeControls .swipeAction svg{width:23px;height:23px}
+.swipeControls .swipePass svg,.swipeControls .swipeTake svg{width:27px;height:27px}
+.swipeControls .swipeChat svg{fill:currentColor;stroke:#20172e;stroke-width:1.2}
+.swipeControls .swipeAction:disabled{opacity:.28;box-shadow:none;cursor:default}
+.swipeControls .swipeAction:not(:disabled):active{transform:scale(.93)}
+.profileActions .storyFromCast,.profileActions .voicePreview{transition:transform .22s,background .22s,box-shadow .22s}
+.profileActions button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.swipeControls .swipeAction:not(:disabled):hover{transform:translateY(-3px) scale(1.06);box-shadow:0 5px 20px #f5a7d849}.profileActions button:hover{background:#f4b4db24;box-shadow:0 4px 14px #f4b4db16;transform:translateY(-2px)}}
+@keyframes subtleChoice{0%,100%{transform:scale(1);box-shadow:0 3px 13px #0004}50%{transform:scale(1.045);box-shadow:0 3px 18px #f4b4db4b}}
+@media(hover:none) and (prefers-reduced-motion:no-preference){.swipeControls .swipeTake{animation:subtleChoice 2.8s 2 both}.profileActions .storyFromCast,.profileActions .voicePreview{animation:subtleChoice 3.2s 2 .3s both}.profileActions .voicePreview{animation-delay:.85s}}
+@media(max-width:360px),(max-height:650px){.swipeControls .swipeAction{width:37px;height:37px}.swipeControls .swipePass,.swipeControls .swipeTake{width:46px;height:46px}.swipeSheet .identity{bottom:67px}.swipeControls{gap:7px;bottom:11px}}
+@media(prefers-reduced-motion:reduce){.swipeControls .swipeAction,.profileActions button{animation:none;transition:none}}

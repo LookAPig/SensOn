@@ -76,6 +76,7 @@ async function copyName(b){
 
 
 const dialog=$('dialog'),content=$('#content'),rail=$('#rail'), player=new Audio();
+player.preload="none";
 function note(s){clearTimeout(toast);$('#note').textContent=s;toast=setTimeout(()=>$('#note').textContent='',2400)}
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)");let timer,toast;
 const iconPlay='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M6 4L19 12 6 20Z"/></svg>';
@@ -85,7 +86,7 @@ const touchRail=matchMedia('(hover:none), (pointer:coarse), (max-width:850px)');
 const listCards=()=>Array.from(rail.children).filter(e=>!e.hidden);
 rail.innerHTML=Array.from({length:30},(_,i)=>i).map(i=>{
  const id=i%10, duplicate=i<10||i>=20;
- const p=cast[id];return '<article class="card" data-id="'+id+'"'+(duplicate?' aria-hidden="true"':'')+'><button '+(duplicate?'tabindex="-1" ':'')+'class="face" data-act="profile" data-i="'+id+'"><img src="'+p.image+'" alt=""><video muted playsinline webkit-playsinline loop preload="none" aria-hidden="true"></video><span class="caption"><strong>'+p.name+'</strong><span>'+p.tag+'</span></span></button><button type="button" '+(duplicate?'tabindex="-1" ':'')+'class="previewKey" aria-label="Play '+p.name+' preview">'+iconPlay+'</button></article>'
+ const p=cast[id];return '<article class="card" data-id="'+id+'"'+(duplicate?' aria-hidden="true"':'')+'><button '+(duplicate?'tabindex="-1" ':'')+'class="face" data-act="profile" data-i="'+id+'"><img loading="lazy" decoding="async" src="'+p.image+'" alt=""><video muted playsinline webkit-playsinline loop preload="none" aria-hidden="true"></video><span class="caption"><strong>'+p.name+'</strong><span>'+p.tag+'</span></span></button><button type="button" '+(duplicate?'tabindex="-1" ':'')+'class="previewKey" aria-label="Play '+p.name+' preview">'+iconPlay+'</button></article>'
 }).join('');
 function cancelWait(){
  clearTimeout(waitForCard);waitForCard=0;queued=null
@@ -374,11 +375,14 @@ function showSwipe(){
  <div class="statusRow" aria-live="polite"><div class="pips">${deck.map((d,j)=>'<i class="'+(j<n?(historyVotes[j]?'yes':'no'):j===n?'now':'')+'"></i>').join('')}</div><span>${n+1} / ${deck.length}</span></div>
  <div class="swipeStage"><div class="swipeSheet ${secret?'veiled':''}" aria-label="${secret?'Mystery date':p.name}" role="group">
  ${secret?`<div class="hiddenFace"><div class="small">${svg('stars')} Mystery 0${1+secrets.indexOf(id)}</div><div class="runes">?</div><strong>${hints[id][0]}</strong><span>${hints[id][1]}<br>${hints[id][2]}</span></div>`:`<img draggable="false" src="${p.image}" alt=""><div class="identity"><strong>${p.name}</strong><span>${charm[id]}</span></div>`}
- <span class="voteStamp" aria-hidden="true">SMASH</span><span class="voteStamp reject" aria-hidden="true">PASS</span></div></div>
+ <span class="voteStamp" aria-hidden="true">SMASH</span><span class="voteStamp reject" aria-hidden="true">PASS</span></div>
 
- <div class="swipeControls"><button class="pill outline" data-act="passCard">${svg('close')} Pass</button>
- <button class="undoVote" aria-label="Undo last swipe" data-act="undoVote" ${n?'':'disabled'}>${iconBack}</button>
- <button class="pill solid" data-act="takeCard">${svg('heart')} Smash</button></div>`);
+ <div class="swipeControls">
+ <button class="swipeAction undoVote" aria-label="Undo last swipe" title="Undo" data-act="undoVote" ${n?'':'disabled'}>${iconBack}</button>
+ <button class="swipeAction swipePass" aria-label="Pass" title="Pass" data-act="passCard">${svg('close')}</button>
+ <button class="swipeAction swipeTake" aria-label="Smash" title="Smash" data-act="takeCard">${svg('heart')}</button>
+ ${!secret&&roleLinks[p.name]?`<a class="swipeAction swipeChat" aria-label="Chat with ${p.name}" title="Chat with ${p.name}" href="${linkFor(p,'swipe_direct')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L21 3l-7.5 18-3.1-7.4L3 10.5zM10.4 13.6L21 3"/></svg></a>`:`<button class="swipeAction swipeChat" aria-label="Chat unavailable until revealed" title="Reveal first" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L21 3l-7.5 18-3.1-7.4L3 10.5zM10.4 13.6L21 3"/></svg></button>`}
+ </div></div>`);
  const sheet=$('.swipeSheet');
  let drag=null;
  function move(dx){
@@ -470,7 +474,7 @@ function pickRow(id,index){
  const badge=[id===matched?'Matched':index===0?'Top pick':'',mystery>=0?'Mystery 0'+(mystery+1):''].filter(Boolean).join(' · ')||p.tag;
  return `<div class="pickRow">
  <a class="pickLink" target="_blank" rel="noopener" href="${linkFor(p,index===0?'swipe_top':'swipe_pick')}">
- <img src="${p.image}" alt=""><span class="pickInfo"><small>${badge}</small><strong>${p.name}</strong><b>${linked?'Chat with '+short(p):'Open SensOn'} ${svg('out')}</b></span></a>
+ <img loading="lazy" decoding="async" src="${p.image}" alt=""><span class="pickInfo"><small>${badge}</small><strong>${p.name}</strong><b>${linked?'Chat with '+short(p):'Open SensOn'} ${svg('out')}</b></span></a>
  ${linked?'':`<div class="pickTools"><span>Find by name on SensOn</span><button data-act="copyName" data-name="${p.name}">Copy name</button></div>`}</div>`
 }
 function swipeResult(){
