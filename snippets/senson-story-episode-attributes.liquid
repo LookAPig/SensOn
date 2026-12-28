@@ -1,0 +1,9 @@
+{% if block.settings.episode_two_title != blank and block.settings.episode_three_title != blank %}
+ data-ep1-title="{{ block.settings.episode_one_title | escape }}"
+ data-ep2-title="{{ block.settings.episode_two_title | escape }}"
+ data-ep2-excerpt="{{ block.settings.episode_two_excerpt | escape }}"
+ data-ep2-audio="{{ block.settings.episode_two_audio | escape }}"
+ data-ep2-duration="{{ block.settings.episode_two_duration | default: 20 }}"
+ data-ep3-title="{{ block.settings.episode_three_title | escape }}"
+ data-ep3-link="{{ block.settings.episode_three_link | escape }}"
+{% endif %}

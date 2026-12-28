@@ -706,6 +706,10 @@
     "prev_promo": "前のストーリー",
     "next_promo": "次のストーリー",
     "episode": "第",
-    "stories_count": "{{count}}件のストーリー"
+    "stories_count": "{{count}}件のストーリー",
+    "episodes": "エピソード",
+    "unlock_episode_three": "第3話を解放",
+    "register_continue": "アカウントを作成して、SensOnで物語の続きを楽しみましょう。",
+    "episode_locked": "ロック中"
   }
 }

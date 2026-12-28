@@ -705,6 +705,10 @@
     "prev_promo": "Previous promotion",
     "next_promo": "Next promotion",
     "episode": "Ep.",
-    "stories_count": "{{count}} stories"
+    "stories_count": "{{count}} stories",
+    "episodes": "Episodes",
+    "unlock_episode_three": "Unlock Episode 3",
+    "register_continue": "Create an account to continue this story in SensOn.",
+    "episode_locked": "Locked"
   }
 }

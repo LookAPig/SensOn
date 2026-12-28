@@ -124,8 +124,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         },
         "character_mqEcqx": {
@@ -136,8 +135,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         },
         "character_cxWewb": {
@@ -147,8 +145,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         },
         "character_Eg3kRB": {
@@ -158,8 +155,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         },
         "character_CxWJPk": {
@@ -169,8 +165,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         },
         "character_RaWV6W": {
@@ -180,8 +175,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         },
         "character_gdDHNq": {
@@ -191,8 +185,7 @@
             "tags": "",
             "quote": "",
             "audio": "",
-            "chat_link": "",
-            "profile_link": ""
+            "chat_link": ""
           }
         }
       },
@@ -240,7 +233,14 @@
             "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
             "duration": 20,
             "continue_link": "",
-            "story_handle": "dinner-with-cal"
+            "story_handle": "dinner-with-cal",
+            "episode_one_title": "The Photograph",
+            "episode_two_title": "Three Years Ago",
+            "episode_two_excerpt": "That’s us. Same table, same terrible wine.\nLook at the date. Three years ago.\nYou bought me six months ago. So tell me…\nWho’s the man wearing my face?",
+            "episode_two_audio": "",
+            "episode_two_duration": 20,
+            "episode_three_title": "In His Handwriting",
+            "episode_three_link": ""
           }
         },
         "story_DmWwan": {
@@ -302,7 +302,7 @@
         "description_color": "#000000",
         "all_stories_label": "All stories",
         "all_stories_link": "/pages/interactive-stories",
-        "all_stories_background": "#f287ec",
+        "all_stories_background": "#F287EC",
         "all_stories_text_color": "#ffffff",
         "play_label": "Play preview",
         "pause_label": "Pause preview",
@@ -325,27 +325,27 @@
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/01-discover.webp",
-            "subtitle": "Voice",
-            "title": "Voices You Can Feel",
-            "description": "<p>Hear the emotion behind every word, revisit the memories you’ve made, and create a connection that feels uniquely yours.</p>"
+            "subtitle": "Discover",
+            "title": "Pick a Character",
+            "description": "<p>Explore different personalities, discover their stories, and preview their opening lines to find someone who sparks your curiosity.</p>"
           }
         },
         "step_T4m9w9": {
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/02-preview.webp",
-            "subtitle": "Memory",
-            "title": "Memories You Can Share",
-            "description": "<p>Your favorite nickname, your little secrets, and the moments you’ve shared. Meet a character who can remember what matters to you.</p>"
+            "subtitle": "Preview",
+            "title": "Try a Scene",
+            "description": "<p>Step into a story with a free excerpt and experience its atmosphere, emotion, and possibilities before starting a conversation.</p>"
           }
         },
         "step_H9rGRe": {
           "type": "step",
           "settings": {
             "desktop_image": "shopify://shop_images/03-interact.webp",
-            "subtitle": "Interaction",
-            "title": "Stories You Can Shape",
-            "description": "<p>Say what you feel, follow your curiosity, or take an unexpected turn. Your choices shape the story as it unfolds.</p>"
+            "subtitle": "Interact",
+            "title": "Say Something",
+            "description": "<p>Choose an opening message and continue in SensOn. Speak or type to shape the conversation and see where the story takes you.</p>"
           }
         }
       },
@@ -357,8 +357,8 @@
       "name": "How it works swiper",
       "settings": {
         "subtitle": "The SensOn Experience",
-        "title": "More Than a Conversation",
-        "description": "<p>Hear the emotion behind every word, revisit the memories you’ve made, and create a connection that feels uniquely yours.</p>",
+        "title": "How It Works",
+        "description": "<p>From discovering a character to starting your first conversation, explore a world of interactive stories at your own pace.</p>",
         "accent_color": "#f287ec",
         "desktop_padding_top": 72,
         "desktop_padding_bottom": 80,
@@ -378,6 +378,13 @@
             "answer": "<p>SensOn is a private AI companion experience built around interactive fantasy, voice and choice. Browse characters, guide the conversation and return to companions that remember your preferences.</p>"
           }
         },
+        "faq_YgUHyH": {
+          "type": "faq",
+          "settings": {
+            "question": "What Kind of Stories Can I Explore With AI Characters?",
+            "answer": "<p>Discover a range of experiences, from slow-burn romance and everyday encounters to fantasy and mystery. Each character brings their own personality, backstory, and way of connecting with you.</p>"
+          }
+        },
         "faq_MxQYyz": {
           "type": "faq",
           "settings": {
@@ -390,6 +397,13 @@
           "settings": {
             "question": "Can I Choose How the Story Unfolds?",
             "answer": "<p>Yes. Each story begins with a setting and an opening scenario, but your words, choices, and responses influence how the interaction develops. You can guide the conversation in the direction that feels right for you.</p>"
+          }
+        },
+        "faq_RETcww": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I Chat With AI Characters by Text or Voice?",
+            "answer": "<p>Yes. SensOn supports both text and voice interactions, allowing you to choose how you connect with your AI companions based on your mood and preferences.</p>"
           }
         },
         "faq_WEf3R9": {
@@ -416,8 +430,10 @@
       },
       "block_order": [
         "faq_dCWCj7",
+        "faq_YgUHyH",
         "faq_MxQYyz",
         "faq_jxtDFf",
+        "faq_RETcww",
         "faq_WEf3R9",
         "faq_8KreNB",
         "faq_we4KGp"
@@ -440,7 +456,6 @@
     },
     "how_it_work_banner_P6By9c": {
       "type": "how-it-work-banner",
-      "disabled": true,
       "name": "How it works banner",
       "settings": {
         "allow_transparent_header": true,
@@ -464,6 +479,18 @@
         "secondary_button_link": "https://apps.apple.com/us/app/senson/id6755462239",
         "secondary_button_scroll_target": "control-1",
         "secondary_button_scroll_custom": ""
+      },
+      "disabled": true
+    },
+    "sticky_bar_npmUjc": {
+      "type": "sticky-bar",
+      "name": "Sticky Bar",
+      "settings": {
+        "product": "senson-s1-wellness-companion",
+        "product_handle": "senson-s1-wellness-companion",
+        "badge_text": "Limited Time Price",
+        "button_text": "Shop Now",
+        "button_url": ""
       }
     },
     "content_footer": {
@@ -487,17 +514,6 @@
         "mobile_height": "710px",
         "padding_desktop": 96,
         "padding_mobile": 64
-      }
-    },
-    "sticky_bar_npmUjc": {
-      "type": "sticky-bar",
-      "name": "Sticky Bar",
-      "settings": {
-        "product": "senson-s1-wellness-companion",
-        "product_handle": "senson-s1-wellness-companion",
-        "badge_text": "Limited Time Price",
-        "button_text": "Shop Now",
-        "button_url": ""
       }
     }
   },
