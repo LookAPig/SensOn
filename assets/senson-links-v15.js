@@ -372,10 +372,10 @@ function showSwipe(){
  if(n===deck.length){swipeResult();return}
  const id=deck[n],p=cast[id],secret=secrets.includes(id);
  modalGame(`<div class="intro"><h2 id="title">Smash or Pass</h2><p>Swipe right to pick, left to pass. Finish all 10 to reveal your picks.</p></div>
- <div class="statusRow" aria-live="polite"><div class="pips">${deck.map((d,j)=>'<i class="'+(j<n?(historyVotes[j]?'yes':'no'):j===n?'now':'')+'"></i>').join('')}</div><span>${n+1} / ${deck.length}</span></div>
  <div class="swipeStage"><div class="swipeSheet ${secret?'veiled':''}" aria-label="${secret?'Mystery date':p.name}" role="group">
  ${secret?`<div class="hiddenFace"><div class="small">${svg('stars')} Mystery 0${1+secrets.indexOf(id)}</div><div class="runes">?</div><strong>${hints[id][0]}</strong><span>${hints[id][1]}<br>${hints[id][2]}</span></div>`:`<img draggable="false" src="${p.image}" alt=""><div class="identity"><strong>${p.name}</strong><span>${charm[id]}</span></div>`}
  <span class="voteStamp" aria-hidden="true">SMASH</span><span class="voteStamp reject" aria-hidden="true">PASS</span></div>
+ <div class="statusRow" aria-live="polite"><div class="pips">${deck.map((d,j)=>'<i class="'+(j<n?(historyVotes[j]?'yes':'no'):j===n?'now':'')+'"></i>').join('')}</div><span>${n+1} / ${deck.length}</span></div>
 
  <div class="swipeControls">
  <button class="swipeAction undoVote" aria-label="Undo last swipe" title="Undo" data-act="undoVote" ${n?'':'disabled'}>${iconBack}</button>
@@ -484,7 +484,7 @@ function swipeResult(){
  const desc=ids.length===0?'Meet more AI characters on SensOn and see who catches your eye.':ids.length===1?'Tap the card to open SensOn.':type[1];
  modalGame(`<div class="resultHead"><div class="small">${ids.length} of 10 picked</div><h2 id="title">${title}</h2><p>${desc}</p></div>
  ${ids.length?`<div class="pickList">${order.map(pickRow).join('')}</div>`:''}
- ${ids.length?'<button class="pill outline" data-act="browseStories">Choose Your Story</button>':`<a class="pill solid" href="${web('swipe_no_picks')}" target="_blank" rel="noopener">Explore more characters ${svg('out')}</a>`}
+ ${ids.length?'<button class="pill resultStory" data-act="browseStories">Choose Your Story</button>':`<a class="pill solid" href="${web('swipe_no_picks')}" target="_blank" rel="noopener">Explore more characters ${svg('out')}</a>`}
  <div class="resultFoot"><button class="linkbtn" data-act="undoVote">Undo last swipe</button><button class="linkbtn" data-act="restartSwipe">Play again</button></div>`)
 }
 const films=[

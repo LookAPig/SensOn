@@ -368,10 +368,10 @@ dialog:has(.storyMenu) #close{top:14px;right:14px;width:36px;height:36px}
  @keyframes gamesArrival{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
  @keyframes gamesFanBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
  @keyframes gamesFilmBreathe{0%,100%{transform:translateY(-50%) rotate(10deg) scale(1)}50%{transform:translateY(-50%) rotate(7deg) scale(1.04)}}
- @keyframes gamesCtaGlow{0%,100%{box-shadow:0 0 0 0 #ffd4e600}50%{box-shadow:0 0 14px 2px #ffd4e642}}
+ @keyframes gamesCtaGlow{0%,52%,100%{scale:1;box-shadow:0 0 0 0 #ffd4e600}16%,36%{scale:1.055;box-shadow:0 0 24px 4px #ffd4e674}26%{scale:1.015;box-shadow:0 0 10px 1px #ffd4e638}}
  .bill{animation:gamesArrival .4s cubic-bezier(.16,1,.3,1) backwards}
  .filmBill{animation-delay:.07s}
- .bill .entry,.storyMenu .watchNow,.storyReveal .pill.solid,.pickRow:first-child .pickInfo b{animation:gamesCtaGlow 3.3s ease-in-out 2}
+ .bill .entry,.storyMenu .watchNow,.storyReveal .pill.solid,.profilePrimary .pill.solid,.swipeControls .swipeTake{animation:gamesCtaGlow 6.4s ease-in-out infinite}.pickRow:first-child .pickInfo b{animation:gamesCtaGlow 3.3s ease-in-out 2}
  .filmBill .entry{animation-delay:.9s}
  .bill .entry,.storyMenu .watchNow,.storyReveal .pill,.links a,header .web{transition:transform .14s cubic-bezier(.16,1,.3,1),filter .18s cubic-bezier(.16,1,.3,1)}
  .bill:active .entry,.storyMenu .watchNow:active,.storyReveal .pill:active,.links a:active,header .web:active{transform:scale(.97)}
@@ -467,6 +467,69 @@ dialog:has(.swipeStage) .intro p{font-size:13px}
 .profileActions button:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.swipeControls .swipeAction:not(:disabled):hover{transform:translateY(-3px) scale(1.06);box-shadow:0 5px 20px #f5a7d849}.profileActions button:hover{background:#f4b4db24;box-shadow:0 4px 14px #f4b4db16;transform:translateY(-2px)}}
 @keyframes subtleChoice{0%,100%{transform:scale(1);box-shadow:0 3px 13px #0004}50%{transform:scale(1.045);box-shadow:0 3px 18px #f4b4db4b}}
-@media(hover:none) and (prefers-reduced-motion:no-preference){.swipeControls .swipeTake{animation:subtleChoice 2.8s 2 both}.profileActions .storyFromCast,.profileActions .voicePreview{animation:subtleChoice 3.2s 2 .3s both}.profileActions .voicePreview{animation-delay:.85s}}
+@media(hover:none) and (prefers-reduced-motion:no-preference){.profileActions .storyFromCast,.profileActions .voicePreview{animation:subtleChoice 3.2s 2 .3s both}.profileActions .voicePreview{animation-delay:.85s}}
 @media(max-width:360px),(max-height:650px){.swipeControls .swipeAction{width:37px;height:37px}.swipeControls .swipePass,.swipeControls .swipeTake{width:46px;height:46px}.swipeSheet .identity{bottom:67px}.swipeControls{gap:7px;bottom:11px}}
 @media(prefers-reduced-motion:reduce){.swipeControls .swipeAction,.profileActions button{animation:none;transition:none}}
+
+/* Cross-game CTA stays visible with its own lavender hierarchy. */
+.miniGame .resultStory{background:#e2d9ff;color:#2d1a49;border:0;min-height:46px;font-weight:700;transition:filter .2s,transform .2s}
+.miniGame .resultStory:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+ nav a:hover,footer a:hover,.resultFoot .linkbtn:hover,.continueSwipe:hover,.lookup button:hover,.pickRow:not(:first-child) .pickLink:hover .pickInfo b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+ .resultStory:hover{filter:brightness(1.08)}
+}
+nav a:focus-visible,footer a:focus-visible,.resultFoot .linkbtn:focus-visible,.continueSwipe:focus-visible{ text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ body:has(dialog[open]) .bill .entry{animation-play-state:paused}
+ .profilePrimary .pill.solid,.storyMenu .watchNow{animation-delay:.7s}
+ .swipeControls .swipeTake{animation-delay:1.2s}
+ .profilePrimary .pill:active,.swipeControls .swipeTake:active{animation-play-state:paused;scale:1}
+ .connection h2{animation:matchTitle .78s .08s cubic-bezier(.19,.9,.3,1) backwards}
+ @keyframes matchTitle{0%{opacity:0;transform:translateY(14px) rotate(-11deg) scale(.68)}58%{opacity:1;transform:translateY(-3px) rotate(-2deg) scale(1.09)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+ .portraitRing{animation:matchPortrait .94s .13s cubic-bezier(.22,.8,.26,1) backwards}
+ @keyframes matchPortrait{0%{opacity:0;transform:scale(.66)}63%{opacity:1;transform:scale(1.075)}100%{opacity:1;transform:scale(1)}}
+ .portraitRing:before,.portraitRing:after{content:'';position:absolute;pointer-events:none;inset:-5px;border:2px solid #ffbfdf;border-radius:50%;opacity:0;z-index:-1;animation:matchWave 1.35s .25s ease-out both}
+ .portraitRing:after{animation-delay:.48s;border-color:#f2b4ff}
+ @keyframes matchWave{0%{opacity:.68;transform:scale(.93)}68%,100%{opacity:0;transform:scale(1.62)}}
+ .portraitRing b{animation:matchHeart .72s .58s cubic-bezier(.2,.8,.25,1.2) backwards}
+ @keyframes matchHeart{0%{opacity:0;transform:translate(-15px,12px) rotate(-20deg) scale(.25)}53%{opacity:1;transform:rotate(17deg) scale(1.22)}76%{transform:rotate(9deg) scale(.94)}100%{opacity:1;transform:rotate(12deg) scale(1)}}
+ .pairSky i{animation:matchSpark .92s .3s cubic-bezier(.12,.8,.27,1) backwards;--x:24px;--y:16px}
+ .pairSky i:nth-child(2n){--x:-24px;--y:-15px;animation-delay:.4s}
+ .pairSky i:nth-child(3){--x:35px;--y:-18px;animation-delay:.47s}
+ .pairSky i:nth-child(5){--x:40px;--y:6px;animation-delay:.52s}
+ @keyframes matchSpark{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.1) rotate(-40deg)}60%{opacity:1;transform:translate(-3px,-4px) scale(1.25) rotate(9deg)}100%{opacity:1;transform:none}}
+ .connection .pill{animation:revealAction .5s .9s both,gamesCtaGlow 6.4s 2s ease-in-out infinite}
+ .connection .pill:focus-visible{animation:none}
+ .connection .pill:active{animation:revealAction .1s both;transform:scale(.97)}
+}
+/* More from SensOn: Web is the primary conversion destination. */
+#connect .links .webChat{background:#ffabd7;color:#170d18;border:1px solid transparent}
+#connect .links .webChat svg{color:inherit;stroke:currentColor}
+#connect .links .webChat:hover{background:#ffc0e3;border-color:transparent;filter:brightness(1.025)}
+
+/* Center the love action optically; undo is an auxiliary top-left control. */
+.swipeControls{inset:0;padding:0 9px 13px;align-items:flex-end;gap:clamp(12px,4vw,20px);pointer-events:none}
+.swipeControls .swipeAction{pointer-events:auto}
+.swipeControls .undoVote{position:absolute;top:12px;left:12px;width:35px;height:35px;background:#1e162bb5}
+.swipeControls .undoVote svg{width:19px;height:19px}
+.swipeControls .swipePass,.swipeControls .swipeChat{width:45px;height:45px;margin-bottom:5px;background:#2b203cc9}
+.swipeControls .swipeTake{width:55px;height:55px}
+.swipeControls .swipePass svg,.swipeControls .swipeChat svg{width:23px;height:23px}
+.swipeSheet .voteStamp{top:16%}
+@media(max-width:360px),(max-height:650px){.swipeControls{padding-bottom:11px;gap:13px}.swipeControls .swipePass,.swipeControls .swipeChat{width:38px;height:38px;margin-bottom:4px}.swipeControls .swipeTake{width:46px;height:46px}.swipeControls .undoVote{width:32px;height:32px;top:10px;left:10px}}
+
+/* More visual space: progress floats on the art, and the photo blends into the modal. */
+dialog:has(.swipeStage){width:min(96vw,420px,calc(46dvh + 24px));background:#17101e}
+dialog:has(.swipeStage) .miniGame{padding:14px 11px 10px}
+dialog:has(.swipeStage) .intro{padding-left:5px}
+.panel .swipeStage{width:min(100%,370px,46dvh);height:auto;margin:13px auto 0}
+.swipeStage:before{display:none}
+.swipeSheet{background:#17101e;border-radius:0}
+.swipeSheet>img,.swipeSheet>.hiddenFace{mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
+.swipeSheet:after{background:linear-gradient(0deg,#17101e 0%,#17101ed9 12%,#17101e57 34%,transparent 60%),linear-gradient(180deg,#17101e 0%,transparent 15%),linear-gradient(90deg,#17101e 0%,transparent 12%,transparent 88%,#17101e 100%);box-shadow:none}
+.swipeStage .statusRow{position:absolute;z-index:3;top:12px;left:55px;right:12px;min-height:35px;margin:0;padding:0 9px;gap:9px;background:#160d1e5c;border-radius:20px;color:#fff;pointer-events:none}
+.swipeStage .statusRow .pips{gap:4px}
+.swipeStage .statusRow span{white-space:nowrap;font-size:12px;font-weight:600}
+.swipeStage .pips i{background:#ffffff47;height:3px}
+.swipeStage .pips .yes{background:#ff92c8}.swipeStage .pips .no{background:#9e94c7}.swipeStage .pips .now{background:#fff}
+@media(max-width:360px),(max-height:650px){.swipeStage .statusRow{top:10px;left:49px;right:10px;min-height:32px;gap:6px;padding-inline:7px}}
