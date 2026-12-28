@@ -11,65 +11,67 @@
   "sections": {
     "featured": {
       "type": "senson-interactive-story-featured",
-      "settings": {
-        "title": "Interactive Stories",
-        "eyebrow": "Editor's pick",
-        "preview_label": "Play preview",
-        "save_label": "Save",
-        "list_label": "My list",
-        "browse_label": "Browse all stories",
-        "auto_fill": true,
-        "feature_count": 3
-      },
       "blocks": {
         "dinner_with_cal": {
           "type": "story",
           "settings": {
-            "name": "Dinner with Cal",
             "image": "shopify://shop_images/01-Dinner-with-Cal.webp",
+            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp",
             "genre": "Sci-fi · 3 episodes",
-            "mood": "Sci-fi",
+            "name": "Dinner with Cal",
             "character": "Cal",
             "character_avatar": "shopify://shop_images/01-Cal-avatar.webp",
+            "character_link": "",
             "description": "A photo under your plate proves you met three years before Cal was built.",
+            "audio": "",
+            "mood": "Sci-fi",
             "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
             "duration": 20,
+            "continue_link": "",
+            "story_link": "",
             "featured": true,
-            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp",
             "story_handle": "dinner-with-cal"
           }
         },
         "the_last_train": {
           "type": "story",
           "settings": {
-            "name": "The Last Train",
             "image": "shopify://shop_images/02-The-Last-Train-1917x815.webp",
+            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp",
             "genre": "Slow burn · Free excerpt",
-            "mood": "Slow burn",
+            "name": "The Last Train",
             "character": "Alex",
             "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
+            "character_link": "",
             "description": "Your ex takes the seat beside you on the midnight train.",
+            "audio": "",
+            "mood": "Slow burn",
             "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
             "duration": 30,
+            "continue_link": "",
+            "story_link": "",
             "featured": true,
-            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp",
             "story_handle": "the-last-train"
           }
         },
         "until_september": {
           "type": "story",
           "settings": {
-            "name": "Until September",
             "image": "shopify://shop_images/03-Until-September-1917x815.webp",
+            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp",
             "genre": "Romance · Free excerpt",
-            "mood": "Romance",
+            "name": "Until September",
             "character": "Kai",
             "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
+            "character_link": "",
             "description": "One sunset left before Kai goes home. You still have his spare key.",
+            "audio": "",
+            "mood": "Romance",
             "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
             "duration": 30,
+            "continue_link": "",
+            "story_link": "",
             "featured": true,
-            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp",
             "story_handle": "until-september"
           }
         }
@@ -78,96 +80,126 @@
         "dinner_with_cal",
         "the_last_train",
         "until_september"
-      ]
+      ],
+      "settings": {
+        "auto_fill": true,
+        "preview_label": "Play preview",
+        "title": "Interactive Stories",
+        "eyebrow": "Editor's pick",
+        "save_label": "Save",
+        "list_label": "My list",
+        "browse_label": "Browse all stories",
+        "feature_count": 3
+      }
     },
     "library": {
       "type": "senson-interactive-story-library",
+      "blocks": {
+        "dinner_with_cal": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/01-Dinner-with-Cal.webp",
+            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp",
+            "genre": "Sci-fi · 3 episodes",
+            "name": "Dinner with Cal",
+            "character": "Cal",
+            "character_avatar": "shopify://shop_images/01-Cal-avatar.webp",
+            "character_link": "/pages/character/cal",
+            "description": "A photo under your plate proves you met three years before Cal was built.",
+            "audio": "",
+            "mood": "Sci-fi",
+            "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
+            "duration": 20,
+            "continue_link": "",
+            "story_link": "",
+            "featured": true,
+            "story_handle": "dinner-with-cal"
+          }
+        },
+        "the_last_train": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/02-The-Last-Train.webp",
+            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp",
+            "genre": "Slow burn · Free excerpt",
+            "name": "The Last Train",
+            "character": "Alex",
+            "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
+            "character_link": "",
+            "description": "Your ex takes the seat beside you on the midnight train.",
+            "audio": "",
+            "mood": "Slow burn",
+            "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
+            "duration": 30,
+            "continue_link": "",
+            "story_link": "",
+            "featured": true,
+            "story_handle": "the-last-train"
+          }
+        },
+        "until_september": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/03-Until-September.webp",
+            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp",
+            "genre": "Romance · Free excerpt",
+            "name": "Until September",
+            "character": "Kai",
+            "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
+            "character_link": "",
+            "description": "One sunset left before Kai goes home. You still have his spare key.",
+            "audio": "",
+            "mood": "Romance",
+            "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
+            "duration": 30,
+            "continue_link": "",
+            "story_link": "",
+            "featured": true,
+            "story_handle": "until-september"
+          }
+        }
+      },
+      "block_order": [
+        "dinner_with_cal",
+        "the_last_train",
+        "until_september"
+      ],
       "settings": {
+        "color_background": "#ffffff",
         "subtitle": "Interactive Stories",
-        "heading": "Browse by Mood",
-        "description": "<p>Discover a story that fits the way you want to feel, and meet the characters behind it.</p>",
-        "subtitle_color": "#F287EC",
-        "color_background": "#FFFFFF",
-        "heading_color": "#000000",
-        "description_color": "#000000",
-        "card_bg": "#F7E9F8",
-        "show_card_background": true,
-        "heading_font_size": 42,
-        "heading_font_size_mobile": 24,
         "subtitle_font_size": 24,
         "subtitle_font_size_mobile": 16,
+        "subtitle_color": "#f287ec",
+        "heading": "Browse by Mood",
+        "heading_mobile": "",
+        "heading_font_size": 42,
+        "heading_font_size_mobile": 24,
+        "heading_color": "#000000",
+        "heading_tag": "h2",
+        "description": "<p>Discover a story that fits the way you want to feel, and meet the characters behind it.</p>",
         "description_font_size": 16,
         "description_font_size_mobile": 14,
+        "description_color": "#000000",
+        "play_label": "Play preview",
+        "pause_label": "Pause preview",
+        "show_card_background": true,
+        "card_bg": "#f7e9f8",
+        "role_color": "#000000",
+        "name_color": "#000000",
+        "followers_color": "#000000",
+        "quote_color": "#000000",
         "desktop_padding_top": 60,
         "desktop_padding_bottom": 60,
         "mobile_padding_top": 45,
         "mobile_padding_bottom": 45,
         "auto_fill": true,
-        "page_size": 12,
+        "preview_label": "Play preview",
         "categories": "Romance, Slow burn, Mystery, Sci-fi, Fantasy",
         "all_label": "All",
         "empty_label": "No stories match this mood yet.",
-        "preview_label": "Play preview"
-      },
-      "blocks": {
-        "dinner_with_cal": {
-          "type": "story",
-          "settings": {
-            "name": "Dinner with Cal",
-            "image": "shopify://shop_images/01-Dinner-with-Cal.webp",
-            "genre": "Sci-fi · 3 episodes",
-            "mood": "Sci-fi",
-            "character": "Cal",
-            "character_avatar": "shopify://shop_images/01-Cal-avatar.webp",
-            "description": "A photo under your plate proves you met three years before Cal was built.",
-            "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
-            "duration": 20,
-            "featured": true,
-            "character_link": "/pages/character/cal",
-            "image_mobile": "shopify://shop_images/01-Cal-avatar.webp",
-            "story_handle": "dinner-with-cal"
-          }
-        },
-        "the_last_train": {
-          "type": "story",
-          "settings": {
-            "name": "The Last Train",
-            "image": "shopify://shop_images/02-The-Last-Train.webp",
-            "genre": "Slow burn · Free excerpt",
-            "mood": "Slow burn",
-            "character": "Alex",
-            "character_avatar": "shopify://shop_images/02-Alex-avatar.webp",
-            "description": "Your ex takes the seat beside you on the midnight train.",
-            "excerpt": "The doors close before you can move.\n“I can sit somewhere else,” Alex says.\nThere are forty empty seats. You move your bag.",
-            "duration": 30,
-            "featured": true,
-            "image_mobile": "shopify://shop_images/02-Alex-avatar.webp",
-            "story_handle": "the-last-train"
-          }
-        },
-        "until_september": {
-          "type": "story",
-          "settings": {
-            "name": "Until September",
-            "image": "shopify://shop_images/03-Until-September.webp",
-            "genre": "Romance · Free excerpt",
-            "mood": "Romance",
-            "character": "Kai",
-            "character_avatar": "shopify://shop_images/03-Kai-avatar.webp",
-            "description": "One sunset left before Kai goes home. You still have his spare key.",
-            "excerpt": "The tide reaches the corner of your blanket.\nKai presses the key back into your hand.\n“Keep it. I’ll need a reason to come back.”",
-            "duration": 30,
-            "featured": true,
-            "image_mobile": "shopify://shop_images/03-Kai-avatar.webp",
-            "story_handle": "until-september"
-          }
-        }
-      },
-      "block_order": [
-        "dinner_with_cal",
-        "the_last_train",
-        "until_september"
-      ]
+        "page_size": 12,
+        "show_sample_without_cover": false
+      }
     },
     "promo": {
       "type": "senson-interactive-story-promo",
@@ -177,29 +209,38 @@
         "title": "Seen the dinner scene?",
         "description": "Find out what Cal hid under your plate.",
         "cta": "Play episode 1",
-        "story_key": "Dinner with Cal",
-        "link": "/pages/character/cal"
+        "link": "/pages/character/cal",
+        "story_key": "Dinner with Cal"
       }
     },
     "related": {
       "type": "senson-interactive-character-strip",
-      "settings": {
-        "subtitle": "AI Characters",
-        "heading": "Meet the Characters",
-        "auto_fill": true,
-        "display_count": 8,
-        "directory_label": "All Characters",
-        "fallback_app_link": "https://app.senson.ai/",
-        "directory_link": "/pages/ai-character-chat"
-      },
       "blocks": {
-        "asher": {
+        "cal": {
           "type": "manual_character",
           "settings": {
-            "name": "Asher",
-            "portrait": "shopify://shop_images/Asher.jpg",
+            "name": "Cal",
+            "portrait": "shopify://shop_images/Cal.webp",
+            "profile_link": "/pages/character/cal",
+            "story_key": "Dinner with Cal"
+          }
+        },
+        "alex": {
+          "type": "manual_character",
+          "settings": {
+            "name": "Alex",
+            "portrait": "shopify://shop_images/02-Alex-avatar.webp",
             "profile_link": "",
-            "story_key": ""
+            "story_key": "The Last Train"
+          }
+        },
+        "kai": {
+          "type": "manual_character",
+          "settings": {
+            "name": "Kai",
+            "portrait": "shopify://shop_images/KAI_-_M6.jpg",
+            "profile_link": "",
+            "story_key": "Until September"
           }
         },
         "carmen": {
@@ -220,31 +261,13 @@
             "story_key": ""
           }
         },
-        "kai": {
+        "asher": {
           "type": "manual_character",
           "settings": {
-            "name": "Kai",
-            "portrait": "shopify://shop_images/KAI_-_M6.jpg",
+            "name": "Asher",
+            "portrait": "shopify://shop_images/Asher.jpg",
             "profile_link": "",
-            "story_key": "Until September"
-          }
-        },
-        "cal": {
-          "type": "manual_character",
-          "settings": {
-            "name": "Cal",
-            "portrait": "shopify://shop_images/Cal.webp",
-            "profile_link": "/pages/character/cal",
-            "story_key": "Dinner with Cal"
-          }
-        },
-        "alex": {
-          "type": "manual_character",
-          "settings": {
-            "name": "Alex",
-            "portrait": "shopify://shop_images/02-Alex-avatar.webp",
-            "profile_link": "",
-            "story_key": "The Last Train"
+            "story_key": ""
           }
         }
       },
@@ -255,24 +278,19 @@
         "carmen",
         "jasper",
         "asher"
-      ]
+      ],
+      "settings": {
+        "subtitle": "AI Characters",
+        "heading": "Meet the Characters",
+        "auto_fill": true,
+        "display_count": 8,
+        "directory_link": "/pages/ai-character-chat",
+        "directory_label": "All Characters",
+        "fallback_app_link": "https://app.senson.ai/"
+      }
     },
     "faq": {
       "type": "web-introduction-faq",
-      "settings": {
-        "eyebrow": "Questions, Answered",
-        "title": "Before You Start a Story",
-        "description": "<p>Find answers about interactive stories, previews, and how to continue.</p>",
-        "background_color": "#000000",
-        "title_color": "#FFFFFF",
-        "description_color": "#FFFFFF",
-        "question_color": "#FFFFFF",
-        "answer_color": "#999999",
-        "divider_color": "#333333",
-        "accent_color": "#F287EC",
-        "padding_desktop": 80,
-        "padding_mobile": 40
-      },
       "blocks": {
         "q1": {
           "type": "faq",
@@ -300,7 +318,21 @@
         "q1",
         "q2",
         "q3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Questions, Answered",
+        "title": "Before you begin.",
+        "description": "<p>Find answers about interactive stories, previews, and how to continue.</p>",
+        "background_color": "#000000",
+        "accent_color": "#f287ec",
+        "title_color": "#ffffff",
+        "description_color": "#ffffff",
+        "question_color": "#ffffff",
+        "answer_color": "#999999",
+        "divider_color": "#333333",
+        "padding_desktop": 80,
+        "padding_mobile": 40
+      }
     },
     "content_footer": {
       "type": "web-introduction-footer",
