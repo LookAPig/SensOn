@@ -186,7 +186,8 @@
         "cta": "Play episode 1",
         "story_key": "Dinner with Cal",
         "link": "/pages/character/cal"
-      }
+      },
+      "disabled": true
     },
     "related": {
       "type": "senson-interactive-character-strip",
