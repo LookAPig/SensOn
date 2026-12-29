@@ -192,7 +192,7 @@
     </div>
 
 
-    <div class="grid">
+    <div class="grid" data-senson-auto-track>
       {% for block in section.blocks %}
         {% assign story_key = block.settings.story_handle | default: block.settings.name | handleize %}
         {% assign story = shop.metaobjects.senson_interactive_story[story_key] %}
@@ -263,7 +263,7 @@
   </div>
 {% render 'senson-interactive-story-dialog', section: section %}
 </interactive-story-library>
-{% render 'senson-list-assets' %}
+{% unless template.suffix == "ai-characters" or template.suffix == "interactive-stories" or metaobject.system.type == "senson_character" %}{% render 'senson-list-assets' %}{% endunless %}
 <script src="{{ 'senson-interactive-stories.js' | asset_url }}" defer></script>
 {% endif %}
 <style>/* Independent site V2 layout alignment */@media(min-width:750px){#shopify-section-{{ section.id }} .asc .inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;margin-inline:auto;padding-inline:0}}</style>

@@ -1,4 +1,6 @@
+{% unless template.suffix == "ai-characters" or template.suffix == "interactive-stories" or metaobject.system.type == "senson_character" %}
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
+{% endunless %}
 <dialog class="is-dialog senson-player-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
   <div class="player-header">
     <button class="is-close" type="button" data-is-close aria-label="{{ 'senson_content.close' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>

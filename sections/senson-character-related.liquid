@@ -138,7 +138,7 @@
       {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}
       <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
     </div>
-    <div class="acg__grid">{{ cards }}</div>
+    <div class="acg__grid" data-senson-auto-track>{{ cards }}</div>
     {% if shown == 0 and request.design_mode %}<p>Select related metaobjects, or add a manual character card below.</p>{% endif %}
     {% if section.settings.directory_link != blank %}<div class="related-cta">{% render 'button',content:section.settings.directory_label,href:section.settings.directory_link,style:'solid' %}</div>{% endif %}
   </div>

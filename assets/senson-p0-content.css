@@ -1,0 +1,84 @@
+/* Shared CTA system for AI Characters, Interactive Stories and character metaobject pages only. */
+#main.senson-p0-content{
+ --p0-cta-width:220px;--p0-cta-height:48px;--p0-cta-radius:24px;--p0-cta-type:18px;
+ --p0-cta-py:12px;--p0-cta-px:28px;--p0-cta-gap:24px;
+ --p0-pink:#F287EC;--p0-pink-hover:#DF7CD9;--p0-ink:#09020e;
+}
+@media(max-width:749px){#main.senson-p0-content{
+ --p0-cta-width:240px;--p0-cta-height:44px;--p0-cta-radius:22px;--p0-cta-type:14px;
+ --p0-cta-py:10px;--p0-cta-px:20px;--p0-cta-gap:15px;
+}}
+#main.senson-p0-content :is(.ac-banner__button,.web_intro_banner .buttons .button,.is-feature .is-primary,.story-cta .button,.related-cta .button,.is-character-cta .is-character-link,.scp-meet .actions .button,.acg__chat,.web_intro_footer .button,.scp-more .mini-cta,.short-drama-dialog .dialog-cta .button,.is-dialog [data-is-profile-cta]):not([hidden]){
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px;
+ box-sizing:border-box!important;width:var(--p0-cta-width)!important;max-width:100%!important;min-width:0!important;
+ height:var(--p0-cta-height)!important;min-height:var(--p0-cta-height)!important;padding:var(--p0-cta-py) var(--p0-cta-px)!important;
+ font-family:MabryPro,Arial,sans-serif!important;font-size:var(--p0-cta-type)!important;font-weight:500!important;line-height:1.2!important;
+ border:1px solid var(--p0-pink)!important;border-radius:var(--p0-cta-radius)!important;
+ color:var(--p0-ink)!important;background:var(--p0-pink)!important;
+ text-align:center;text-decoration:none!important;text-transform:none;
+ transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease!important;opacity:1!important;
+}
+#main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary,.short-drama-dialog .dialog-cta .button--outline,.scp-meet .actions .character-outline,.scp-more .mini-cta):not([hidden]){
+ background:transparent!important;color:#fff!important;border-color:#fff!important;
+}
+#main.senson-p0-content :is(.ac-banner__button,.web_intro_banner .buttons .button,.is-feature .is-primary,.story-cta .button,.related-cta .button,.is-character-cta .is-character-link,.scp-meet .actions .button,.acg__chat,.web_intro_footer .button,.scp-more .mini-cta,.short-drama-dialog .dialog-cta .button,.is-dialog [data-is-profile-cta]) .button__content{
+ padding:0!important;color:inherit!important;font:inherit!important;display:flex;align-items:center;justify-content:center;white-space:normal;min-width:0
+}
+@media(hover:hover){
+ #main.senson-p0-content :is(.ac-banner__primary,.web_intro_banner .buttons .button_primary,.is-feature .is-primary,.story-cta .button,.related-cta .button,.is-character-cta .is-character-link,.scp-meet .actions .character-primary,.acg__chat,.web_intro_footer .button,.short-drama-dialog .dialog-cta .button:not(.button--outline),.is-dialog [data-is-profile-cta]):not([disabled]):not([aria-disabled="true"]):hover{
+  background:var(--p0-pink-hover)!important;border-color:var(--p0-pink-hover)!important;color:var(--p0-ink)!important;opacity:1!important
+ }
+ #main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary,.short-drama-dialog .dialog-cta .button--outline,.scp-meet .actions .character-outline,.scp-more .mini-cta,.is-top-actions .is-browse):not([disabled]):not([aria-disabled="true"]):hover{
+  background:transparent!important;color:var(--p0-pink)!important;border-color:var(--p0-pink)!important;opacity:1!important
+ }
+}
+/* A paired CTA in a pale card uses dark outline for legibility; dark surfaces use white. */
+#main.senson-p0-content :is(.scp-meet .actions .character-outline,.scp-more .mini-cta){color:var(--p0-ink)!important;border-color:var(--p0-ink)!important}
+@media(hover:hover){#main.senson-p0-content :is(.scp-meet .actions .character-outline,.scp-more .mini-cta):hover{color:#9b347f!important;border-color:#9b347f!important}}
+#main.senson-p0-content :is(.ac-banner__actions,.web_intro_banner .buttons,.scp-meet .profile .actions,.is-actions,.dialog-cta){gap:var(--p0-cta-gap)!important}
+#main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary:has(.play_icon)){
+ padding:6px 24px 6px 8px!important;gap:10px!important
+}
+#main.senson-p0-content :is(.ac-banner__play-icon,.web_intro_banner .play_icon){background:var(--p0-pink)!important}
+#main.senson-p0-content :is(.ac-banner__play-icon,.web_intro_banner .play_icon) svg{color:var(--p0-ink)!important}
+#main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,2vw,28px)!important;align-self:center}
+#main.senson-p0-content .short-drama-dialog .dialog-cta .button{width:100%!important;max-width:var(--p0-cta-width)!important;padding-inline:10px!important;justify-self:center}
+#main.senson-p0-content .is-top-actions .is-browse{border-color:#fff;color:#fff;transition:color 200ms ease,border-color 200ms ease;background:transparent}
+@media(max-width:749px){
+ #main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary:has(.play_icon)){padding:5px 18px 5px 6px!important}
+ #main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,3vw,20px)!important}
+}
+@media(prefers-reduced-motion:reduce){#main.senson-p0-content :is(.ac-banner__button,.button,.acg__chat,.is-primary,.is-character-link,.is-browse,.mini-cta){transition:none!important}}
+/* Keep the shared player and list surfaces dark, even if section styles load in a different order. */
+#main.senson-p0-content dialog.senson-player-dialog{color:#fff!important;background:#100D14!important;color-scheme:dark}
+#main.senson-p0-content dialog.senson-player-dialog .player-header{color:#fff}
+#main.senson-p0-content [data-senson-list]{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#main.senson-p0-content .senson-list-icon{display:block;flex:none;width:17px;height:17px}
+@media(max-width:749px){#main.senson-p0-content [data-senson-list]{gap:4px}#main.senson-p0-content .senson-list-icon{width:14px;height:14px}}
+/* Overflow carousel rows. Individual filters, favorites and video-overlay buttons stay compact. */
+#main.senson-p0-content [data-senson-auto-track]{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#main.senson-p0-content [data-senson-auto-track]::-webkit-scrollbar{display:none}
+#main.senson-p0-content [data-senson-auto-track].acg__grid{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:24px}
+#main.senson-p0-content [data-senson-auto-track].acg__grid .acg__card{flex:0 0 calc((100% - (var(--related-cols,4) - 1)*24px)/var(--related-cols,4));max-width:none;scroll-snap-align:start}
+@media(max-width:749px){
+ #main.senson-p0-content .is-slider [data-senson-auto-track].grid{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto}
+ #main.senson-p0-content .is-slider [data-senson-auto-track].grid .card{flex:0 0 calc((100% - 12px)/2);max-width:none;scroll-snap-align:start}
+ #main.senson-p0-content [data-senson-auto-track].acg__grid{gap:12px}
+ #main.senson-p0-content [data-senson-auto-track].acg__grid .acg__card{flex-basis:calc((100% - 12px)/2)}
+}
+
+/* Figma floating close control: circle center sits on the dialog's top edge. */
+@media(min-width:750px) and (min-height:540px){
+ #main.senson-p0-content dialog.short-drama-dialog{overflow:visible}
+ #main.senson-p0-content dialog.short-drama-dialog :is(.close,.is-close){top:-17px;right:-14px;width:34px;height:34px;background:#100D14;border-color:#514655}
+ #main.senson-p0-content dialog.short-drama-dialog .short-drama-info{max-height:calc(100dvh - 150px);overflow:auto;scrollbar-width:none}
+ #main.senson-p0-content dialog.short-drama-dialog .short-drama-info::-webkit-scrollbar{display:none}
+}
+@media(max-width:749px){
+ #main.senson-p0-content dialog.short-drama-dialog :is(.close,.is-close){right:10px;top:10px}
+}
+/* Fade between featured stories, never animate for reduced-motion users. */
+@media(prefers-reduced-motion:no-preference){
+ #main.senson-p0-content [data-is-feature-slide]:not([hidden]){animation:senson-feature-fade .35s ease}
+ @keyframes senson-feature-fade{from{opacity:.55}to{opacity:1}}
+}

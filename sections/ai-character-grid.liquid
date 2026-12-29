@@ -17,7 +17,7 @@
       {% if section.settings.description != blank %}<div class="acg__description">{{ section.settings.description }}</div>{% endif %}
     </div>
     <div class="acg__filters" role="group" aria-label="{{ section.settings.heading | escape }}">
-      <div class="acg__list-tools"><button type="button" data-senson-list="characters">{{ "senson_content.my_list" | t }}</button></div>
+      <div class="acg__list-tools"><button type="button" data-senson-list="characters">{% render "senson-my-list-icon" %}{{ "senson_content.my_list" | t }}</button></div>
       <button type="button" class="acg__filter" data-acg-filter="all" aria-pressed="true">{{ section.settings.all_label | escape }}</button>
       {% for category in character_filters %}
         {%- assign category_label = category | strip -%}
@@ -55,7 +55,7 @@
       <span class="acg__page-status visually-hidden" data-acg-page-status role="status" aria-live="polite"></span>
     </nav>
   </div>
-{% render 'senson-list-assets' %}
+{% unless template.suffix == "ai-characters" or template.suffix == "interactive-stories" or metaobject.system.type == "senson_character" %}{% render 'senson-list-assets' %}{% endunless %}
 </ai-character-grid>
 {% endif %}
 {% style %}

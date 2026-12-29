@@ -356,7 +356,9 @@
     </div>
   </div>
   {% assign modal_cover = main_story.cover_mobile.value | default: main_story.cover.value | default: metaobject.story_image.value | default: metaobject.background.value %}
+{% unless template.suffix == "ai-characters" or template.suffix == "interactive-stories" or metaobject.system.type == "senson_character" %}
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
+{% endunless %}
   <dialog class="senson-episode-dialog senson-player-dialog short-drama-dialog" aria-labelledby="episode-title-{{ section.id }}">
     <div class="player-header">
       {% if modal_cover != blank %}{{ modal_cover | image_url: width: 1360 | image_tag: class:'player-cover',widths:'480,720,960,1360',sizes:'(max-width:749px) 95vw,680px',loading:'eager',alt:'' }}{% endif %}
@@ -407,9 +409,8 @@ if (!customElements.get('senson-episode-player')) {
         video.pause();video.removeAttribute('src');current=index;
         const ep=items[index], locked=ep.dataset.locked==='true', playable=!locked&&!!ep.dataset.video;
         this.querySelectorAll('[data-detail-episode]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.detailEpisode)===index)));
-        $('[data-title]').textContent=ep.dataset.title; 
         $('[data-episode-kicker]').textContent={{ main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
-        $("[data-title]").textContent=$("[data-episode-kicker]").textContent
+        dialog.querySelector("h2[data-title]").textContent=dialog.querySelector("[data-episode-kicker]").textContent;
         $('[data-preview]').hidden=locked;$('[data-locked-panel]').hidden=!locked;
         $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
         $('[data-unlock]').textContent={{ 'senson_content.unlock_episode_three' | t | json }};

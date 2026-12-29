@@ -31,7 +31,7 @@
 @media(max-width:749px){#shopify-section-{{ section.id }} .is-feature-arrow{width:28px;height:28px;font-size:20px;background:#100b1680}#shopify-section-{{ section.id }} .is-feature-arrow[data-carousel-prev]{left:5px}#shopify-section-{{ section.id }} .is-feature-arrow[data-carousel-next]{right:5px}}
 </style>
 <senson-story-feature-carousel class="is-feature" data-is-feature><div class="container">
-<div class="is-top"><h1 class="is-heading">{{ section.settings.title | escape }}</h1><div class="is-top-actions"><a href="#explore-stories" class="is-browse">{{ section.settings.browse_label | escape }}</a><button class="is-list" type="button" data-senson-list="stories">{{ section.settings.list_label | escape }}</button></div></div>
+<div class="is-top"><h1 class="is-heading">{{ section.settings.title | escape }}</h1><div class="is-top-actions"><a href="#explore-stories" class="is-browse">{{ section.settings.browse_label | escape }}</a><button class="is-list" type="button" data-senson-list="stories">{% render "senson-my-list-icon" %}{{ section.settings.list_label | escape }}</button></div></div>
 <div class="is-feature-stage">
 {% if section.settings.auto_fill %}{% for story in shop.metaobjects.senson_interactive_story.values %}
 {% if story.featured.value and story.cover.value != blank %}{% render 'senson-interactive-story-feature',story:story,section:section,index:shown %}{% assign slug=story.system.handle | handleize | prepend:'|' | append:'|' %}{% assign seen=seen | append:slug %}{% assign shown=shown | plus:1 %}{% if shown >= section.settings.feature_count %}{% break %}{% endif %}{% endif %}

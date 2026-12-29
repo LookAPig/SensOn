@@ -202,6 +202,13 @@
   {%- endif -%}
     {{ 'senson-region.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'senson-region.js' | asset_url }}" defer></script>
+    {%- assign senson_content_page = false -%}
+    {%- if template.suffix == "ai-characters" or template.suffix == "interactive-stories" or metaobject.system.type == "senson_character" -%}
+      {%- assign senson_content_page = true -%}
+      {{ "senson-player-ui.css" | asset_url | stylesheet_tag }}
+      {{ "senson-p0-content.css" | asset_url | stylesheet_tag }}
+      <script src="{{ "senson-content-scroll.js" | asset_url }}" defer></script>
+    {%- endif -%}
   </head>
 
   {% liquid
@@ -261,7 +268,8 @@
       {%- endunless -%}
     {%- endif -%}
 
-    <main id="main" class="anchor">
+    <main id="main" class="anchor{% if senson_content_page %} senson-p0-content{% endif %}">
+      {% if senson_content_page %}{% render "senson-list-assets" %}{% endif %}
       {{ content_for_layout }}
     </main>
 

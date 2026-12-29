@@ -16,7 +16,7 @@
 {% assign shown=0 %}{% assign seen='|' %}
 <section class="is-characters"><div class="container">
 <div class="is-character-heading"><p>{{ section.settings.subtitle | escape }}</p><h2>{{ section.settings.heading | escape }}</h2></div>
-<div class="is-character-list">
+<div class="is-character-list" data-senson-auto-track>
 {% if section.settings.auto_fill %}{% for profile in shop.metaobjects.senson_character.values %}
 {% assign name=profile.name.value %}{% assign portrait=profile.avatar.value | default:profile.portrait.value %}{% assign slug=name | handleize | prepend:'|' | append:'|' %}
 {% if name != blank and portrait != blank %}{% unless seen contains slug %}

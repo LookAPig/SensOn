@@ -3,9 +3,9 @@
  if(window.SensOnPreviewRoute)return;
  const localeRoot={{ routes.root_url | json }}.replace(/\/$/,'');
  const previewRoutes={% if request.host contains 'shopifypreview.com' %}{
- '/pages/ai-character-chat':'/pages?preview_key=59f77615db37ea092d47a57381e5eb0c',
- '/pages/interactive-stories':'/pages?preview_key=03b9768efb2e0be5e29160990d7bfc50',
- '/pages/character/cal':'/metaobjects_preview?preview_key=f9cfdf77ca2e60e9049cc056b5a9f32a'
+ '/pages/ai-character-chat':'/pages?preview_key=cbd6d68e34fec7edc9b328fc01093c7a',
+ '/pages/interactive-stories':'/pages?preview_key=dad17d5b56788bee6f1c3c5309acdf12',
+ '/pages/character/cal':'/metaobjects_preview?preview_key=b11c015da8e41cdcf89adb67462ef283'
  }{% else %}{}{% endif %};
  const formal=['/pages/ai-character-chat','/pages/interactive-stories','/pages/character/cal'];
  window.SensOnPreviewRoute=function(input){

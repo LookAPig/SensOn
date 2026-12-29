@@ -549,8 +549,8 @@ body:not(:has(#character-first-episode)) #shopify-section-{{ section.id }} a[hre
     
     <div class="character-list-tools">
       <button type="button" data-senson-character-save="{{ metaobject.system.handle | escape }}" data-name="{{ metaobject.name.value | escape }}" data-url="{{ metaobject.system.url | escape }}" data-cover="{% if metaobject.avatar.value != blank %}{{ metaobject.avatar.value | image_url: width:160 }}{% endif %}" aria-pressed="false" aria-label="{{ 'senson_content.save_character' | t | escape }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
-      <button type="button" data-senson-list="characters">{{ 'senson_content.my_list' | t }}</button></div>
-    {% render 'senson-list-assets' %}
+      <button type="button" data-senson-list="characters">{% render "senson-my-list-icon" %}{{ 'senson_content.my_list' | t }}</button></div>
+    {% unless template.suffix == "ai-characters" or template.suffix == "interactive-stories" or metaobject.system.type == "senson_character" %}{% render 'senson-list-assets' %}{% endunless %}
     <div class="text_block">
       {%- if metaobject.name.value != blank or character_tag != blank -%}
         <div class="tag character-theme-heading"><h1>{{ metaobject.name.value | escape }}</h1>{% if character_tag != blank %}<span> · {{ character_tag | escape }}</span>{% endif %}</div>
