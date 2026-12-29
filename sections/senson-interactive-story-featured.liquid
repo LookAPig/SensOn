@@ -40,6 +40,7 @@
 {% if shown > 1 %}<button class="is-feature-arrow" type="button" data-carousel-prev aria-label="{{ 'senson_content.prev_story' | t | escape }}">‹</button><button class="is-feature-arrow" type="button" data-carousel-next aria-label="{{ 'senson_content.next_story' | t | escape }}">›</button>{% endif %}</div>
 </div></senson-story-feature-carousel>
 <script src="{{ 'senson-feature-swipe.js' | asset_url }}" defer></script>
+<style>/* Independent site V2 layout alignment */@media(min-width:750px){#shopify-section-{{ section.id }} .is-copy{margin-inline-start:max(0px,calc((100% - 1624px)/2 - 45px))}}</style>
 {% schema %}
 {
   "name": "Featured story picks",
