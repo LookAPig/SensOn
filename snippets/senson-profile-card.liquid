@@ -10,6 +10,7 @@
   endif
   assign name = profile.name.value | default: block.settings.name
   assign portrait = profile.portrait.value | default: block.settings.portrait
+  assign avatar = profile.avatar.value | default: block.settings.avatar | default: portrait
   assign tags = block.settings.tags
   assign quote = block.settings.quote
   assign audio = block.settings.audio
@@ -27,7 +28,7 @@
           {%- assign role_tags = normalized_tags | split: ',' -%}
           <article class="acg__card" data-acg-card data-tags="{{ normalized_tags | downcase | escape }}" {{ block.shopify_attributes }}>
             <div class="acg__media">
-              {% if name != blank %}<button type="button" class="acg__favorite" data-senson-character-save="{{ profile.system.handle | default: name | handleize }}" data-name="{{ name | escape }}" data-url="{{ profile_url | escape }}" data-cover="{% if portrait != blank %}{{ portrait | image_url: width:160 }}{% endif %}" aria-label="Save {{ name | escape }}" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>{% endif %}
+              {% if name != blank %}<button type="button" class="acg__favorite" data-senson-character-save="{{ profile.system.handle | default: name | handleize }}" data-name="{{ name | escape }}" data-url="{{ profile_url | escape }}" data-cover="{% if avatar != blank %}{{ avatar | image_url: width:160 }}{% endif %}" aria-label="Save {{ name | escape }}" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>{% endif %}
               {% if portrait != blank %}
                 {% if profile_url != blank %}<a href="{{ profile_url | escape }}" style="display:block;height:100%">{% endif %}{{ portrait | image_url: width: 800 | image_tag: widths: '240,360,480,600,800', sizes: '(max-width: 749px) 48vw, (max-width: 999px) 33vw, 20vw', class: 'acg__portrait', loading: 'lazy', alt: name }}{% if profile_url != blank %}</a>{% endif %}
               {% else %}
@@ -52,7 +53,7 @@
               {% endif %}
             </div>
             <div class="acg__content">
-              <h3 class="acg__name">{% if profile_url != blank %}<a href="{{ profile_url | escape }}">{% endif %}{{ name | default: 'Character name' | escape }}{% if profile_url != blank %}</a>{% endif %}</h3>
+              <h3 class="acg__name">{% if avatar != blank %}{{ avatar | image_url: width: 96 | image_tag: class: "acg__avatar", loading: "lazy", alt: "" }}{% endif %}{% if profile_url != blank %}<a href="{{ profile_url | escape }}">{% endif %}{{ name | default: 'Character name' | escape }}{% if profile_url != blank %}</a>{% endif %}</h3>
               {% if quote != blank %}
                 <p class="acg__quote">{{ quote | escape | newline_to_br }}</p>
               {% elsif request.design_mode %}

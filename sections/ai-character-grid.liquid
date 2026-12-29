@@ -69,7 +69,7 @@
   #CharacterGrid-{{ section.id }} .acg__filters {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
   #CharacterGrid-{{ section.id }} .acg__filter {font:inherit;font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;padding:4px 12px;min-height:28px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:transparent;color:inherit;cursor:pointer;}
   #CharacterGrid-{{ section.id }} .acg__filter[aria-pressed="true"] {color:var(--acg-accent);background:transparent;border-color:var(--acg-accent);}
-  #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;}
+  #CharacterGrid-{{ section.id }} .acg__grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
   #CharacterGrid-{{ section.id }} .acg__card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;background:var(--acg-card);}
   #CharacterGrid-{{ section.id }} .acg__card[hidden],#CharacterGrid-{{ section.id }} .acg__empty[hidden] {display:none;}
   #CharacterGrid-{{ section.id }} .acg__media {position:relative;aspect-ratio:4/5;overflow:hidden;background:#292432;}
@@ -152,8 +152,8 @@ if (!customElements.get('ai-character-grid')) {
       const next = this.querySelector('[data-acg-next]');
       const status = this.querySelector('[data-acg-page-status]');
       const grid = this.querySelector('.acg__grid');
-      const desktop = window.matchMedia('(min-width:1000px)');
-      const getSize = () => desktop.matches ? 10 : 6;
+      const desktop = window.matchMedia('(min-width:1200px)');
+      const getSize = () => desktop.matches ? 8 : 6;
       let activeFilter = 'all', page = 1;
       const getMatches = () => cards.filter(card => activeFilter === 'all' || card.dataset.tags.split(',').map(t=>t.trim().toLowerCase()).includes(activeFilter));
       const renderPage = () => {
@@ -211,7 +211,7 @@ if (!customElements.get('ai-character-grid')) {
   });
 }
 </script>
-<style>/* Independent site V2 layout alignment */@media(min-width:750px){#CharacterGrid-{{ section.id }} .acg__inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;margin-inline:auto;padding-inline:0}#CharacterGrid-{{ section.id }} .acg__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}#CharacterGrid-{{ section.id }} .acg__card{flex:0 0 calc((100% - 96px)/5);max-width:calc((100% - 96px)/5)}}@media(min-width:750px) and (max-width:1599px){#CharacterGrid-{{ section.id }} .acg__grid{gap:16px}#CharacterGrid-{{ section.id }} .acg__card{flex-basis:calc((100% - 32px)/3);max-width:calc((100% - 32px)/3)}}#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools{margin:0;flex:0 0 auto}#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools button{min-height:28px;line-height:1.2;white-space:nowrap}@media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools button{min-height:26px;font-size:12px;padding:4px 10px}#CharacterGrid-{{ section.id }} .acg__filters .acg__filter[data-acg-filter="all"]{margin-inline-start:0}}</style>
+<style>/* Independent site V2 layout alignment */@media(min-width:750px){#CharacterGrid-{{ section.id }} .acg__inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;margin-inline:auto;padding-inline:0}#CharacterGrid-{{ section.id }} .acg__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}#CharacterGrid-{{ section.id }} .acg__card{flex:0 0 calc((100% - 72px)/4);max-width:calc((100% - 72px)/4)}}@media(min-width:750px) and (max-width:1199px){#CharacterGrid-{{ section.id }} .acg__grid{gap:16px}#CharacterGrid-{{ section.id }} .acg__card{flex-basis:calc((100% - 32px)/3);max-width:calc((100% - 32px)/3)}}#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools{margin:0;flex:0 0 auto}#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools button{min-height:28px;line-height:1.2;white-space:nowrap}@media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools button{min-height:26px;font-size:12px;padding:4px 10px}#CharacterGrid-{{ section.id }} .acg__filters .acg__filter[data-acg-filter="all"]{margin-inline-start:0}}</style>
 {% schema %}
 {
   "name": "Find your character",
@@ -306,6 +306,7 @@ if (!customElements.get('ai-character-grid')) {
           "id": "portrait",
           "label": "Character portrait"
         },
+        {"type": "image_picker", "id": "avatar", "label": "Avatar"},
         {
           "type": "text",
           "id": "name",

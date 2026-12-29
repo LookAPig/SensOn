@@ -82,3 +82,13 @@
  #main.senson-p0-content [data-is-feature-slide]:not([hidden]){animation:senson-feature-fade .35s ease}
  @keyframes senson-feature-fade{from{opacity:.55}to{opacity:1}}
 }
+
+/* Portrait remains the large media; independent metaobject avatar accompanies the character name. */
+#main.senson-p0-content .acg__name{display:flex;align-items:center;gap:8px;min-width:0}
+#main.senson-p0-content .acg__avatar{width:32px;height:32px;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;flex:none}
+#main.senson-p0-content .acg__preview{z-index:2}
+#main.senson-p0-content .acg__media:has(video[data-acg-video]) .acg__tag-stack{z-index:3}
+@media(max-width:749px){#main.senson-p0-content .acg__name{gap:6px}#main.senson-p0-content .acg__avatar{width:26px;height:26px}}
+/* A draft with no video file uses the normal poster treatment, not a launch announcement. */
+#main.senson-p0-content .short-video-notice.is-demo-play{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:19px;border-radius:50%;background:rgba(255,255,255,.23);color:#fff}
+#main.senson-p0-content .short-video-notice.is-demo-play[hidden]{display:none}

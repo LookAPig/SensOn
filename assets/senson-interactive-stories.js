@@ -21,7 +21,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
    if(b.matches('[data-is-remove]')){this.toggleSaved(b.dataset.isRemove);this.renderList()}
   },opt);
   this.d.addEventListener('close',()=>{this.stop();const trigger=this.trigger;if(trigger?.isConnected)trigger.focus()},opt);
-  this.video.addEventListener('error',()=>{if(!this.video.getAttribute('src'))return;this.video.hidden=true;this.q('[data-is-video-notice]').hidden=false;this.q('[data-is-video-notice]').textContent=this.text('video_unavailable','Video coming soon');this.q('[data-is-video-poster]').hidden=false;this.q('[data-is-status]').textContent=this.text('video_unavailable','Video coming soon');this.q('[data-is-line]').hidden=false;this.q('[data-is-line]').textContent=this.current?.querySelector('[data-is-summary]')?.textContent||this.text('video_unavailable','Video coming soon')},opt);
+  this.video.addEventListener('error',()=>{if(!this.video.getAttribute('src'))return;this.video.hidden=true;this.q('[data-is-video-notice]').hidden=false;this.q('[data-is-video-notice]').classList.remove('is-demo-play');this.q('[data-is-video-notice]').textContent=this.text('video_unavailable','Video unavailable');this.q('[data-is-video-poster]').hidden=false;this.q('[data-is-status]').textContent=this.text('video_unavailable','Video unavailable');this.q('[data-is-line]').hidden=false;this.q('[data-is-line]').textContent=this.current?.querySelector('[data-is-summary]')?.textContent||this.text('video_unavailable','Video unavailable')},opt);
   this.video.addEventListener('play',()=>document.querySelectorAll('video').forEach(v=>{if(v!==this.video)v.pause()}),opt);
   this.render();this.syncSaved();
   const savedKey=new URLSearchParams(location.search).get("saved_story");if(savedKey&&this.byKey.has(savedKey)&&this.q("#explore-stories"))this.openPreview(savedKey);
@@ -47,7 +47,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
    const btn=document.createElement('button');btn.type='button';btn.dataset.isEpisode=String(i);btn.setAttribute('aria-pressed','false');
    const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');
    const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.title;
-   const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):ep.video?this.text('free_preview','Free preview'):this.text('video_unavailable','Video coming soon');
+   const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):this.text('free_preview','Free preview');
    btn.append(number,title,state);list.append(btn);
   });
   const character=this.q('[data-is-open-character]');character.hidden=!d.character;
@@ -64,14 +64,14 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   this.video.pause();this.video.removeAttribute('src');
   this.lines=ep.locked?[]:(ep.excerpt||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const playable=!ep.locked&&!!ep.video;
-  this.video.hidden=!playable;const cover=d.mobileCover||d.cover;const poster=this.q('[data-is-video-poster]');poster.hidden=playable||!cover;if(cover)poster.src=cover;else poster.removeAttribute('src');const notice=this.q('[data-is-video-notice]');notice.hidden=playable;notice.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):this.text('video_unavailable','Video coming soon');
+  this.video.hidden=!playable;const cover=d.mobileCover||d.cover;const poster=this.q('[data-is-video-poster]');poster.hidden=playable||!cover;if(cover)poster.src=cover;else poster.removeAttribute('src');const notice=this.q('[data-is-video-notice]');notice.hidden=playable;notice.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):'▶';notice.classList.toggle('is-demo-play',!ep.locked&&!playable);
   if(playable){this.video.poster=cover;this.video.src=ep.video}
   this.video.load();
   this.q('[data-is-details]').hidden=ep.locked||!this.lines.length;this.q('[data-is-details]').open=false;
   this.q('[data-is-transcript]').textContent=this.lines.join('\n');
-  this.q('[data-is-status]').textContent=ep.locked?this.text('episode_locked','Locked'):playable?this.text('video_preview','Free video preview'):this.text('video_unavailable','Video coming soon');
+  this.q('[data-is-status]').textContent=ep.locked?this.text('episode_locked','Locked'):this.text('video_preview','Free video preview');
   this.q('[data-is-line]').hidden=playable;
-  this.q('[data-is-line]').textContent=ep.locked?this.text('register_continue','Create an account to continue this story in SensOn.'):this.current.querySelector('[data-is-summary]')?.textContent||this.lines[0]||this.text('video_unavailable','Video coming soon');
+  this.q('[data-is-line]').textContent=ep.locked?this.text('register_continue','Create an account to continue this story in SensOn.'):this.current.querySelector('[data-is-summary]')?.textContent||this.lines[0]||'';
   const a=this.q('[data-is-continue]');
   const next=this.q("[data-is-next]");next.hidden=ep.locked||!this.episodes[i+1];next.textContent=this.episodes[i+1]?.locked?next.dataset.unlockLabel:next.dataset.nextLabel;a.classList.toggle("button--outline",!next.hidden);
   a.href=ep.locked?(ep.link||d.continue||'https://app.senson.ai/'):(d.storyLink||d.continue||'https://app.senson.ai/');

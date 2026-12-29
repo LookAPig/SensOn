@@ -414,26 +414,26 @@ if (!customElements.get('senson-episode-player')) {
         $('[data-preview]').hidden=locked;$('[data-locked-panel]').hidden=!locked;
         $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
         $('[data-unlock]').textContent={{ 'senson_content.unlock_episode_three' | t | json }};
-        $('[data-mode]').textContent=playable?availableLabel:unavailableLabel;
+        $('[data-mode]').textContent=locked?lockedLabel:availableLabel;
         const lines=[...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
         $('[data-transcript]').hidden=!lines||locked;$('[data-transcript]').open=false;$('[data-full-text]').textContent=lines;
         $('[data-line]').hidden=playable||!lines;$('[data-line]').textContent=lines.split('\n')[0]||'';
-        $('[data-no-preview]').hidden=playable||!!lines;
+        $('[data-no-preview]').hidden=true;
         $('[data-next]').hidden=index>=items.length-1;
         if(index<items.length-1)$('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
         video.hidden=!playable;const poster=$('.short-video-poster');if(poster)poster.hidden=playable;
-        const notice=$('[data-video-notice]');notice.hidden=playable;notice.textContent=locked?'🔒 '+lockedLabel:unavailableLabel;
+        const notice=$('[data-video-notice]');notice.hidden=playable;notice.textContent=locked?'🔒 '+lockedLabel:'▶';notice.classList.toggle('is-demo-play',!locked&&!playable);
         if(playable)video.src=ep.dataset.video;video.load();sticky.hidden=true;
         if(!dialog.open)dialog.showModal();
       };
       const episodeNav=$('[data-detail-episode-list]');episodeNav.replaceChildren();
-      items.forEach((ep,i)=>{const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+lockedLabel:ep.dataset.video?{{ 'senson_content.free_preview' | t | json }}:unavailableLabel;btn.append(number,title,state);btn.addEventListener('click',()=>open(i),{signal});episodeNav.append(btn)});
+      items.forEach((ep,i)=>{const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+lockedLabel:{{ 'senson_content.free_preview' | t | json }};btn.append(number,title,state);btn.addEventListener('click',()=>open(i),{signal});episodeNav.append(btn)});
       this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode)),{signal}));
       document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0)},{signal});
       $('[data-next]').addEventListener('click',()=>open(current+1),{signal});
       $('.close').addEventListener('click',()=>dialog.close(),{signal});
       dialog.addEventListener('close',()=>{video.pause();sticky.hidden=true;if(trigger?.isConnected)trigger.focus()},{signal});
-      video.addEventListener('error',()=>{if(!video.getAttribute('src'))return;video.hidden=true;const poster=$('.short-video-poster');if(poster)poster.hidden=false;$('[data-video-notice]').hidden=false;$('[data-video-notice]').textContent=unavailableLabel;$('[data-mode]').textContent=unavailableLabel;},{signal});
+      video.addEventListener('error',()=>{if(!video.getAttribute('src'))return;video.hidden=true;const poster=$('.short-video-poster');if(poster)poster.hidden=false;$('[data-video-notice]').hidden=false;$('[data-video-notice]').classList.remove('is-demo-play');$('[data-video-notice]').textContent=unavailableLabel;$('[data-mode]').textContent=unavailableLabel;},{signal});
       video.addEventListener('play',()=>document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()}),{signal});
       this.cleanup=()=>{video.pause();this.abort.abort();this.abort=null};
     }
@@ -519,7 +519,7 @@ if (!customElements.get('senson-episode-player')) {
       "type": "text",
       "id": "unavailable_label",
       "label": "Unavailable message",
-      "default": "Preview coming soon."
+      "default": "Watch preview."
     },
     {
       "type": "text",

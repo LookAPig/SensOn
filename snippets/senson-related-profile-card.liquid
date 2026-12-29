@@ -10,6 +10,7 @@
   endif
   assign name = profile.name.value | default: block.settings.name
   assign portrait = profile.portrait.value | default: block.settings.portrait
+  assign avatar = profile.avatar.value | default: block.settings.avatar | default: portrait
   assign tags = block.settings.tags
   assign quote = block.settings.quote
   assign audio = block.settings.audio
@@ -51,7 +52,7 @@
               {% endif %}
             </div>
             <div class="acg__content">
-              <h3 class="acg__name">{% if profile_url != blank %}<a href="{{ profile_url | escape }}">{% endif %}{{ name | default: 'Character name' | escape }}{% if profile_url != blank %}</a>{% endif %}</h3>
+              <h3 class="acg__name">{% if avatar != blank %}{{ avatar | image_url: width: 96 | image_tag: class: "acg__avatar", loading: "lazy", alt: "" }}{% endif %}{% if profile_url != blank %}<a href="{{ profile_url | escape }}">{% endif %}{{ name | default: 'Character name' | escape }}{% if profile_url != blank %}</a>{% endif %}</h3>
               {% if quote != blank %}
                 <p class="acg__quote">{{ quote | escape | newline_to_br }}</p>
               {% elsif request.design_mode %}
