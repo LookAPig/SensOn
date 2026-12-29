@@ -61,7 +61,7 @@
   {% endif %}
 {% endcapture %}
 {% if shown > 0 or request.design_mode %}
-<ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--related-cols:{{ shown | at_most: 4 | at_least: 1 }};--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
+<ai-character-grid id="CharacterGrid-{{ section.id }}" class="acg" style="--related-cols:{{ shown | at_most: 3 | at_least: 1 }};--acg-bg:{{ section.settings.background }};--acg-card:{{ section.settings.card_background }};--acg-text:{{ section.settings.text_color }};--acg-accent:{{ section.settings.accent }};">
   <div class="container acg__inner">
     <div id="related-characters" class="acg__header">
       {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}

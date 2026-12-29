@@ -11,8 +11,8 @@
 .senson-list-name{flex:1;color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
 .senson-list-row button{border:0;background:transparent;color:#F287EC;font:inherit;font-size:13px;cursor:pointer}
 .senson-my-list :focus-visible{outline:2px solid #F287EC;outline-offset:3px}
-:is(.acg__favorite,.asc .story-save,.asc .is-save){position:absolute;top:8px;right:8px;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#151019a0;border:1px solid #fff6;color:white;display:grid;place-items:center;padding:0;z-index:3;cursor:pointer}
-:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true]{color:#F287EC}:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]) svg{display:block;width:18px;height:18px;flex:none;overflow:visible}:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true] svg{fill:currentColor}@media(max-width:749px){:is(.acg__favorite,.asc .story-save,.asc .is-save){width:32px;height:32px;top:7px;right:7px}}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save){position:absolute;top:8px;right:8px;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#151019a0;border:1px solid #fff6;color:white;display:grid;place-items:center;padding:0;z-index:3;cursor:pointer}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true]{color:#F287EC}:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]) svg{display:block;width:18px;height:18px;flex:none;overflow:visible}:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true] svg{fill:currentColor}@media(max-width:749px){:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save){width:32px;height:32px;top:7px;right:7px}}
 .acg__list-tools{display:flex;justify-content:flex-end;margin:0 0 12px}
 .acg__list-tools button{border:1px solid #F287EC;background:transparent;color:#F287EC;padding:5px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
 .acg__heading-row{position:relative;display:flex;align-items:center;justify-content:center;gap:12px}
@@ -21,10 +21,12 @@
 .senson-my-list{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
 .senson-my-list::-webkit-scrollbar{display:none;width:0;height:0}
 
-:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]){transition:transform 160ms ease,background-color 180ms ease,border-color 180ms ease,color 180ms ease;transform-origin:center;-webkit-tap-highlight-color:transparent}
-:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]):active{transform:scale(.88)}
-:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]) svg{transition:fill 180ms ease,stroke 180ms ease,transform 180ms ease;transform-origin:center}
-:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true] svg{animation:senson-heart-pop 260ms ease-out}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]){transition:transform 160ms ease,background-color 180ms ease,border-color 180ms ease,color 180ms ease;transform-origin:center;-webkit-tap-highlight-color:transparent}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]):active{transform:scale(.88)}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]) svg{transition:fill 180ms ease,stroke 180ms ease,transform 180ms ease;transform-origin:center}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true] svg{animation:senson-heart-pop 260ms ease-out}
 @keyframes senson-heart-pop{0%{transform:scale(.88)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
-@media(hover:hover){:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]):hover{border-color:#F287EC;color:#F287EC}}
-@media(prefers-reduced-motion:reduce){:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]),:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]) svg{animation:none!important;transition:none!important}}
+@media(hover:hover){:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]):hover{border-color:#F287EC;color:#F287EC}}
+@media(prefers-reduced-motion:reduce){:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]),:is(.acg__favorite,.asc .story-save,.asc .is-save,.is-feature .is-save,.character-list-tools [data-senson-character-save]) svg{animation:none!important;transition:none!important}}
+
+.is-feature .is-save{position:static;flex:none}

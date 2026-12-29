@@ -141,7 +141,7 @@
         if (!rail) return;
         const cards = [...rail.querySelectorAll('.story-character')];
         if (!cards.length) return;
-        let current = cards.length > 1 ? 1 : 0, visible = false, hover = false, focus = false, paused = this.dataset.autoplay !== 'true';
+        let current = cards.length > 1 ? 1 : 0, visible = false, paused = this.dataset.autoplay !== 'true';
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         const controller = new AbortController();
         const options = { signal: controller.signal };
@@ -156,17 +156,13 @@
           });
         };
         update(current);
-        rail.addEventListener('pointerenter', () => { hover = true; }, options);
-        rail.addEventListener('pointerleave', () => { hover = false; }, options);
-        rail.addEventListener('focusin', () => { focus = true; }, options);
-        rail.addEventListener('focusout', e => { if (!rail.contains(e.relatedTarget)) focus = false; }, options);
         let observer;
         if ('IntersectionObserver' in window) {
           observer = new IntersectionObserver(entries => { visible = entries.some(e => e.isIntersecting); }, { threshold: .15 });
           observer.observe(rail);
         } else visible = true;
         const timer = setInterval(() => {
-          if (cards.length > 1 && visible && !hover && !focus && !paused && !document.hidden && !reduced.matches) update(current + 1);
+          if (cards.length > 1 && visible && !paused && !document.hidden && !reduced.matches && !document.querySelector('dialog[open]') && !(document.activeElement?.matches(':focus-visible') && rail.contains(document.activeElement))) update(current + 1);
         }, Number(this.dataset.interval) * 1000 || 3200);
         this.addEventListener('shopify:block:select', e => {
           const index = cards.findIndex(c => c === e.target || c.contains(e.target));
