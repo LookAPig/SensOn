@@ -420,7 +420,7 @@ if (!customElements.get('senson-episode-player')) {
         $('[data-next]').hidden=index>=items.length-1;
         if(index<items.length-1)$('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
         video.hidden=!playable;const poster=$('.short-video-poster');if(poster)poster.hidden=playable;
-        const notice=$('[data-video-notice]');notice.hidden=playable;notice.textContent=locked?'🔒 '+lockedLabel:'▶';notice.classList.toggle('is-demo-play',!locked&&!playable);
+        const notice=$('[data-video-notice]');notice.hidden=playable;notice.textContent=locked?'🔒 '+lockedLabel:'';notice.classList.toggle('is-demo-play',!locked&&!playable);
         if(playable)video.src=ep.dataset.video;video.load();sticky.hidden=true;
         if(!dialog.open)dialog.showModal();
       };

@@ -90,5 +90,7 @@
 #main.senson-p0-content .acg__media:has(video[data-acg-video]) .acg__tag-stack{z-index:3}
 @media(max-width:749px){#main.senson-p0-content .acg__name{gap:6px}#main.senson-p0-content .acg__avatar{width:26px;height:26px}}
 /* A draft with no video file uses the normal poster treatment, not a launch announcement. */
-#main.senson-p0-content .short-video-notice.is-demo-play{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:19px;border-radius:50%;background:rgba(255,255,255,.23);color:#fff}
+#main.senson-p0-content .short-video-notice.is-demo-play{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.23);color:#fff}
 #main.senson-p0-content .short-video-notice.is-demo-play[hidden]{display:none}
+
+#main.senson-p0-content .short-video-notice.is-demo-play::before{content:"";display:block;width:22px;height:22px;clip-path:polygon(25% 10%,25% 90%,100% 50%);background:currentColor}

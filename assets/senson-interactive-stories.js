@@ -64,7 +64,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   this.video.pause();this.video.removeAttribute('src');
   this.lines=ep.locked?[]:(ep.excerpt||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const playable=!ep.locked&&!!ep.video;
-  this.video.hidden=!playable;const cover=d.mobileCover||d.cover;const poster=this.q('[data-is-video-poster]');poster.hidden=playable||!cover;if(cover)poster.src=cover;else poster.removeAttribute('src');const notice=this.q('[data-is-video-notice]');notice.hidden=playable;notice.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):'▶';notice.classList.toggle('is-demo-play',!ep.locked&&!playable);
+  this.video.hidden=!playable;const cover=d.mobileCover||d.cover;const poster=this.q('[data-is-video-poster]');poster.hidden=playable||!cover;if(cover)poster.src=cover;else poster.removeAttribute('src');const notice=this.q('[data-is-video-notice]');notice.hidden=playable;notice.textContent=ep.locked?'🔒 '+this.text('episode_locked','Locked'):'';notice.classList.toggle('is-demo-play',!ep.locked&&!playable);
   if(playable){this.video.poster=cover;this.video.src=ep.video}
   this.video.load();
   this.q('[data-is-details]').hidden=ep.locked||!this.lines.length;this.q('[data-is-details]').open=false;
