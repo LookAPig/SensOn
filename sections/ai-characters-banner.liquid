@@ -117,7 +117,7 @@
     #AICharacters-{{ section.id }} .ac-banner__desktop-description { display:none; }
     #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:block; }
     #AICharacters-{{ section.id }} .ac-banner__actions { flex-direction:column; justify-content:center; justify-self:center; align-self:end; gap:15px; width:min(100%,240px); }
-    #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; padding:10px 20px; width:100%; font-size:14px; }
+    #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; height:44px; box-sizing:border-box; padding:10px 20px; width:100%; font-size:14px; }
     #AICharacters-{{ section.id }} .ac-banner__secondary { padding:5px 18px 5px 6px; }
     #AICharacters-{{ section.id }} .ac-banner__play-icon { width:30px; height:30px; }
     #AICharacters-{{ section.id }} .ac-banner__play-icon svg { width:10px; height:10px; }
@@ -178,7 +178,7 @@
     });
   }
 </script>
-<style>/* Independent site V2 layout alignment */@media(min-width:750px){#AICharacters-{{ section.id }} .ac-banner__inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;margin-inline:auto;padding-inline:0;min-height:clamp(360px,45svh,440px);padding-block:clamp(24px,3svh,36px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:18px}#AICharacters-{{ section.id }} .ac-banner__title{font-size:clamp(30px,3.1vw,46px)}#AICharacters-{{ section.id }} .ac-banner__actions{flex-wrap:wrap;gap:12px}#AICharacters-{{ section.id }} .ac-banner__button{width:auto;min-width:125px;padding-inline:14px;font-size:clamp(14px,1.15vw,18px)}}</style>
+<style>/* Independent site V2 layout alignment */@media(min-width:750px){#AICharacters-{{ section.id }} .ac-banner__inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;margin-inline:auto;padding-inline:0;min-height:clamp(440px,52svh,480px);padding-block:clamp(24px,3svh,36px);grid-template-columns:minmax(min(464px,60%),1fr) minmax(0,1fr);column-gap:24px;row-gap:18px}#AICharacters-{{ section.id }} .ac-banner__stage{aspect-ratio:1.46}#AICharacters-{{ section.id }} .ac-banner__title{font-size:clamp(30px,3.1vw,46px)}#AICharacters-{{ section.id }} .ac-banner__actions{flex-wrap:wrap;gap:24px;max-width:464px}#AICharacters-{{ section.id }} .ac-banner__button{width:220px;max-width:100%;min-width:0;height:48px;min-height:48px;box-sizing:border-box;padding:12px 28px;font-size:18px;font-weight:500;flex:none}#AICharacters-{{ section.id }} .ac-banner__secondary{padding:6px 24px 6px 8px}}</style>
 {% schema %}
 {
   "name":"AI Characters banner",
