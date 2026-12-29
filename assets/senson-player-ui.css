@@ -120,3 +120,13 @@ dialog.short-drama-dialog .locked-message p{margin:0}
  dialog.short-drama-dialog .dialog-cta{margin-top:14px;gap:8px}
  dialog.short-drama-dialog .dialog-cta :is(.button,.is-continue){min-height:42px}
 }
+
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+ dialog.short-drama-dialog :is([data-transcript],.is-excerpt){interpolate-size:allow-keywords}
+ dialog.short-drama-dialog :is([data-transcript],.is-excerpt)::details-content{
+  block-size:0;overflow:hidden;opacity:0;
+  transition:block-size .36s cubic-bezier(.22,.8,.25,1),opacity .22s ease,content-visibility .36s allow-discrete;
+ }
+ dialog.short-drama-dialog :is([data-transcript],.is-excerpt)[open]::details-content{block-size:auto;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){dialog.short-drama-dialog details::details-content{transition:none!important}}

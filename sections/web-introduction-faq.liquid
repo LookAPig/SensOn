@@ -288,13 +288,22 @@
 
     section.querySelectorAll("[data-faq-trigger]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
-        setActiveItem(trigger.dataset.faqTrigger);
+        const contentPage=!!section.closest("#main")?.querySelector(".scp_episodes,ai-character-grid,interactive-story-library");
+        setActiveItem(contentPage&&trigger.getAttribute("aria-expanded")==="true"?null:trigger.dataset.faqTrigger);
       });
     });
   })();
 </script>
 
 <style>/* Independent site V2 layout alignment */@media(min-width:750px){:is(#main:has(.scp_episodes),#main:has(ai-character-grid),#main:has(interactive-story-library)) #shopify-section-{{ section.id }} .web_intro_faq .inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;padding-inline:0;margin-inline:auto}}</style>
+<style>
+  :is(#main:has(.scp_episodes),#main:has(ai-character-grid),#main:has(interactive-story-library)) #shopify-section-{{ section.id }} .faq_panel{transition:grid-template-rows .42s cubic-bezier(.22,.8,.25,1);opacity:1}
+  :is(#main:has(.scp_episodes),#main:has(ai-character-grid),#main:has(interactive-story-library)) #shopify-section-{{ section.id }} .faq_panel_inner{min-height:0;overflow:hidden}
+  :is(#main:has(.scp_episodes),#main:has(ai-character-grid),#main:has(interactive-story-library)) #shopify-section-{{ section.id }} .faq_answer{opacity:0;transform:translateY(-5px);transition:opacity .18s ease,transform .3s cubic-bezier(.22,.8,.25,1)}
+  :is(#main:has(.scp_episodes),#main:has(ai-character-grid),#main:has(interactive-story-library)) #shopify-section-{{ section.id }} .faq_item.is_active .faq_answer{opacity:1;transform:translateY(0);transition:opacity .28s ease .075s,transform .35s cubic-bezier(.22,.8,.25,1)}
+  :is(#main:has(.scp_episodes),#main:has(ai-character-grid),#main:has(interactive-story-library)) #shopify-section-{{ section.id }} .faq_icon svg{transition:transform .32s cubic-bezier(.22,.8,.25,1)}
+  @media(prefers-reduced-motion:reduce){#shopify-section-{{ section.id }} :is(.faq_panel,.faq_answer,.faq_icon svg){transition:none!important;transform:none}.faq_item.is_active .faq_icon svg{transform:rotate(90deg)}}
+</style>
 {% schema %}
 {
   "name": "Web introduction FAQ",
