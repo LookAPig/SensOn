@@ -62,6 +62,11 @@
         {% endif %}
         {% if section.settings.secondary_button_text != blank %}
           {% if section.settings.secondary_button_link != blank %}<a class="ac-banner__button ac-banner__secondary" href="{{ section.settings.secondary_button_link }}">{% else %}<span class="ac-banner__button ac-banner__secondary" aria-disabled="true">{% endif %}
+              <span class="ac-banner__play-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14" fill="currentColor" focusable="false">
+                  <path d="M12 7L0 14V0L12 7Z"/>
+                </svg>
+              </span>
             {{ section.settings.secondary_button_text | escape }}
           {% if section.settings.secondary_button_link != blank %}</a>{% else %}</span>{% endif %}
         {% endif %}
@@ -81,10 +86,13 @@
   #AICharacters-{{ section.id }} .ac-banner__description p { margin:0; }
   #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:none; }
   #AICharacters-{{ section.id }} .ac-banner__actions { grid-area:actions; display:flex; align-items:center; justify-content:flex-start; justify-self:start; align-self:start; flex-wrap:wrap; gap:24px; width:100%; }
-  #AICharacters-{{ section.id }} .ac-banner__button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:220px; max-width:100%; padding:12px 28px; border:1px solid transparent; border-radius:999px; font-size:18px; font-weight:500; line-height:1.2; text-decoration:none; text-align:center; transition:opacity .2s; }
-  #AICharacters-{{ section.id }} a.ac-banner__button:hover { opacity:.85; }
+  #AICharacters-{{ section.id }} .ac-banner__button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:220px; max-width:100%; padding:12px 28px; border:1px solid transparent; border-radius:999px; font-size:18px; font-weight:500; line-height:1.2; text-decoration:none; text-align:center; transition:background-color .2s ease,border-color .2s ease,color .2s ease; }
+  #AICharacters-{{ section.id }} a.ac-banner__primary:hover { background:#DF7CD9; border-color:#DF7CD9; color:#170b17; opacity:1; }
+  #AICharacters-{{ section.id }} a.ac-banner__secondary:hover { background:transparent; border-color:#F287EC; color:#F287EC; opacity:1; }
   #AICharacters-{{ section.id }} .ac-banner__primary { background:var(--ac-accent); color:#170b17; }
-  #AICharacters-{{ section.id }} .ac-banner__secondary { color:#fff; border-color:rgba(255,255,255,.85); }
+  #AICharacters-{{ section.id }} .ac-banner__secondary { color:#fff; border-color:#fff; background:transparent; gap:10px; padding:6px 24px 6px 8px; }
+  #AICharacters-{{ section.id }} .ac-banner__play-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; flex:none; border-radius:50%; background:currentColor; transition:background-color .2s ease; }
+  #AICharacters-{{ section.id }} .ac-banner__play-icon svg { width:12px; height:12px; display:block; color:#09020e; margin-left:2px; }
   #AICharacters-{{ section.id }} .ac-banner__visual { grid-area:visual; min-width:0; align-self:center; }
   #AICharacters-{{ section.id }} .ac-banner__stage { position:relative; width:100%; aspect-ratio:1.62; }
   #AICharacters-{{ section.id }} .story-character { position:absolute; left:50%; top:50%; width:39%; height:91%; margin:0; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); background:#272033; transform:translate(-50%,-50%) scale(.8); opacity:0; visibility:hidden; transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .4s,visibility .4s; }
@@ -110,6 +118,9 @@
     #AICharacters-{{ section.id }} .ac-banner__mobile-description { display:block; }
     #AICharacters-{{ section.id }} .ac-banner__actions { flex-direction:column; justify-content:center; justify-self:center; align-self:end; gap:15px; width:min(100%,240px); }
     #AICharacters-{{ section.id }} .ac-banner__button { min-height:44px; padding:10px 20px; width:100%; font-size:14px; }
+    #AICharacters-{{ section.id }} .ac-banner__secondary { padding:5px 18px 5px 6px; }
+    #AICharacters-{{ section.id }} .ac-banner__play-icon { width:30px; height:30px; }
+    #AICharacters-{{ section.id }} .ac-banner__play-icon svg { width:10px; height:10px; }
     #AICharacters-{{ section.id }} .ac-banner__stage { aspect-ratio:1.35; }
     #AICharacters-{{ section.id }} .story-character { border-radius:10px; width:42%; }
     #AICharacters-{{ section.id }} .ac-banner__name { font-size:20px; }
