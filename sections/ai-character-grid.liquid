@@ -13,10 +13,11 @@
       {% if section.settings.subtitle != blank %}<p class="acg__eyebrow">{{ section.settings.subtitle | escape }}</p>{% endif %}
       <div class="acg__heading-row">
       <h2 class="acg__heading">{{ section.settings.heading | escape }}</h2>
-      <div class="acg__list-tools"><button type="button" data-senson-list="characters">{{ 'senson_content.my_list' | t }}</button></div></div>
+      </div>
       {% if section.settings.description != blank %}<div class="acg__description">{{ section.settings.description }}</div>{% endif %}
     </div>
     <div class="acg__filters" role="group" aria-label="{{ section.settings.heading | escape }}">
+      <div class="acg__list-tools"><button type="button" data-senson-list="characters">{{ "senson_content.my_list" | t }}</button></div>
       <button type="button" class="acg__filter" data-acg-filter="all" aria-pressed="true">{{ section.settings.all_label | escape }}</button>
       {% for category in character_filters %}
         {%- assign category_label = category | strip -%}
@@ -210,7 +211,7 @@ if (!customElements.get('ai-character-grid')) {
   });
 }
 </script>
-<style>/* Independent site V2 layout alignment */@media(min-width:750px){#CharacterGrid-{{ section.id }} .acg__inner{width:min(calc(100% - 2 * clamp(24px,7vw,100px)),1624px);max-width:none;margin-inline:auto;padding-inline:0}#CharacterGrid-{{ section.id }} .acg__heading-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:14px}#CharacterGrid-{{ section.id }} .acg__heading{grid-column:2;grid-row:1}#CharacterGrid-{{ section.id }} .acg__list-tools{grid-column:1;grid-row:1;justify-self:end;position:static;transform:none;margin:0}#CharacterGrid-{{ section.id }} .acg__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}#CharacterGrid-{{ section.id }} .acg__card{flex:0 0 calc((100% - 96px)/5);max-width:calc((100% - 96px)/5)}}@media(min-width:750px) and (max-width:999px){#CharacterGrid-{{ section.id }} .acg__grid{gap:16px}#CharacterGrid-{{ section.id }} .acg__card{flex-basis:calc((100% - 32px)/3);max-width:calc((100% - 32px)/3)}}</style>
+<style>/* Independent site V2 layout alignment */@media(min-width:750px){#CharacterGrid-{{ section.id }} .acg__inner{width:min(1624px,max(63.4vw,620px),calc(100% - 48px));max-width:none;margin-inline:auto;padding-inline:0}#CharacterGrid-{{ section.id }} .acg__grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}#CharacterGrid-{{ section.id }} .acg__card{flex:0 0 calc((100% - 96px)/5);max-width:calc((100% - 96px)/5)}}@media(min-width:750px) and (max-width:1599px){#CharacterGrid-{{ section.id }} .acg__grid{gap:16px}#CharacterGrid-{{ section.id }} .acg__card{flex-basis:calc((100% - 32px)/3);max-width:calc((100% - 32px)/3)}}#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools{margin:0;flex:0 0 auto}#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools button{min-height:28px;line-height:1.2;white-space:nowrap}@media(max-width:749px){#CharacterGrid-{{ section.id }} .acg__filters .acg__list-tools button{min-height:26px;font-size:12px;padding:4px 10px}#CharacterGrid-{{ section.id }} .acg__filters .acg__filter[data-acg-filter="all"]{margin-inline-start:0}}</style>
 {% schema %}
 {
   "name": "Find your character",

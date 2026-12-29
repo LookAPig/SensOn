@@ -9,44 +9,6 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "color_scheme": "scheme-7",
-        "show_title": true,
-        "content_width": "md"
-      }
-    },
-    "how_it_work_banner_ErFRkT": {
-      "type": "how-it-work-banner",
-      "disabled": true,
-      "name": "How it works banner",
-      "settings": {
-        "allow_transparent_header": true,
-        "disable_overlay": false,
-        "desktop_image": "shopify://shop_images/works_8db92d1d-71ee-4bb4-b981-ea7bcd7d2310.jpg",
-        "mobile_image": "shopify://shop_images/works.jpg",
-        "desktop_height": "100svh",
-        "mobile_height": "710px",
-        "tag": "How It Works",
-        "title": "How SensOn S1 Works",
-        "heading_tag": "h1",
-        "description": "<p>An app-connected intimacy device that brings the SensOn App, AI companions, interactive audio, and synchronized response together.</p>",
-        "button_width_desktop": 220,
-        "button_width_mobile": 200,
-        "primary_button_text": "Start in 3 Steps",
-        "primary_button_action": "scroll",
-        "primary_button_link": "",
-        "primary_button_scroll_target": "swiper",
-        "primary_button_scroll_custom": "",
-        "secondary_button_text": "Choose Your Mode",
-        "secondary_button_action": "scroll",
-        "secondary_button_link": "shopify://products/senson-s1-wellness-companion",
-        "secondary_button_scroll_target": "control-1",
-        "secondary_button_scroll_custom": ""
-      }
-    },
     "ai_characters_banner_ghHTqe": {
       "type": "ai-characters-banner",
       "blocks": {
@@ -488,34 +450,6 @@
         "padding_mobile": 40
       }
     },
-    "how_it_work_banner_P6By9c": {
-      "type": "how-it-work-banner",
-      "name": "How it works banner",
-      "settings": {
-        "allow_transparent_header": true,
-        "disable_overlay": true,
-        "desktop_image": "shopify://shop_images/hollyshaw._Close-up_of_a_human_hand_clenching_soft_silk_fabric__cc65b6ea-4342-4575-81cf-b933ce033905.png",
-        "desktop_height": "600px",
-        "mobile_height": "480px",
-        "tag": "Your Next Connection",
-        "title": "Every Story Begins with a Hello.",
-        "heading_tag": "h2",
-        "description": "<p>Meet a character who sparks your curiosity. Step into their world, make your choices, and discover where the conversation takes you.<br/></p>",
-        "button_width_desktop": 280,
-        "button_width_mobile": 240,
-        "primary_button_text": "Start a Conversation",
-        "primary_button_action": "link",
-        "primary_button_link": "https://app.senson.ai",
-        "primary_button_scroll_target": "swiper",
-        "primary_button_scroll_custom": "",
-        "secondary_button_text": "Explore the App",
-        "secondary_button_action": "link",
-        "secondary_button_link": "https://apps.apple.com/us/app/senson/id6755462239",
-        "secondary_button_scroll_target": "control-1",
-        "secondary_button_scroll_custom": ""
-      },
-      "disabled": true
-    },
     "sticky_bar_npmUjc": {
       "type": "sticky-bar",
       "name": "Sticky Bar",
@@ -552,14 +486,11 @@
     }
   },
   "order": [
-    "main",
-    "how_it_work_banner_ErFRkT",
     "ai_characters_banner_ghHTqe",
     "ai_character_grid_jDL4W9",
     "ai_story_cards_zy4CrA",
     "how_it_work_swiper_m8wRHg",
     "web_introduction_faq_pMwYCA",
-    "how_it_work_banner_P6By9c",
     "content_footer",
     "sticky_bar_npmUjc"
   ]

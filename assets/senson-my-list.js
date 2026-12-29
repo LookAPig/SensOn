@@ -13,7 +13,7 @@
   const storyInfo=key=>{const c=storyCard(key);return c?{name:c.dataset.name,cover:c.dataset.cover}:get(M,{})[key]||{name:key.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}};
   function sync(){
     const chars=get(C,[]),stories=get(S,[]);
-    document.querySelectorAll('[data-senson-character-save]').forEach(b=>{const yes=chars.some(x=>x.handle===b.dataset.sensonCharacterSave);b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',(yes?text('remove','Remove'):text('save','Save'))+' '+(b.dataset.name||'character'));b.textContent=yes?'♥':'♡'});
+    document.querySelectorAll('[data-senson-character-save]').forEach(b=>{const yes=chars.some(x=>x.handle===b.dataset.sensonCharacterSave);b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',(yes?text('remove','Remove'):text('save','Save'))+' '+(b.dataset.name||'character'))});
     document.querySelectorAll('[data-is-save]').forEach(b=>b.setAttribute('aria-pressed',String(stories.includes(b.dataset.isSave))));
     if(dialog?.open)draw();
   }

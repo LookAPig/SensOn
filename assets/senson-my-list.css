@@ -11,8 +11,8 @@
 .senson-list-name{flex:1;color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
 .senson-list-row button{border:0;background:transparent;color:#F287EC;font:inherit;font-size:13px;cursor:pointer}
 .senson-my-list :focus-visible{outline:2px solid #F287EC;outline-offset:3px}
-.acg__favorite{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#15101cb0;border:1px solid #ffffff66;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;z-index:3;cursor:pointer}
-.acg__favorite[aria-pressed=true]{color:#F287EC}
+:is(.acg__favorite,.asc .story-save,.asc .is-save){position:absolute;top:8px;right:8px;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#151019a0;border:1px solid #fff6;color:white;display:grid;place-items:center;padding:0;z-index:3;cursor:pointer}
+:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true]{color:#F287EC}:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save]) svg{display:block;width:18px;height:18px;flex:none;overflow:visible}:is(.acg__favorite,.asc .story-save,.asc .is-save,.character-list-tools [data-senson-character-save])[aria-pressed=true] svg{fill:currentColor}@media(max-width:749px){:is(.acg__favorite,.asc .story-save,.asc .is-save){width:32px;height:32px;top:7px;right:7px}}
 .acg__list-tools{display:flex;justify-content:flex-end;margin:0 0 12px}
 .acg__list-tools button{border:1px solid #F287EC;background:transparent;color:#F287EC;padding:5px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
 .acg__heading-row{position:relative;display:flex;align-items:center;justify-content:center;gap:12px}
