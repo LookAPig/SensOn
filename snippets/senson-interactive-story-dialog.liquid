@@ -1,18 +1,27 @@
 {{ 'senson-player-ui.css' | asset_url | stylesheet_tag }}
 <dialog class="is-dialog senson-player-dialog" data-is-dialog aria-labelledby="is-dialog-title-{{ section.id }}">
-<div class="player-header">
-<button class="is-close" type="button" data-is-close aria-label="{{ 'senson_content.close' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-<img class="player-cover" data-is-cover alt="" hidden>
-<p class="is-dialog-meta" data-is-meta></p><h2 id="is-dialog-title-{{ section.id }}" data-is-title></h2>
-</div><div class="is-dialog-body">
-<div data-is-preview-panel>
-<div class="is-episode-list" data-is-episode-list role="group" aria-label="{{ 'senson_content.episodes' | t | escape }}" hidden></div>
-<div class="short-video-stage"><img data-is-video-poster alt="" class="short-video-poster" hidden><video class="senson-short-video" data-is-player controls playsinline preload="none" hidden></video><div class="short-video-notice" data-is-video-notice></div></div><p data-is-status></p><div class="is-reader" data-is-line></div>
-<details class="is-excerpt" data-is-details><summary>{{ 'senson_content.read_excerpt' | t }}</summary><p data-is-transcript style="white-space:pre-line"></p></details>
-<button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
-<a class="is-continue" data-is-continue href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a>
-</div>
-<div data-is-list-panel hidden><p>{{ 'senson_content.saved_browser' | t }}</p><div class="is-saved-list" data-is-saved-list></div></div>
-<div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a></div>
-</div>
+  <div class="player-header">
+    <button class="is-close" type="button" data-is-close aria-label="{{ 'senson_content.close' | t | escape }}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <img class="player-cover" data-is-cover alt="" hidden>
+    <p class="is-dialog-meta" data-is-meta></p><h2 id="is-dialog-title-{{ section.id }}" data-is-title></h2>
+  </div>
+  <div class="is-dialog-body">
+    <div data-is-preview-panel>
+      <div class="short-video-stage"><img data-is-video-poster alt="" class="short-video-poster" hidden><video class="senson-short-video" data-is-player controls playsinline preload="none" hidden></video><div class="short-video-notice" data-is-video-notice></div></div>
+      <div class="short-drama-info">
+        <div class="is-episode-list" data-is-episode-list role="group" aria-label="{{ 'senson_content.episodes' | t | escape }}" hidden></div>
+        <div class="short-drama-content">
+          <p data-is-status></p><div class="is-reader" data-is-line></div>
+          <details class="is-excerpt" data-is-details><summary>{{ 'senson_content.read_excerpt' | t }}</summary><p data-is-transcript style="white-space:pre-line"></p></details>
+          <div class="dialog-cta">
+            <button class="button" type="button" data-is-next data-next-label="{{ 'senson_content.next_episode' | t | escape }}" data-unlock-label="{{ 'senson_content.unlock_episode_three' | t | escape }}" hidden>{{ 'senson_content.next_episode' | t }}</button>
+            <a class="button is-continue" data-is-continue href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a>
+          </div>
+          <button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
+        </div>
+      </div>
+    </div>
+    <div data-is-list-panel hidden><p>{{ 'senson_content.saved_browser' | t }}</p><div class="is-saved-list" data-is-saved-list></div></div>
+    <div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a></div>
+  </div>
 </dialog>

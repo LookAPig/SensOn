@@ -366,18 +366,20 @@
     </div>
     <div class="player-body">
       <div class="short-video-stage">{% if modal_cover != blank %}{{ modal_cover | image_url:width:900 | image_tag: class:'short-video-poster', alt:'', loading:'lazy' }}{% endif %}<video class="senson-short-video" controls playsinline preload="none" hidden {% if modal_cover != blank %}poster="{{ modal_cover | image_url:width:900 }}"{% endif %}></video><div class="short-video-notice" data-video-notice></div></div>
+      <div class="short-drama-info">
       <div class="is-episode-list" data-detail-episode-list role="group" aria-label="{{ 'senson_content.episodes' | t | escape }}"></div>
-      <div data-preview>
+      <div class="short-drama-content" data-preview>
         <div class="player-meta"><p data-mode></p><span data-line-count hidden></span></div>
         <div class="ep-line" data-line></div>
         <p data-no-preview hidden>{{ 'senson_content.video_unavailable' | t | escape }}</p>
         <details data-transcript><summary>{{ section.settings.transcript_label | escape }}</summary><p data-full-text></p></details>
         <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
       </div>
-      <div data-locked-panel hidden>
+      <div class="short-drama-content" data-locked-panel hidden>
         <div class="locked-message"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>{{ 'senson_content.register_continue' | t | escape }}</p></div>
         <div class="dialog-cta"><a class="button" data-unlock href="{{ chat_url | escape }}">{{ section.settings.app_label | escape }}</a>{% if metaobject.chat_link.value != blank %}<a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a>{% endif %}</div>
       </div>
+    </div>
     </div>
   </dialog>
   <div class="sticky-episode" data-sticky hidden>
@@ -407,6 +409,7 @@ if (!customElements.get('senson-episode-player')) {
         this.querySelectorAll('[data-detail-episode]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.detailEpisode)===index)));
         $('[data-title]').textContent=ep.dataset.title; 
         $('[data-episode-kicker]').textContent={{ main_story.title.value | default: metaobject.story_title.value | default: metaobject.name.value | json }}+' · Ep. '+(index+1);
+        $("[data-title]").textContent=$("[data-episode-kicker]").textContent
         $('[data-preview]').hidden=locked;$('[data-locked-panel]').hidden=!locked;
         $('[data-unlock]').href=ep.dataset.link||{{ chat_url | json }};
         $('[data-unlock]').textContent={{ 'senson_content.unlock_episode_three' | t | json }};

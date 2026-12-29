@@ -17,6 +17,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
    if(b.matches('[data-is-page]')){this.page=Number(b.dataset.isPage);this.render();this.q('#explore-stories').scrollIntoView({block:'start'});}
    if(b.matches('[data-is-close]'))this.d.close();
    if(b.matches('[data-is-episode]')){this.selectEpisode(Number(b.dataset.isEpisode));return}
+   if(b.matches('[data-is-next]')){this.selectEpisode(this.episodeIndex+1);return}
    if(b.matches('[data-is-remove]')){this.toggleSaved(b.dataset.isRemove);this.renderList()}
   },opt);
   this.d.addEventListener('close',()=>{this.stop();const trigger=this.trigger;if(trigger?.isConnected)trigger.focus()},opt);
@@ -58,6 +59,7 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   const ep=this.episodes?.[i];if(!ep||!this.current)return;
   this.stop();const d=this.current.dataset;
   this.episodeIndex=i;this.episodeLocked=!!ep.locked;
+  const episodeLabel=document.documentElement.lang.startsWith("en")?"Ep. "+(i+1):this.text("episode_generic","Episode __NUMBER__").replace("__NUMBER__",String(i+1));this.q("[data-is-title]").textContent=d.key==="opening-line"?d.name:d.name+" · "+episodeLabel;
   this.querySelectorAll('[data-is-episode]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.isEpisode)===i)));
   this.video.pause();this.video.removeAttribute('src');
   this.lines=ep.locked?[]:(ep.excerpt||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -71,8 +73,10 @@ customElements.define('interactive-story-library', class extends HTMLElement {
   this.q('[data-is-line]').hidden=playable;
   this.q('[data-is-line]').textContent=ep.locked?this.text('register_continue','Create an account to continue this story in SensOn.'):this.current.querySelector('[data-is-summary]')?.textContent||this.lines[0]||this.text('video_unavailable','Video coming soon');
   const a=this.q('[data-is-continue]');
+  const next=this.q("[data-is-next]");next.hidden=ep.locked||!this.episodes[i+1];next.textContent=this.episodes[i+1]?.locked?next.dataset.unlockLabel:next.dataset.nextLabel;a.classList.toggle("button--outline",!next.hidden);
   a.href=ep.locked?(ep.link||d.continue||'https://app.senson.ai/'):(d.storyLink||d.continue||'https://app.senson.ai/');
   a.textContent=ep.locked?this.text('unlock_episode_three','Unlock Episode 3'):d.storyLink?this.text('explore_story','Explore the story'):d.continue?this.text('continue_story','Continue the story'):this.text('open_senson','Open SensOn');
+  if(!next.hidden)a.textContent=this.text('open_senson','Open SensOn')
  }
  stop(){this.video?.pause();}
  row(container,name,key,remove){const div=document.createElement('div');div.className='is-list-row';const btn=document.createElement('button');btn.type='button';btn.dataset.isPreview=key;btn.textContent=name;div.append(btn);if(remove){const b=document.createElement('button');b.type='button';b.dataset.isRemove=key;b.textContent=this.text('remove','Remove');div.append(b)}container.append(div)}
