@@ -40,7 +40,6 @@ dialog.senson-player-dialog .is-continue{display:flex;margin-top:18px;width:100%
 dialog.senson-player-dialog .dialog-cta .button--outline{background:transparent;color:#F287EC}
 dialog.senson-player-dialog .locked-message{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid #3b2d45;border-radius:12px;background:#211a27;padding:16px;color:#eee5ef;font-size:15px;line-height:1.5}
 dialog.senson-player-dialog .lock-icon{width:28px;height:28px;flex:none;color:#F287EC}
-dialog.senson-player-dialog [data-no-preview]{font-size:14px;color:#d7ceda}
 dialog.senson-player-dialog .is-saved-list{display:grid;gap:12px}
 dialog.senson-player-dialog .is-list-row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #473a50;padding:10px 0}
 dialog.senson-player-dialog .is-list-row button{color:#F287EC;background:transparent;border:0;cursor:pointer;text-align:left}
@@ -98,7 +97,6 @@ dialog.short-drama-dialog .player-meta{justify-content:center;margin:0 0 12px}
 dialog.short-drama-dialog :is([data-is-status],[data-mode]){justify-content:center;margin:0;font-size:12px}
 dialog.short-drama-dialog [data-is-status]{margin:0 0 12px}
 dialog.short-drama-dialog :is(.is-reader,.ep-line){min-height:0;background:transparent;border:0;padding:0;margin:0;line-height:1.45;font-size:14px;text-align:left;justify-content:flex-start}
-dialog.short-drama-dialog [data-no-preview]{margin:0;font-size:13px}
 dialog.short-drama-dialog :is([data-transcript],.is-excerpt){border-color:#352b3b;padding:10px 0;margin:5px 0 0}
 dialog.short-drama-dialog .dialog-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0}
 dialog.short-drama-dialog .dialog-cta:has(>:only-child),dialog.short-drama-dialog .dialog-cta:has(>[hidden]){grid-template-columns:minmax(0,1fr)}

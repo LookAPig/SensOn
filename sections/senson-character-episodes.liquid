@@ -373,7 +373,6 @@
       <div class="short-drama-content" data-preview>
         <div class="player-meta"><p data-mode></p><span data-line-count hidden></span></div>
         <div class="ep-line" data-line></div>
-        <p data-no-preview hidden>{{ 'senson_content.video_unavailable' | t | escape }}</p>
         <details data-transcript><summary>{{ section.settings.transcript_label | escape }}</summary><p data-full-text></p></details>
         <div class="dialog-cta"><button type="button" class="button" data-next>{{ section.settings.next_label | escape }}</button><a class="button button--outline" href="{{ chat_url | escape }}">{{ chat_label | escape }}</a></div>
       </div>
@@ -418,7 +417,6 @@ if (!customElements.get('senson-episode-player')) {
         const lines=[...ep.content.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
         $('[data-transcript]').hidden=!lines||locked;$('[data-transcript]').open=false;$('[data-full-text]').textContent=lines;
         $('[data-line]').hidden=playable||!lines;$('[data-line]').textContent=lines.split('\n')[0]||'';
-        $('[data-no-preview]').hidden=true;
         $('[data-next]').hidden=index>=items.length-1;
         if(index<items.length-1)$('[data-next]').textContent=items[index+1].dataset.locked==='true'?{{ section.settings.unlock_label | json }}:{{ section.settings.next_label | json }};
         video.hidden=!playable;const poster=$('.short-video-poster');if(poster)poster.hidden=playable;
