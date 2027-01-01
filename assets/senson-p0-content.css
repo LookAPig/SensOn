@@ -33,16 +33,16 @@
  }
 }
 /* A paired CTA in a pale card uses dark outline for legibility; dark surfaces use white. */
-#main.senson-p0-content :is(.scp-meet .actions .character-outline,.scp-more .mini-cta){color:var(--p0-ink)!important;border-color:var(--p0-ink)!important}
-@media(hover:hover){#main.senson-p0-content :is(.scp-meet .actions .character-outline,.scp-more .mini-cta):hover{color:#9b347f!important;border-color:#9b347f!important}}
-#main.senson-p0-content :is(.ac-banner__actions,.web_intro_banner .buttons,.scp-meet .profile .actions,.is-actions,.dialog-cta){gap:var(--p0-cta-gap)!important}
+#main.senson-p0-content :is(.scp-meet .actions .character-outline,.scp-more .mini-cta):not([hidden]){color:var(--p0-ink)!important;border-color:var(--p0-ink)!important}
+@media(hover:hover){#main.senson-p0-content :is(.scp-meet .actions .character-outline,.scp-more .mini-cta):not([disabled]):not([aria-disabled="true"]):hover{color:#9b347f!important;border-color:#9b347f!important}}
+#main.senson-p0-content :is(.ac-banner__actions,.web_intro_banner .buttons,.scp-meet .profile .actions,.is-actions){gap:var(--p0-cta-gap)!important}
 #main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary:has(.play_icon)){
  padding:6px 24px 6px 8px!important;gap:10px!important
 }
 #main.senson-p0-content :is(.ac-banner__play-icon,.web_intro_banner .play_icon){background:var(--p0-pink)!important}
 #main.senson-p0-content :is(.ac-banner__play-icon,.web_intro_banner .play_icon) svg{color:var(--p0-ink)!important}
 #main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,2vw,28px)!important;align-self:center}
-#main.senson-p0-content .short-drama-dialog .dialog-cta .button{width:100%!important;max-width:var(--p0-cta-width)!important;padding-inline:10px!important;justify-self:center}
+#main.senson-p0-content .short-drama-dialog .dialog-cta .button{width:100%!important;max-width:var(--p0-cta-width)!important;padding-inline:8px!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap;justify-self:center}
 #main.senson-p0-content .is-top-actions .is-browse{border-color:#fff;color:#fff;transition:color 200ms ease,border-color 200ms ease;background:transparent}
 @media(max-width:749px){
  #main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary:has(.play_icon)){padding:5px 18px 5px 6px!important}
