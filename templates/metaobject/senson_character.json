@@ -183,6 +183,7 @@
       }
     },
     "related": {
+      "disabled": true,
       "type": "senson-character-related",
       "blocks": {
         "asher": {

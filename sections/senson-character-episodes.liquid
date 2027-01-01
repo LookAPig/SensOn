@@ -367,8 +367,9 @@
         {% endfor %}
         {% if main_story.continue_link.value != blank %}
           {% if main_story.episode_three_video.value != blank or main_story.episode_three_audio.value != blank %}
-            {% assign fourth_title = 'senson_content.episode_generic' | t: number: 4 %}
-            {% render 'senson-episode-row', title: fourth_title, locked: true, link: main_story.continue_link.value, index: 3, section: section, external: true %}
+            {% assign fourth_title = 'senson_content.continuation_title' | t %}
+            {% assign fourth_summary = 'senson_content.continuation_summary' | t %}
+            {% render 'senson-episode-row', title: fourth_title, summary: fourth_summary, locked: true, link: main_story.continue_link.value, index: 3, section: section, external: true %}
           {% endif %}
         {% endif %}
       {% elsif request.design_mode %}<p>Add a main story or fallback Episode blocks.</p>{% endif %}
@@ -447,7 +448,7 @@ if (!customElements.get('senson-episode-player')) {
       };
       const episodeNav=$('[data-detail-episode-list]');episodeNav.replaceChildren();
       items.forEach((ep,i)=>{const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+lockedLabel:{{ 'senson_content.free_preview' | t | json }};btn.append(number,title,state);btn.addEventListener('click',()=>open(i),{signal});episodeNav.append(btn)});
-      const continuation=this.querySelector('[data-episode-external]');if(continuation){episodeNav.classList.add('has-continuation');const anchor=document.createElement('a');anchor.href=continuation.href;anchor.className='is-episode-continuation';const number=document.createElement('span');number.className='is-episode-number';number.textContent='04';const title=document.createElement('span');title.className='is-episode-title';title.textContent={{ 'senson_content.episode_generic' | t: number: 4 | json }};const state=document.createElement('span');state.className='is-episode-state';state.textContent='🔒 '+lockedLabel;anchor.append(number,title,state);episodeNav.append(anchor)}
+      const continuation=this.querySelector('[data-episode-external]');if(continuation){episodeNav.classList.add('has-continuation');const anchor=document.createElement('a');anchor.href=continuation.href;anchor.className='is-episode-continuation';const number=document.createElement('span');number.className='is-episode-number';number.textContent='04';const title=document.createElement('span');title.className='is-episode-title';title.textContent={{ 'senson_content.continuation_title' | t | json }};const state=document.createElement('span');state.className='is-episode-state';state.textContent='🔒 '+lockedLabel;const sub=document.createElement('span');sub.className='is-episode-subtitle';sub.textContent={{ 'senson_content.continuation_summary' | t | json }};anchor.append(number,title,sub,state);episodeNav.append(anchor)}
       this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode)),{signal}));
       document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0)},{signal});
       $('[data-next]').addEventListener('click',()=>open(current+1),{signal});

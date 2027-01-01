@@ -131,3 +131,6 @@ dialog.short-drama-dialog .locked-message p{margin:0}
  dialog.short-drama-dialog :is([data-transcript],.is-excerpt)[open]::details-content{block-size:auto;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){dialog.short-drama-dialog details::details-content{transition:none!important}}
+
+/* Continuation subtitle, shared by both story players. */
+dialog.senson-player-dialog .is-episode-subtitle{font-size:11px;line-height:1.3;color:#c0b4c4;overflow-wrap:anywhere}

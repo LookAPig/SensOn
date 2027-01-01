@@ -699,6 +699,8 @@
     "unlock_episode_three": "Desbloquear episodio 3",
     "register_continue": "Crea una cuenta para continuar esta historia en SensOn.",
     "episode_locked": "Bloqueado",
+    "continuation_title": "La historia continúa",
+    "continuation_summary": "Desbloquea la historia completa en SensOn.",
     "episode_generic": "Episodio {{number}}"
   }
 }

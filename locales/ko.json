@@ -688,6 +688,8 @@
     "unlock_episode_three": "3화 잠금 해제",
     "register_continue": "계정을 만들고 SensOn에서 이야기의 다음 화를 만나보세요.",
     "episode_locked": "잠김",
+    "continuation_title": "이야기는 계속됩니다",
+    "continuation_summary": "SensOn에서 전체 이야기를 잠금 해제하세요.",
     "episode_generic": "{{number}}화"
   }
 }

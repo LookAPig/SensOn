@@ -713,6 +713,8 @@
     "unlock_episode_three": "第3話を解放",
     "register_continue": "アカウントを作成して、SensOnで物語の続きを楽しみましょう。",
     "episode_locked": "ロック中",
+    "continuation_title": "物語は続く",
+    "continuation_summary": "SensOnで物語の続きを解放しよう。",
     "episode_generic": "第{{number}}話"
   }
 }
