@@ -56,7 +56,7 @@
         "eyebrow": "Interactive Stories",
         "title": "Episodes",
         "free_label": "Free preview",
-        "locked_label": "Continue in app",
+        "locked_label": "Locked",
         "locked_description": "Continue this episode in SensOn.",
         "app_label": "Open SensOn",
         "chat_label": "Chat with",

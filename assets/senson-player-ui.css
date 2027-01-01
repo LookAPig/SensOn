@@ -61,12 +61,12 @@ dialog.senson-player-dialog :focus-visible{outline:2px solid #F287EC;outline-off
 
 /* Multi-episode story preview: existing player styling, with a compact selectable episode list. */
 dialog.senson-player-dialog .is-episode-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-dialog.senson-player-dialog .is-episode-list button{display:flex;min-width:0;min-height:64px;align-items:flex-start;flex-direction:column;justify-content:center;gap:4px;border:1px solid #52465a;border-radius:10px;padding:9px 10px;background:#211a27;color:#fff;font:inherit;text-align:left;cursor:pointer}
+dialog.senson-player-dialog .is-episode-list :is(button,.is-episode-continuation){display:flex;min-width:0;min-height:64px;align-items:flex-start;flex-direction:column;justify-content:center;gap:4px;border:1px solid #52465a;border-radius:10px;padding:9px 10px;background:#211a27;color:#fff;font:inherit;text-align:left;cursor:pointer}
 dialog.senson-player-dialog .is-episode-list button[aria-pressed="true"]{border-color:#F287EC;background:#302039}
 dialog.senson-player-dialog .is-episode-list .is-episode-number{font-size:11px;color:#F287EC}
 dialog.senson-player-dialog .is-episode-list .is-episode-title{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
 dialog.senson-player-dialog .is-episode-list .is-episode-state{font-size:10px;line-height:1.3;color:#c9bfcf}
-@media(max-width:749px){dialog.senson-player-dialog .is-episode-list{gap:5px}dialog.senson-player-dialog .is-episode-list button{padding:7px;min-height:66px}dialog.senson-player-dialog .is-episode-list .is-episode-title{font-size:12px}}
+@media(max-width:749px){dialog.senson-player-dialog .is-episode-list{gap:5px}dialog.senson-player-dialog .is-episode-list :is(button,.is-episode-continuation){padding:7px;min-height:66px}dialog.senson-player-dialog .is-episode-list .is-episode-title{font-size:12px}}
 
 /* Short drama playback uses native video controls and never simulates audio. */
 dialog.senson-player-dialog .senson-short-video{display:block;width:100%;aspect-ratio:16/9;max-height:min(48dvh,420px);object-fit:contain;background:#080609;border-radius:12px;margin:0 0 14px}
@@ -90,7 +90,10 @@ dialog.short-drama-dialog .short-video-notice{z-index:1;max-width:calc(100% - 20
 dialog.short-drama-dialog .short-drama-info{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-self:stretch;min-width:0;gap:14px;text-align:left}
 dialog.short-drama-dialog .short-drama-content{display:flex;flex-direction:column;min-width:0;margin-top:auto}
 dialog.short-drama-dialog .is-episode-list{margin:0;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
-dialog.short-drama-dialog .is-episode-list button{min-height:68px;padding:9px;gap:3px;border-color:#403745;border-radius:9px;background:#211b27}
+dialog.senson-player-dialog .is-episode-list.has-continuation{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.senson-player-dialog .is-episode-continuation{text-decoration:none}
+dialog.senson-player-dialog .is-episode-continuation:hover{border-color:#F287EC}
+dialog.short-drama-dialog .is-episode-list :is(button,.is-episode-continuation){min-height:68px;padding:9px;gap:3px;border-color:#403745;border-radius:9px;background:#211b27}
 dialog.short-drama-dialog .is-episode-list button[aria-pressed="true"]{border-color:#F287EC;background:#302039}
 dialog.short-drama-dialog .is-episode-list .is-episode-title{font-size:12px;line-height:1.3}
 dialog.short-drama-dialog .player-meta{justify-content:center;margin:0 0 12px}
@@ -114,7 +117,7 @@ dialog.short-drama-dialog .locked-message p{margin:0}
  dialog.short-drama-dialog .short-video-stage{width:min(100%,calc(43dvh * 231 / 343));margin-inline:auto;align-self:center}
  dialog.short-drama-dialog .short-drama-info{gap:14px;width:100%}
  dialog.short-drama-dialog .is-episode-list{gap:6px}
- dialog.short-drama-dialog .is-episode-list button{padding:8px 7px;min-height:68px}
+ dialog.short-drama-dialog .is-episode-list :is(button,.is-episode-continuation){padding:8px 7px;min-height:68px}
  dialog.short-drama-dialog .dialog-cta{margin-top:14px;gap:8px}
  dialog.short-drama-dialog .dialog-cta :is(.button,.is-continue){min-height:42px}
 }

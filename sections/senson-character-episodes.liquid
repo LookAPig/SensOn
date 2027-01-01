@@ -254,11 +254,12 @@
   }
 
   #shopify-section-{{ section.id }} .scp_episodes .faq_summary {padding:20px 0;align-items:center}
+  #shopify-section-{{ section.id }} .scp_episodes .faq_external{display:flex;text-decoration:none;color:inherit}
   #shopify-section-{{ section.id }} .scp_episodes .faq_num {font-size:16px;font-weight:500}
   #shopify-section-{{ section.id }} .scp_episodes .faq_question {font-size:18px;font-weight:500;line-height:1.3}
   #shopify-section-{{ section.id }} .scp_episodes .ep-summary {font-size:14px;line-height:1.4;margin-top:6px}
   #shopify-section-{{ section.id }} .scp_episodes .ep-badge {color:var(--accent);border:0;background:transparent;padding:0;font-size:12px;font-weight:500;line-height:1.2}
-  #shopify-section-{{ section.id }} .scp_episodes .faq_summary:has(+template[data-locked="true"]) .ep-badge {border:0;background:transparent;color:var(--muted)}
+  #shopify-section-{{ section.id }} .scp_episodes :is(.faq_summary:has(+template[data-locked="true"]),.faq_external) .ep-badge {border:0;background:transparent;color:var(--muted)}
   #shopify-section-{{ section.id }} .scp_episodes .faq_icon {font-size:20px;line-height:1}
   #shopify-section-{{ section.id }} .scp_episodes .sticky-episode {padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   @media(max-width:749px) {
@@ -364,6 +365,12 @@
           {% capture ep_video_url %}{% render 'senson-video-src', video: ep_video, manual_video: manual_video, url: ep_audio %}{% endcapture %}{% assign ep_video_url = ep_video_url | strip %}
           {% render 'senson-episode-row', title: ep_title, summary: ep_summary, excerpt: ep_excerpt, video: ep_video_url, duration: ep_duration, poster: ep_cover, locked: ep_locked, link: ep_link, index: episode_index, section: section, block: manual %}
         {% endfor %}
+        {% if main_story.continue_link.value != blank %}
+          {% if main_story.episode_three_video.value != blank or main_story.episode_three_audio.value != blank %}
+            {% assign fourth_title = 'senson_content.episode_generic' | t: number: 4 %}
+            {% render 'senson-episode-row', title: fourth_title, locked: true, link: main_story.continue_link.value, index: 3, section: section, external: true %}
+          {% endif %}
+        {% endif %}
       {% elsif request.design_mode %}<p>Add a main story or fallback Episode blocks.</p>{% endif %}
     </div>
   </div>
@@ -440,6 +447,7 @@ if (!customElements.get('senson-episode-player')) {
       };
       const episodeNav=$('[data-detail-episode-list]');episodeNav.replaceChildren();
       items.forEach((ep,i)=>{const btn=document.createElement('button');btn.type='button';btn.dataset.detailEpisode=String(i);btn.setAttribute('aria-pressed','false');const number=document.createElement('span');number.className='is-episode-number';number.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='is-episode-title';title.textContent=ep.dataset.title;const state=document.createElement('span');state.className='is-episode-state';state.textContent=ep.dataset.locked==='true'?'🔒 '+lockedLabel:{{ 'senson_content.free_preview' | t | json }};btn.append(number,title,state);btn.addEventListener('click',()=>open(i),{signal});episodeNav.append(btn)});
+      const continuation=this.querySelector('[data-episode-external]');if(continuation){episodeNav.classList.add('has-continuation');const anchor=document.createElement('a');anchor.href=continuation.href;anchor.className='is-episode-continuation';const number=document.createElement('span');number.className='is-episode-number';number.textContent='04';const title=document.createElement('span');title.className='is-episode-title';title.textContent={{ 'senson_content.episode_generic' | t: number: 4 | json }};const state=document.createElement('span');state.className='is-episode-state';state.textContent='🔒 '+lockedLabel;anchor.append(number,title,state);episodeNav.append(anchor)}
       this.querySelectorAll('[data-episode]').forEach(btn=>btn.addEventListener('click',()=>open(Number(btn.dataset.episode)),{signal}));
       document.addEventListener('click',e=>{const a=e.target.closest('a[href="#character-first-episode"]');if(!a)return;e.preventDefault();open(0)},{signal});
       $('[data-next]').addEventListener('click',()=>open(current+1),{signal});

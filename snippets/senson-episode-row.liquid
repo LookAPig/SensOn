@@ -1,12 +1,12 @@
 {% assign display_index = index | plus: 1 %}
 <article class="faq_item" {{ block.shopify_attributes }}>
-  <button type="button" class="faq_summary" data-episode="{{ index }}" aria-haspopup="dialog">
+  {% if external %}<a class="faq_summary faq_external" data-episode-external href="{{ link | escape }}">{% else %}<button type="button" class="faq_summary" data-episode="{{ index }}" aria-haspopup="dialog">{% endif %}
     <span class="faq_num">{{ display_index | prepend: '0' | slice: -2, 2 }}</span>
-    <span class="faq_question">{{ title | escape }}<span class="ep-summary">{{ summary | escape }}</span></span>
+    <span class="faq_question">{{ title | escape }}{% if summary != blank %}<span class="ep-summary">{{ summary | escape }}</span>{% endif %}</span>
     <span class="ep-badge">{% if locked %}{{ section.settings.locked_label | escape }}{% else %}{{ section.settings.free_label | escape }}{% endif %}</span>
-    <span class="faq_icon" aria-hidden="true">›</span>
-  </button>
-  <template data-episode-data="{{ index }}" data-title="{{ title | escape }}" data-locked="{% if locked %}true{% else %}false{% endif %}" data-duration="{{ duration | default: 20 }}" data-summary="{{ summary | escape }}" data-poster="{% if poster != blank %}{{ poster | image_url:width:900 }}{% endif %}" data-link="{{ link | escape }}" {% unless locked %}data-video="{{ video | escape }}"{% endunless %}>
+    <span class="faq_icon" aria-hidden="true">{% if locked %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% else %}›{% endif %}</span>
+  {% if external %}</a>{% else %}</button>{% endif %}
+  {% unless external %}<template data-episode-data="{{ index }}" data-title="{{ title | escape }}" data-locked="{% if locked %}true{% else %}false{% endif %}" data-duration="{{ duration | default: 20 }}" data-summary="{{ summary | escape }}" data-poster="{% if poster != blank %}{{ poster | image_url:width:900 }}{% endif %}" data-link="{{ link | escape }}" {% unless locked %}data-video="{{ video | escape }}"{% endunless %}>
     {% unless locked %}{{ excerpt | escape | newline_to_br }}{% endunless %}
-  </template>
+  </template>{% endunless %}
 </article>
