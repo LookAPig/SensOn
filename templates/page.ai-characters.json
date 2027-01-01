@@ -205,7 +205,7 @@
         "accent_color": "#f287ec",
         "autoplay": true,
         "background_color": "#0d0913",
-        "background_overlay": 25,
+        "background_overlay": 0,
         "carousel_label": "AI characters",
         "description": "<p>A familiar face, a winter prince, or a stranger on the last train. Whose story will you step into?</p>",
         "glow_color": "#2c1944",
@@ -218,7 +218,9 @@
         "tag": "AI Characters",
         "tag_html_tag": "h1",
         "title": "Who Would You Like\nTo Meet?",
-        "title_html_tag": "h2"
+        "title_html_tag": "h2",
+        "desktop_background": "shopify://shop_images/AI_Characters_banner-2800_x_1400-pc.jpg",
+        "mobile_background": "shopify://shop_images/AI_Characters_banner-750_1500-h5.jpg"
       },
       "type": "ai-characters-banner"
     },
