@@ -99,7 +99,7 @@ dialog.short-drama-dialog [data-is-status]{margin:0 0 12px}
 dialog.short-drama-dialog :is(.is-reader,.ep-line){min-height:0;background:transparent;border:0;padding:0;margin:0;line-height:1.45;font-size:14px;text-align:left;justify-content:flex-start}
 dialog.short-drama-dialog :is([data-transcript],.is-excerpt){border-color:#352b3b;padding:10px 0;margin:5px 0 0}
 dialog.short-drama-dialog .dialog-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0}
-dialog.short-drama-dialog .dialog-cta:has(>:only-child),dialog.short-drama-dialog .dialog-cta:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
+dialog.short-drama-dialog .dialog-cta:not(:has(> :not([hidden]) ~ :not([hidden]))){grid-template-columns:minmax(0,1fr)}
 dialog.short-drama-dialog .dialog-cta :is(.button,.is-continue){width:100%;min-width:0;min-height:40px;margin:0;padding:9px 10px;font-size:13px;box-sizing:border-box}
 dialog.short-drama-dialog .dialog-cta .button--outline{background:transparent;color:#F287EC}
 dialog.short-drama-dialog .is-related{margin:12px 0 0;align-self:center;font-size:12px}

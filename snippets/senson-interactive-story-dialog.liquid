@@ -15,15 +15,15 @@
         <div class="short-drama-content">
           <p data-is-status></p><div class="is-reader" data-is-line></div>
           <details class="is-excerpt" data-is-details><summary>{{ 'senson_content.read_excerpt' | t }}</summary><p data-is-transcript style="white-space:pre-line"></p></details>
-          <div class="dialog-cta">
+          <p data-is-finale hidden>{{ 'senson_content.register_continue' | t | escape }}</p><div class="dialog-cta">
             <button class="button" type="button" data-is-next data-next-label="{{ 'senson_content.next_episode' | t | escape }}" data-unlock-label="{{ 'senson_content.unlock_episode_three' | t | escape }}" hidden>{{ 'senson_content.next_episode' | t }}</button>
-            <a class="button is-continue" data-is-continue href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a>
+            <a class="button is-continue" data-is-continue href="https://app.senson.ai/?utm_source=Shopify&amp;utm_medium=web&amp;utm_campaign=web_introduction">{{ 'senson_content.open_senson' | t }}</a>
           </div>
           <button class="is-related" type="button" data-is-open-character><img class="is-avatar" data-is-avatar alt="" hidden><span data-is-character-name></span></button>
         </div>
       </div>
     </div>
     <div data-is-list-panel hidden><p>{{ 'senson_content.saved_browser' | t }}</p><div class="is-saved-list" data-is-saved-list></div></div>
-    <div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a></div>
+    <div data-is-profile-panel hidden><p data-is-profile-summary></p><div class="is-saved-list" data-is-profile-stories></div><a class="is-continue" data-is-profile-cta href="https://app.senson.ai/?utm_source=Shopify&amp;utm_medium=web&amp;utm_campaign=web_introduction">{{ 'senson_content.open_senson' | t }}</a></div>
   </div>
 </dialog>

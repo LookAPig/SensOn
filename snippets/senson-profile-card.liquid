@@ -65,7 +65,7 @@
               {% elsif related_card and block != blank and section.settings.fallback_app_link != blank %}
                 <a class="acg__chat" href="{{ section.settings.fallback_app_link | escape }}">{{ section.settings.fallback_app_label | escape }}</a>
               {% elsif name != blank %}
-                <a class="acg__chat" href="https://app.senson.ai/">{{ 'senson_content.open_senson' | t }}</a>
+                <a class="acg__chat" href="https://app.senson.ai/?utm_source=Shopify&amp;utm_medium=web&amp;utm_campaign=web_introduction">{{ 'senson_content.open_senson' | t }}</a>
               {% elsif request.design_mode %}
                 <span class="acg__chat acg__chat--disabled" aria-disabled="true">{{ section.settings.chat_label | escape }}</span>
               {% endif %}

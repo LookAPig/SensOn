@@ -44,7 +44,7 @@
         "primary_button_scroll_custom": "",
         "secondary_button_text": "Chat free",
         "secondary_button_action": "link",
-        "secondary_button_link": "https://app.senson.ai/",
+        "secondary_button_link": "https://app.senson.ai/?utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction",
         "external_video_url": "",
         "secondary_button_scroll_target": "custom",
         "secondary_button_scroll_custom": ""
@@ -62,11 +62,11 @@
         "chat_label": "Chat with",
         "unlock_label": "Unlock next episode",
         "next_label": "Next episode",
-        "text_label": "Video coming soon",
+        "text_label": "Video preview",
         "audio_label": "Free video preview",
-        "unavailable_label": "Preview coming soon.",
-        "transcript_label": "Read episode excerpt",
-        "description": "<p>Watch the first two episodes for free, then continue the story in SensOn.</p>",
+        "unavailable_label": "Video unavailable",
+        "transcript_label": "Read episode synopsis",
+        "description": "<p>Watch all three episodes for free, then continue the full story in SensOn.</p>",
         "app_link": "",
         "accent_color": "#f287ec",
         "title_color": "#ffffff",
@@ -83,39 +83,39 @@
           "type": "episode",
           "settings": {
             "character_handle": "cal",
-            "title": "The Photograph",
-            "summary": "Why did he pretend you’d never met?",
-            "excerpt": "You asked why I lied at dinner.\nI knew your perfume before you walked in. I knew which chair you’d choose.\nBut I said we’d never met.\nTurn over the photograph under your plate.",
-            "duration": 20,
+            "title": "The Scent Before the Slap",
+            "summary": "He'll do anything to get your attention—even if it means getting slapped.",
+            "excerpt": "Cal playfully acts obedient to win your affection, enjoying the way you affectionately pinch his cheek. But his smug little act earns him a light slap. Rather than being offended, he grins triumphantly, having successfully carried out his little scheme.",
+            "duration": 15,
             "requires_account": false,
             "audio": "",
-            "continue_link": ""
+            "continue_link": "https://app.senson.ai/deep/2071?entry_source=explore&entry_detail=new&utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction"
           }
         },
         "cal_episode_02": {
           "type": "episode",
           "settings": {
             "character_handle": "cal",
-            "title": "Three Years Ago",
-            "summary": "A date that changes everything.",
-            "excerpt": "That’s us. Same table, same terrible wine.\nLook at the date. Three years ago.\nYou bought me six months ago. So tell me…\nWho’s the man wearing my face?",
+            "title": "The Apology Dinner",
+            "summary": "His idea of an apology is a little outrageous, a little reckless, and very hard to resist.",
+            "excerpt": "Cal makes an outrageous and provocative apology, playfully acting pitiful to win you over. Once he gets you laughing, he takes the opportunity to turn up the flirtation. But does he really intend to get this intimate in an upscale restaurant with a strict dress code?",
             "duration": 20,
             "requires_account": false,
             "audio": "",
-            "continue_link": ""
+            "continue_link": "https://app.senson.ai/deep/2071?entry_source=explore&entry_detail=new&utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction"
           }
         },
         "cal_episode_03": {
           "type": "episode",
           "settings": {
             "character_handle": "cal",
-            "title": "In His Handwriting",
-            "summary": "Only one line belongs to Cal.",
-            "excerpt": "",
+            "title": "The Rest of the Night Is Ours",
+            "summary": "He cleared an entire restaurant just to make sure he has you all to himself.",
+            "excerpt": "Cal has secretly cleared out his group's upscale Japanese restaurant, planning a private evening just for the two of you. Will tonight's antics earn him another week in the doghouse? He figures he can keep apologizing until you're satisfied.",
             "duration": 20,
-            "requires_account": true,
+            "requires_account": false,
             "audio": "",
-            "continue_link": ""
+            "continue_link": "https://app.senson.ai/deep/2071?entry_source=explore&entry_detail=new&utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction"
           }
         }
       },
@@ -178,8 +178,8 @@
         "chat_button_label": "Start Chatting",
         "outline_text_color": "#F287EC",
         "preview_fallback_character": "Cal",
-        "preview_fallback_excerpt": "A new entry appears in his memory log.\nIt’s dated tomorrow.\n“I wanted to remember what it might feel like if you stayed.”",
-        "preview_fallback_opening": "Before Dinner"
+        "preview_fallback_excerpt": "",
+        "preview_fallback_opening": ""
       }
     },
     "related": {
@@ -254,7 +254,7 @@
         "card_background": "#1b1622",
         "text_color": "#ffffff",
         "accent": "#f287ec",
-        "fallback_app_link": "https://app.senson.ai/",
+        "fallback_app_link": "https://app.senson.ai/?utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction",
         "fallback_app_label": "Open SensOn"
       }
     },
@@ -265,7 +265,7 @@
           "type": "faq",
           "settings": {
             "question": "Can I watch a short drama before I sign up?",
-            "answer": "<p>Yes. The first two episodes are free to watch when available. Create an account to unlock the third episode and continue in SensOn.</p>"
+            "answer": "<p>Yes. All three Cal previews are free to watch without an account. To continue the full story, register or log in on SensOn.</p>"
           }
         },
         "q2": {

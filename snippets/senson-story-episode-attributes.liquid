@@ -7,3 +7,17 @@
  data-ep2-duration="{{ story.episode_two_duration.value | default: block.settings.episode_two_duration | default: 20 }}"
  data-ep3-title="{{ story.episode_three_title.value | default: block.settings.episode_three_title | escape }}"
  data-ep3-link="{{ story.continue_link.value | default: block.settings.episode_three_link | escape }}"
+{% assign ep3_url = story.episode_three_audio.value | default: block.settings.episode_three_audio %}
+{% capture ep3_video %}{% render 'senson-video-src', video: story.episode_three_video.value, manual_video: block.settings.episode_three_video, url: ep3_url %}{% endcapture %}{% assign ep3_video = ep3_video | strip %}
+ data-ep3-video="{{ ep3_video | escape }}"
+ data-ep3-excerpt="{{ story.episode_three_excerpt.value | default: block.settings.episode_three_excerpt | escape }}"
+ data-ep3-duration="{{ story.episode_three_duration.value | default: block.settings.episode_three_duration | default: 20 }}"
+{% for ep_n in (1..3) %}
+  {% case ep_n %}
+    {% when 1 %}{% assign ep_cover = story.episode_one_cover.value %}{% assign ep_summary = story.episode_one_summary.value %}
+    {% when 2 %}{% assign ep_cover = story.episode_two_cover.value %}{% assign ep_summary = story.episode_two_summary.value %}
+    {% when 3 %}{% assign ep_cover = story.episode_three_cover.value %}{% assign ep_summary = story.episode_three_summary.value %}
+  {% endcase %}
+ data-ep{{ ep_n }}-cover="{% if ep_cover != blank %}{{ ep_cover | image_url:width:900 }}{% endif %}"
+ data-ep{{ ep_n }}-summary="{{ ep_summary | escape }}"
+{% endfor %}
