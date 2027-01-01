@@ -168,7 +168,7 @@
   #shopify-section-{{ section.id }} .scp-meet .profile-copy .prompt{margin:16px 0 0;font-size:14px;line-height:1.4;color:#666}
   #shopify-section-{{ section.id }} .scp-meet .profile .actions{margin-top:24px;display:flex;gap:12px;align-items:center}
   #shopify-section-{{ section.id }} .scp-meet .actions .button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;min-height:48px;min-width:min(180px,100%);font-size:18px;font-weight:500;line-height:1.2;text-transform:none}
-  #shopify-section-{{ section.id }} .scp-meet .actions .button__content{padding:12px 24px;white-space:normal;text-align:center}
+  #shopify-section-{{ section.id }} .scp-meet .actions .button__content{padding:12px 24px;white-space:nowrap;text-align:center}
   #shopify-section-{{ section.id }} .scp-meet .actions .character-primary{background:{{ section.settings.cta_background }};border-color:{{ section.settings.cta_background }};color:{{ section.settings.cta_text_color }}}
   #shopify-section-{{ section.id }} .scp-meet .actions .character-outline{background:transparent;border-color:{{ section.settings.cta_background }};color:{{ section.settings.cta_outline_color }}}
   @media(max-width:749px){
@@ -185,7 +185,7 @@
 {% assign avatar = c.avatar.value | default: c.portrait.value %}
 {% assign chat = c.chat_link.value %}
 {% assign label = section.settings.open_label %}
-{% if chat != blank %}{% assign label = section.settings.chat_label | append:' ' | append:c.name.value %}{% endif %}
+{% if chat != blank %}{% assign cta_name = c.name.value %}{% if c.system.handle == 'cal' %}{% assign cta_name = 'Cal' %}{% endif %}{% assign label = section.settings.chat_label | append:' ' | append:cta_name %}{% endif %}
 {% assign destination = chat | default: section.settings.app_link | default: 'https://app.senson.ai/?utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction' %}
 {% if c.name.value != blank or request.design_mode %}
 <section class="scp-meet">
@@ -208,7 +208,7 @@
         {% if c.opening_prompt.value != blank and chat == blank %}<p class="prompt">“{{ c.opening_prompt.value | escape }}”</p>{% endif %}
         <div class="actions">
           {% render 'button',content:label,href:destination,style:'solid',background:section.settings.cta_background,text_color:section.settings.cta_text_color,class:'character-primary' %}
-          {% if c.opening_prompt.value != blank and chat != blank %}{% render 'button',content:c.opening_prompt.value,href:chat,style:'outline',text_color:section.settings.cta_outline_color,class:'character-outline' %}{% endif %}
+          {% if c.opening_prompt.value != blank and chat != blank %}{% assign opening_cta = c.opening_prompt.value %}{% if c.system.handle == 'cal' %}{% assign opening_cta = opening_cta | split: '.' | first | append: '.' %}{% endif %}{% render 'button',content:opening_cta,href:chat,style:'outline',text_color:section.settings.cta_outline_color,class:'character-outline' %}{% endif %}
         </div>
       </div>
     </div>

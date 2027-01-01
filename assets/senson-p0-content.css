@@ -15,14 +15,14 @@
  font-family:MabryPro,Arial,sans-serif!important;font-size:var(--p0-cta-type)!important;font-weight:500!important;line-height:1.2!important;
  border:1px solid var(--p0-pink)!important;border-radius:var(--p0-cta-radius)!important;
  color:var(--p0-ink)!important;background:var(--p0-pink)!important;
- text-align:center;text-decoration:none!important;text-transform:none;
+ text-align:center;text-decoration:none!important;text-transform:none;white-space:nowrap!important;
  transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease!important;opacity:1!important;
 }
 #main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary,.short-drama-dialog .dialog-cta .button--outline,.scp-meet .actions .character-outline,.scp-more .mini-cta):not([hidden]){
  background:transparent!important;color:#fff!important;border-color:#fff!important;
 }
 #main.senson-p0-content :is(.ac-banner__button,.web_intro_banner .buttons .button,.is-feature .is-primary,.story-cta .button,.related-cta .button,.is-character-cta .is-character-link,.scp-meet .actions .button,.acg__chat,.web_intro_footer .button,.scp-more .mini-cta,.short-drama-dialog .dialog-cta .button,.is-dialog [data-is-profile-cta]) .button__content{
- padding:0!important;color:inherit!important;font:inherit!important;display:flex;align-items:center;justify-content:center;white-space:normal;min-width:0
+ padding:0!important;color:inherit!important;font:inherit!important;display:flex;align-items:center;justify-content:center;white-space:nowrap!important;min-width:0
 }
 @media(hover:hover){
  #main.senson-p0-content :is(.ac-banner__primary,.web_intro_banner .buttons .button_primary,.is-feature .is-primary,.story-cta .button,.related-cta .button,.is-character-cta .is-character-link,.scp-meet .actions .character-primary,.acg__chat,.web_intro_footer .button,.short-drama-dialog .dialog-cta .button:not(.button--outline),.is-dialog [data-is-profile-cta]):not([disabled]):not([aria-disabled="true"]):hover{
@@ -41,12 +41,12 @@
 }
 #main.senson-p0-content :is(.ac-banner__play-icon,.web_intro_banner .play_icon){background:var(--p0-pink)!important}
 #main.senson-p0-content :is(.ac-banner__play-icon,.web_intro_banner .play_icon) svg{color:var(--p0-ink)!important}
-#main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,2vw,28px)!important;align-self:center}
+#main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,1.25vw,16px)!important;align-self:center}
 #main.senson-p0-content .short-drama-dialog .dialog-cta .button{width:100%!important;max-width:var(--p0-cta-width)!important;padding-inline:8px!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap;justify-self:center}
 #main.senson-p0-content .is-top-actions .is-browse{border-color:#fff;color:#fff;transition:color 200ms ease,border-color 200ms ease;background:transparent}
 @media(max-width:749px){
  #main.senson-p0-content :is(.ac-banner__secondary,.web_intro_banner .buttons .button_secondary:has(.play_icon)){padding:5px 18px 5px 6px!important}
- #main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,3vw,20px)!important}
+ #main.senson-p0-content :is(.acg__chat,.scp-more .mini-cta){padding-inline:clamp(8px,2vw,12px)!important}
 }
 @media(prefers-reduced-motion:reduce){#main.senson-p0-content :is(.ac-banner__button,.button,.acg__chat,.is-primary,.is-character-link,.is-browse,.mini-cta){transition:none!important}}
 /* Keep the shared player and list surfaces dark, even if section styles load in a different order. */

@@ -290,7 +290,7 @@
 {% for block in section.blocks %}{% assign owner = block.settings.character_handle | handleize %}{% if owner == character_key and block.settings.title != blank %}{% assign manual_count = manual_count | plus: 1 %}{% endif %}{% endfor %}
 {% assign chat_url = metaobject.chat_link.value | default: section.settings.app_link | default: 'https://app.senson.ai/?utm_source=Shopify&utm_medium=web&utm_campaign=web_introduction' %}
 {% assign chat_label = section.settings.app_label %}
-{% if metaobject.chat_link.value != blank %}{% assign chat_label = section.settings.chat_label | append: ' ' | append: metaobject.name.value %}{% endif %}
+{% if metaobject.chat_link.value != blank %}{% assign cta_name = metaobject.name.value %}{% if metaobject.system.handle == 'cal' %}{% assign cta_name = 'Cal' %}{% endif %}{% assign chat_label = section.settings.chat_label | append: ' ' | append: cta_name %}{% endif %}
 {% if main_story != blank or manual_count > 0 or request.design_mode %}
 <senson-episode-player id="character-episodes-{{ section.id }}" class="scp_episodes">
   <div class="container inner">
